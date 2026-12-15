@@ -1,0 +1,222 @@
+"""Configuration dataclasses and YAML loader for the reassortment detector."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+@dataclass(frozen=True)
+class MetadataConfig:
+    """Configuration for metadata ingestion and filtering.
+
+    Parameters
+    ----------
+    delimiter : str
+        Column delimiter used in the metadata table.
+    min_segments_per_assembly : int
+        Minimum number of mapped segments required to retain an assembly.
+    min_sequence_length : int
+        Optional minimum sequence length filter (0 disables filtering).
+    """
+
+    delimiter: str = ";"
+    min_segments_per_assembly: int = 2
+    min_sequence_length: int = 0
+
+
+@dataclass(frozen=True)
+class ScreeningConfig:
+    """Configuration for dual-metric patristic distance screening.
+
+    Parameters
+    ----------
+    knn_k : int
+        Number of nearest neighbors used to compute k-NN overlap.
+    knn_overlap_threshold : float
+        Jaccard overlap threshold below which an assembly pair is flagged.
+    spearman_threshold : float
+        Spearman rank correlation threshold below which an assembly pair is flagged.
+    """
+
+    knn_k: int = 10
+    knn_overlap_threshold: float = 0.50
+    spearman_threshold: float = 0.80
+
+
+@dataclass(frozen=True)
+class StringencyProfile:
+    """Phylogenetic support thresholds for a given stringency tier.
+
+    Parameters
+    ----------
+    contree_collapse_threshold : float
+        Minimum UFBoot support to retain a branch in the consensus tree.
+    ufboot_split_threshold : float
+        Minimum split frequency across bootstrap replicates to be considered supported.
+    reassortant_min_ufboot : float
+        Minimum fraction (percentage) of bootstrap pairs confirming incongruence
+        for a high-confidence reassortant call.
+    """
+
+    contree_collapse_threshold: float
+    ufboot_split_threshold: float
+    reassortant_min_ufboot: float
+
+
+@dataclass(frozen=True)
+class PhylogenyConfig:
+    """Configuration for phylogenetic incongruence confirmation.
+
+    Parameters
+    ----------
+    active_profile : str
+        Name of the active stringency profile (e.g., ``strict_99``, ``standard_95``,
+        ``permissive_90``).
+    profile : StringencyProfile
+        Resolved threshold values for the active profile.
+    min_patristic_divergence : float
+        Minimum patristic distance required to exceed the >99% clustering noise floor.
+    candidate_min_ufboot : float
+        Lower UFBoot support bound for classifying an assembly as a candidate.
+    """
+
+    active_profile: str
+    profile: StringencyProfile
+    min_patristic_divergence: float = 0.015
+    candidate_min_ufboot: float = 70.0
+
+
+@dataclass(frozen=True)
+class PipelineConfig:
+    """Top-level configuration container for the reassortment detection pipeline.
+
+    Parameters
+    ----------
+    metadata : MetadataConfig
+        Metadata ingestion settings.
+    screening : ScreeningConfig
+        Dual-metric (k-NN and Spearman) screening settings.
+    phylogeny : PhylogenyConfig
+        Phylogenetic support and classification settings.
+    """
+
+    metadata: MetadataConfig
+    screening: ScreeningConfig
+    phylogeny: PhylogenyConfig
+
+
+def load_config(
+    config_path: str | Path,
+    profile_override: str | None = None,
+) -> PipelineConfig:
+    """Load and validate pipeline configuration from a YAML file.
+
+    Parameters
+    ----------
+    config_path : str or Path
+        Path to the YAML configuration file.
+    profile_override : str, optional
+        Optional stringency profile name to override ``phylogeny.active_profile``
+        (e.g., ``strict_99``, ``standard_95``, or ``permissive_90``).
+
+    Returns
+    -------
+    PipelineConfig
+        Validated configuration object.
+
+    Raises
+    ------
+    FileNotFoundError
+        If ``config_path`` does not exist.
+    ValueError
+        If the requested stringency profile is not defined or thresholds are invalid.
+    """
+    path = Path(config_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"Configuration file not found: {path}")
+
+    with path.open("r", encoding="utf-8") as handle:
+        raw: dict[str, Any] = yaml.safe_load(handle) or {}
+
+    meta_raw = raw.get("metadata", {})
+    metadata_cfg = MetadataConfig(
+        delimiter=str(meta_raw.get("delimiter", ";")),
+        min_segments_per_assembly=int(meta_raw.get("min_segments_per_assembly", 2)),
+        min_sequence_length=int(meta_raw.get("min_sequence_length", 0)),
+    )
+
+    screen_raw = raw.get("screening", {})
+    screening_cfg = ScreeningConfig(
+        knn_k=int(screen_raw.get("knn_k", 10)),
+        knn_overlap_threshold=float(screen_raw.get("knn_overlap_threshold", 0.50)),
+        spearman_threshold=float(screen_raw.get("spearman_threshold", 0.80)),
+    )
+
+    phylo_raw = raw.get("phylogeny", {})
+    profiles_raw = phylo_raw.get("profiles", {})
+    active_name = profile_override or str(phylo_raw.get("active_profile", "standard_95"))
+
+    if active_name not in profiles_raw:
+        available = ", ".join(sorted(profiles_raw.keys()))
+        raise ValueError(
+            f"Unknown stringency profile '{active_name}'. Available: {available}"
+        )
+
+    prof_data = profiles_raw[active_name]
+    profile_cfg = StringencyProfile(
+        contree_collapse_threshold=float(prof_data["contree_collapse_threshold"]),
+        ufboot_split_threshold=float(prof_data["ufboot_split_threshold"]),
+        reassortant_min_ufboot=float(prof_data["reassortant_min_ufboot"]),
+    )
+
+    phylogeny_cfg = PhylogenyConfig(
+        active_profile=active_name,
+        profile=profile_cfg,
+        min_patristic_divergence=float(phylo_raw.get("min_patristic_divergence", 0.015)),
+        candidate_min_ufboot=float(phylo_raw.get("candidate_min_ufboot", 70.0)),
+    )
+
+    _validate_config(metadata_cfg, screening_cfg, phylogeny_cfg)
+
+    return PipelineConfig(
+        metadata=metadata_cfg,
+        screening=screening_cfg,
+        phylogeny=phylogeny_cfg,
+    )
+
+
+def _validate_config(
+    metadata: MetadataConfig,
+    screening: ScreeningConfig,
+    phylogeny: PhylogenyConfig,
+) -> None:
+    """Validate numerical bounds of loaded configuration parameters.
+
+    Parameters
+    ----------
+    metadata : MetadataConfig
+        Metadata configuration to validate.
+    screening : ScreeningConfig
+        Screening configuration to validate.
+    phylogeny : PhylogenyConfig
+        Phylogeny configuration to validate.
+
+    Raises
+    ------
+    ValueError
+        If any parameter falls outside its valid domain.
+    """
+    if metadata.min_segments_per_assembly < 2:
+        raise ValueError("min_segments_per_assembly must be at least 2.")
+    if screening.knn_k < 1:
+        raise ValueError("knn_k must be a positive integer.")
+    if not (0.0 <= screening.knn_overlap_threshold <= 1.0):
+        raise ValueError("knn_overlap_threshold must be between 0.0 and 1.0.")
+    if not (-1.0 <= screening.spearman_threshold <= 1.0):
+        raise ValueError("spearman_threshold must be between -1.0 and 1.0.")
+    if phylogeny.min_patristic_divergence < 0.0:
+        raise ValueError("min_patristic_divergence must be non-negative.")

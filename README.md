@@ -1,0 +1,196 @@
+# reassortment-detector
+
+A modular, taxon-agnostic Python pipeline for detecting inter-segmental reassortment in segmented RNA viruses from **IQ-TREE 3** phylogenetic outputs (`.contree` / `.treefile` and `.ufboot`) and sequence-to-assembly metadata.
+
+## Overview
+
+`reassortment-detector` operates directly on pre-clustered viral segment phylogenies (>99% sequence identity centroids) without duplicating tips in the trees. The pipeline combines fast patristic-distance screening with rigorous unrooted bootstrap split conflict analysis across all $\binom{K}{2}$ segment pairs:
+
+1. **Metadata Indexing (`io/metadata.py`):** Parses semicolon-delimited metadata, resolves duplicate `(assembly, segment)` entries deterministically, and builds bidirectional `assembly_to_tips` and `tip_to_assemblies` indices.
+2. **Tree Ingestion & Reconciliation (`io/trees.py`, `io/forest.py`):** Loads consensus/ML trees via `TreeSwift`, reconciles IQ-TREE sanitized tip names back to metadata centroids, and collapses weakly supported internal branches according to the active stringency profile. Bootstrap replicates are streamed one tree at a time and stored as a compact postorder encoding (`BootstrapForest`) rather than as parsed node graphs.
+3. **Dual-Metric Screening (`core/distances.py`):** Computes unrooted patristic distance matrices and always evaluates **both** tie-inclusive **k-NN Jaccard overlap** (local clade shifts) and **Spearman rank correlation ($\rho$)** (global lineage shifts, invariant to segment evolutionary rate differences).
+4. **Bootstrap Split Confirmation (`core/splits.py`):** Extracts induced unrooted bipartitions across all `.ufboot` replicates, tests pairwise incompatibility via the four-gamete condition, and resolves minimum conflict sets using greedy hitting-set attribution to eliminate single-split bystander artifacts.
+5. **Matrix Aggregation & Classification (`core/matrix.py`, `core/classifier.py`):** Builds a symmetric $K \times K$ conflict matrix per assembly, partitions segments into **backbone** vs. **discordant** groups via concordance graph components, and classifies each assembly under configurable **99%**, **95%**, or **90%** UFBoot stringency profiles.
+6. **Reporting (`reporting/tables.py`, `reporting/subtrees.py`):** Exports tabular reassortment calls, full pairwise metrics, and pruned Newick context subtrees ready for tanglegram visualization.
+
+## Repository Structure
+
+```text
+reassortment_detector/
+├── config/
+│   └── default_config.yaml
+├── data/
+│   ├── raw/
+│   └── results/
+├── src/
+│   └── reassortment_detector/
+│       ├── cli.py
+│       ├── config.py
+│       ├── progress.py
+│       ├── parallel.py
+│       ├── io/
+│       │   ├── metadata.py
+│       │   ├── forest.py
+│       │   └── trees.py
+│       ├── core/
+│       │   ├── distances.py
+│       │   ├── splits.py
+│       │   ├── matrix.py
+│       │   └── classifier.py
+│       └── reporting/
+│           ├── tables.py
+│           └── subtrees.py
+├── tests/
+│   ├── test_metadata.py
+│   ├── test_trees.py
+│   ├── test_distances.py
+│   ├── test_splits.py
+│   ├── test_classifier.py
+│   ├── test_reporting.py
+│   ├── test_equivalence.py
+│   └── test_cli.py
+└── pyproject.toml
+```
+
+## Installation
+
+Requires **Python >= 3.10**.
+
+### Using `venv`
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip setuptools wheel
+pip install -e ".[dev]"
+```
+
+### Using Conda
+
+```bash
+conda create -n reassortment python=3.11
+conda activate reassortment
+pip install -e ".[dev]"
+```
+
+Verify the installation and CLI entry point:
+
+```bash
+reassortment-detector --help
+pytest -v
+```
+
+## Input Requirements
+
+### 1. Metadata Table
+A semicolon-delimited (`;`) table containing the following required columns:
+
+```text
+organism;cluster_number;centroid;accession;assembly;segment;genotype;ha_subtype;na_subtype;host;country;collection_date;length;identity_to_centroid
+```
+
+* Sequences are assumed to be pre-clustered at `>99%` identity to their centroid; `identity_to_centroid` is retained as metadata (`exact_100` vs. `clustered_gt99`) and used for duplicate tie-breaking rather than identity filtering.
+* Rows missing `assembly`, `segment`, or `centroid`, as well as assemblies with fewer than `min_segments_per_assembly` (default: `2`) mapped segments, are automatically excluded.
+
+### 2. IQ-TREE 3 Phylogenetic Outputs
+For each viral segment, generate a consensus/ML tree and ultrafast bootstrap replicates with branch lengths (`-wbtl`):
+
+```bash
+mkdir -p data/raw/trees
+iqtree3 -s alignment_HA.fasta -B 1000 -wbtl -T AUTO --prefix data/raw/trees/HA
+```
+
+* When using `--trees-dir`, place `<SEGMENT>.contree` and `<SEGMENT>.ufboot` in the same directory matching the segment names in the metadata table.
+* If only `.treefile` and `.ufboot` are available, pass them explicitly using `--segment-tree`.
+
+## Configuration & Stringency Profiles
+
+Default parameters are defined in `config/default_config.yaml` and can be overridden via `--config` and `--profile`:
+
+| Profile | `contree_collapse_threshold` | `ufboot_split_threshold` | `reassortant_min_ufboot` |
+| :--- | :---: | :---: | :---: |
+| `strict_99` | 99.0% | 99.0% | 99.0% |
+| `standard_95` *(default)* | 95.0% | 95.0% | 95.0% |
+| `permissive_90` | 90.0% | 90.0% | 90.0% |
+
+* **Screening thresholds (`screening`):** `knn_k` (default `10`), `knn_overlap_threshold` (default `0.50`), and `spearman_threshold` (default `0.80`).
+* **Noise floor (`phylogeny`):** `min_patristic_divergence` (default `0.015`) prevents high-support micro-clade swaps within the >99% clustering noise floor from being called as high-confidence reassortants.
+
+## Performance
+
+Large datasets (hundreds of thousands of metadata rows, thousands of tips per segment, 1,000 bootstrap replicates) are handled by three mechanisms, none of which changes the analysis:
+
+**Parallel stages.** `--jobs/-j` distributes the independent units of work across processes: one task per segment for bootstrap-replicate parsing and patristic matrix construction, and one task per segment pair for dual-metric screening and bootstrap conflict evaluation. Workers are forked, so the large read-only inputs are shared copy-on-write instead of being copied; only small task descriptors and result records cross process boundaries. `-j 0` uses every detected CPU and `-j -1` leaves one core free.
+
+**Streaming bootstrap encoding.** `.ufboot` files are parsed one replicate at a time and reduced to an `int32` postorder token array per replicate (leaf indices and internal-node arities). Replaying those tokens through a stack machine reproduces the exact node visit order, leaf sets, and root exclusion of a full tree traversal, so split frequencies are unchanged while memory drops from gigabytes to tens of megabytes per segment.
+
+**Unit-class collapsing.** Assemblies that map to the same tip in *both* compared segments have identical patristic distance vectors and cannot be separated by any bipartition of either tree. Each such group is therefore represented once, carrying its assembly count as a weight:
+
+* k-NN neighbourhood thresholds become weighted order statistics, Jaccard overlaps become weighted counts, and the cross-segment divergence becomes a weighted median — all exact integer/selection operations, so these values are **identical** to the per-assembly computation.
+* Spearman $\rho$ uses weighted tie-averaged ranks and a weighted Pearson correlation. This sums the same terms in a different order, so results agree to floating-point associativity (~1e-12) rather than bit-for-bit.
+* Split frequencies, four-gamete incompatibility, and minimum conflict-set cardinality are evaluated on class bitmasks with weighted popcounts, which is exactly equivalent to the per-assembly masks.
+
+`tests/test_equivalence.py` pins each of these against the straightforward per-assembly reference implementations, and checks that running with several workers reproduces serial results exactly.
+
+Progress for every stage is reported on `stderr`: a live bar with ETA when attached to a terminal, and periodic log records otherwise (useful under a cluster scheduler). Use `--progress` to force bars on, `--no-progress` to disable them, or set `REASSORTMENT_NO_PROGRESS=1`.
+
+## Usage
+
+### Standard Run (Auto-Discovery via `--trees-dir`)
+
+```bash
+reassortment-detector \
+  --metadata data/raw/metadata.csv \
+  --trees-dir data/raw/trees/ \
+  --config config/default_config.yaml \
+  --profile standard_95 \
+  --jobs 0 \
+  --output-dir data/results/run_95
+```
+
+### Explicit Segment Files (Supporting `.treefile` or Custom Paths)
+
+```bash
+reassortment-detector \
+  --metadata data/raw/metadata.csv \
+  --segment-tree PB2=data/raw/trees/PB2.treefile,data/raw/trees/PB2.ufboot \
+  --segment-tree PB1=data/raw/trees/PB1.treefile,data/raw/trees/PB1.ufboot \
+  --segment-tree HA=data/raw/trees/HA.treefile,data/raw/trees/HA.ufboot \
+  --profile strict_99 \
+  --include-candidates \
+  --context-k 15 \
+  --output-dir data/results/run_99
+```
+
+### CLI Options
+
+| Flag | Description |
+| :--- | :--- |
+| `-m`, `--metadata` | Path to the semicolon-delimited metadata table *(required)*. |
+| `-t`, `--trees-dir` | Directory containing `<SEGMENT>.contree` and `<SEGMENT>.ufboot`. |
+| `-s`, `--segment-tree` | Explicit `SEGMENT=TREE,UFBOOT` pair (repeatable; overrides `--trees-dir`). |
+| `-o`, `--output-dir` | Output directory for reports and subtrees *(required)*. |
+| `-c`, `--config` | Path to custom YAML configuration file. |
+| `-p`, `--profile` | Stringency profile override (`strict_99`, `standard_95`, `permissive_90`). |
+| `--skip-subtrees` | Disable pruned Newick subtree export. |
+| `--context-k` | Nearest context tips retained per segment in pruned subtrees (default: `10`). |
+| `--include-candidates` | Also export pruned subtrees for `Candidate / Inconclusive` assemblies. |
+| `-j`, `--jobs` | Worker processes for the parallel stages; `0` = all CPUs, negative = leave that many free (default: `1`). |
+| `--progress` / `--no-progress` | Force progress bars on or off (default: on when `stderr` is a terminal). |
+| `-v`, `--verbose` | Enable debug logging. |
+
+## Outputs
+
+Running the pipeline writes the following artifacts to `--output-dir`:
+
+* **`reassortment_calls.tsv`**: Per-assembly summary containing `status` (`Reassortant (High Confidence)`, `Candidate / Inconclusive`, or `Non-Reassortant`), `reason`, `backbone_segments`, `discordant_segments`, `concordance_groups`, `max_ufboot_support`, `max_patristic_divergence`, `min_knn_overlap`, `min_spearman_rho`, `mapping_resolution_flag`, closest backbone/discordant neighbor annotations, and metadata fields.
+* **`pairwise_metrics.tsv`**: Detailed per-assembly, per-segment-pair metrics combining k-NN overlap, Spearman $\rho$, median cross-segment patristic divergence, and `.ufboot` split conflict frequencies.
+* **`subtrees/subtree_manifest.tsv`** & **`subtrees/<ASSEMBLY>/*.nwk`**: Pruned Newick subtrees for flagged assemblies (each discordant segment plus a representative backbone segment) preserving local and cross-segment context tips for tanglegram inspection.
+
+## Testing
+
+Run the full unit and end-to-end integration test suite:
+
+```bash
+pytest -v
+```

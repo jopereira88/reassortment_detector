@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Project data & results
+data/raw/*
+data/results/*
+!data/raw/.gitkeep
+!data/results/.gitkeep
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store

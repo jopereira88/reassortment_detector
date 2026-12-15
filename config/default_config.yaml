@@ -1,0 +1,30 @@
+metadata:
+  delimiter: "\t"
+  min_segments_per_assembly: 2
+  min_sequence_length: 0
+
+screening:
+  # Both k-NN overlap and Spearman rank correlation are always evaluated together
+  knn_k: 10
+  knn_overlap_threshold: 0.50
+  spearman_threshold: 0.80
+
+phylogeny:
+  # Active stringency profile: "strict_99", "standard_95", or "permissive_90"
+  active_profile: "standard_95"
+  profiles:
+    strict_99:
+      contree_collapse_threshold: 99.0
+      ufboot_split_threshold: 99.0
+      reassortant_min_ufboot: 99.0
+    standard_95:
+      contree_collapse_threshold: 95.0
+      ufboot_split_threshold: 95.0
+      reassortant_min_ufboot: 95.0
+    permissive_90:
+      contree_collapse_threshold: 90.0
+      ufboot_split_threshold: 90.0
+      reassortant_min_ufboot: 90.0
+  # Minimum patristic divergence above the >99% cluster noise floor
+  min_patristic_divergence: 0.015
+  candidate_min_ufboot: 70.0

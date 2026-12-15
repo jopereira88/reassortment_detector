@@ -1,0 +1,548 @@
+"""Command-line interface and end-to-end orchestration for reassortment detection."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+from reassortment_detector.config import (
+    MetadataConfig,
+    PhylogenyConfig,
+    PipelineConfig,
+    ScreeningConfig,
+    StringencyProfile,
+    load_config,
+)
+from reassortment_detector.core.classifier import (
+    STATUS_CANDIDATE,
+    STATUS_NON_REASSORTANT,
+    STATUS_REASSORTANT,
+    classify_all_assemblies,
+)
+from reassortment_detector.core.distances import run_dual_metric_screening
+from reassortment_detector.core.splits import confirm_bootstrap_splits
+from reassortment_detector.io.metadata import load_metadata
+from reassortment_detector.io.trees import load_all_segment_trees
+from reassortment_detector.parallel import resolve_job_count
+from reassortment_detector.progress import PIPELINE_STAGES, ProgressBar, progress_enabled
+from reassortment_detector.reporting.subtrees import export_flagged_subtrees
+from reassortment_detector.reporting.tables import export_reassortment_reports
+
+LOGGER = logging.getLogger("reassortment_detector")
+
+_DEFAULT_PROFILES: dict[str, StringencyProfile] = {
+    "strict_99": StringencyProfile(99.0, 99.0, 99.0),
+    "standard_95": StringencyProfile(95.0, 95.0, 95.0),
+    "permissive_90": StringencyProfile(90.0, 90.0, 90.0),
+}
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Construct the command-line argument parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Configured CLI argument parser.
+    """
+    parser = argparse.ArgumentParser(
+        prog="reassortment-detector",
+        description=(
+            "Taxon-agnostic pipeline for inter-segmental reassortment detection "
+            "from IQ-TREE 3 phylogenetic outputs (.contree/.treefile and .ufboot)."
+        ),
+    )
+    parser.add_argument(
+        "-m",
+        "--metadata",
+        type=Path,
+        required=True,
+        help="Path to semicolon-delimited sequence-to-assembly metadata table.",
+    )
+    parser.add_argument(
+        "-t",
+        "--trees-dir",
+        type=Path,
+        default=None,
+        help=(
+            "Directory containing per-segment IQ-TREE 3 files named "
+            "<SEGMENT>.contree (or <SEGMENT>.treefile as fallback) and "
+            "<SEGMENT>.ufboot."
+        ),
+    )
+    parser.add_argument(
+        "-s",
+        "--segment-tree",
+        action="append",
+        default=None,
+        metavar="SEGMENT=CONTREE,UFBOOT",
+        help=(
+            "Explicit tree file pair for a segment (repeatable). Overrides "
+            "auto-discovered files from --trees-dir for the same segment."
+        ),
+    )
+    parser.add_argument(
+        "-o",
+        "--output-dir",
+        type=Path,
+        required=True,
+        help="Directory where TSV reports and pruned subtrees will be written.",
+    )
+    parser.add_argument(
+        "-c",
+        "--config",
+        type=Path,
+        default=None,
+        help=(
+            "Optional path to YAML configuration file. Uses built-in defaults "
+            "if omitted."
+        ),
+    )
+    parser.add_argument(
+        "-p",
+        "--profile",
+        type=str,
+        default=None,
+        help=(
+            "Stringency profile override (e.g., strict_99, standard_95, "
+            "permissive_90)."
+        ),
+    )
+    parser.add_argument(
+        "--skip-subtrees",
+        action="store_true",
+        help="Disable pruned Newick subtree export for flagged assemblies.",
+    )
+    parser.add_argument(
+        "--context-k",
+        type=int,
+        default=10,
+        help="Number of nearest context tips to retain per segment in pruned subtrees.",
+    )
+    parser.add_argument(
+        "--include-candidates",
+        action="store_true",
+        help=(
+            "Also export pruned subtrees for 'Candidate / Inconclusive' "
+            "assemblies in addition to high-confidence reassortants."
+        ),
+    )
+    parser.add_argument(
+        "-j",
+        "--jobs",
+        type=int,
+        default=1,
+        help=(
+            "Number of worker processes for the parallel stages (tree loading, "
+            "patristic matrices, segment-pair screening, bootstrap conflicts). "
+            "0 uses every detected CPU, negative values leave that many free "
+            "(default: 1)."
+        ),
+    )
+    progress_group = parser.add_mutually_exclusive_group()
+    progress_group.add_argument(
+        "--progress",
+        dest="progress",
+        action="store_true",
+        default=None,
+        help="Force progress bars on, even when stderr is not a terminal.",
+    )
+    progress_group.add_argument(
+        "--no-progress",
+        dest="progress",
+        action="store_false",
+        default=None,
+        help=(
+            "Disable progress bars. Stage completions are still logged, which "
+            "is the default when stderr is redirected to a file."
+        ),
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="Enable verbose debug logging.",
+    )
+    return parser
+
+
+def resolve_pipeline_config(
+    config_path: Path | None,
+    profile_override: str | None,
+) -> PipelineConfig:
+    """Load pipeline configuration from YAML or construct built-in defaults.
+
+    Parameters
+    ----------
+    config_path : Path or None
+        Optional path to a YAML configuration file.
+    profile_override : str or None
+        Optional stringency profile name overriding the active profile.
+
+    Returns
+    -------
+    PipelineConfig
+        Validated pipeline configuration object.
+
+    Raises
+    ------
+    ValueError
+        If ``profile_override`` is not a recognized profile name.
+    """
+    if config_path is not None:
+        return load_config(config_path, profile_override=profile_override)
+
+    active_name = profile_override or "standard_95"
+    if active_name not in _DEFAULT_PROFILES:
+        available = ", ".join(sorted(_DEFAULT_PROFILES.keys()))
+        raise ValueError(
+            f"Unknown built-in stringency profile '{active_name}'. "
+            f"Available: {available}"
+        )
+
+    return PipelineConfig(
+        metadata=MetadataConfig(),
+        screening=ScreeningConfig(),
+        phylogeny=PhylogenyConfig(
+            active_profile=active_name,
+            profile=_DEFAULT_PROFILES[active_name],
+        ),
+    )
+
+
+def resolve_tree_paths(
+    trees_dir: Path | None,
+    explicit_trees: list[str] | None,
+    expected_segments: tuple[str, ...],
+) -> dict[str, tuple[Path, Path]]:
+    """Discover and validate per-segment ``(tree, .ufboot)`` file pairs.
+
+    For each expected segment in ``trees_dir``, prefers ``<SEGMENT>.contree``
+    and automatically falls back to ``<SEGMENT>.treefile`` when no consensus
+    tree file is present.
+
+    Parameters
+    ----------
+    trees_dir : Path or None
+        Optional directory containing ``<SEGMENT>.contree`` (or
+        ``<SEGMENT>.treefile``) and ``<SEGMENT>.ufboot`` files.
+    explicit_trees : list[str] or None
+        Optional list of ``SEGMENT=CONTREE,UFBOOT`` specifications.
+    expected_segments : tuple[str, ...]
+        Segment names present in the filtered metadata index.
+
+    Returns
+    -------
+    dict[str, tuple[Path, Path]]
+        Mapping from segment name to ``(primary_tree_path, ufboot_path)``.
+
+    Raises
+    ------
+    FileNotFoundError
+        If ``trees_dir`` is provided but does not exist.
+    ValueError
+        If an explicit specification is malformed or fewer than 2 segments
+        have complete tree pairs.
+    """
+    tree_paths: dict[str, tuple[Path, Path]] = {}
+
+    if trees_dir is not None:
+        if not trees_dir.is_dir():
+            raise FileNotFoundError(f"Trees directory not found: {trees_dir}")
+        for segment in expected_segments:
+            contree = trees_dir / f"{segment}.contree"
+            treefile = trees_dir / f"{segment}.treefile"
+            ufboot = trees_dir / f"{segment}.ufboot"
+
+            if not ufboot.is_file():
+                continue
+
+            if contree.is_file():
+                tree_paths[segment] = (contree, ufboot)
+            elif treefile.is_file():
+                LOGGER.info(
+                    "Segment '%s': .contree not found; falling back to %s",
+                    segment,
+                    treefile.name,
+                )
+                tree_paths[segment] = (treefile, ufboot)
+
+    if explicit_trees:
+        for spec in explicit_trees:
+            segment, contree, ufboot = _parse_segment_tree_spec(spec)
+            tree_paths[segment] = (contree, ufboot)
+
+    if len(tree_paths) < 2:
+        raise ValueError(
+            f"At least 2 segments with both .contree/.treefile and .ufboot "
+            f"files are required; found {len(tree_paths)}."
+        )
+
+    return tree_paths
+
+
+def run_pipeline(
+    metadata_path: Path,
+    output_dir: Path,
+    trees_dir: Path | None = None,
+    explicit_trees: list[str] | None = None,
+    config_path: Path | None = None,
+    profile_override: str | None = None,
+    skip_subtrees: bool = False,
+    context_k: int = 10,
+    include_candidates: bool = False,
+    jobs: int = 1,
+    progress: bool | None = None,
+) -> dict[str, object]:
+    """Execute the full reassortment detection workflow end-to-end.
+
+    Parameters
+    ----------
+    metadata_path : Path
+        Path to the delimited metadata table.
+    output_dir : Path
+        Destination directory for reports and subtrees.
+    trees_dir : Path, optional
+        Directory containing ``<SEGMENT>.contree`` (or ``.treefile``) and
+        ``<SEGMENT>.ufboot``.
+    explicit_trees : list[str], optional
+        Explicit ``SEGMENT=CONTREE,UFBOOT`` overrides.
+    config_path : Path, optional
+        Path to YAML configuration file.
+    profile_override : str, optional
+        Optional stringency profile override (``strict_99``, ``standard_95``,
+        or ``permissive_90``).
+    skip_subtrees : bool, optional
+        If ``True``, skips pruned subtree export (default is ``False``).
+    context_k : int, optional
+        Number of nearest context tips retained per segment in pruned subtrees.
+    include_candidates : bool, optional
+        If ``True``, exports subtrees for candidate assemblies as well.
+    jobs : int, optional
+        Number of worker processes for the parallel stages (default is ``1``).
+    progress : bool or None, optional
+        Force progress bars on or off. ``None`` auto-detects a terminal.
+
+    Returns
+    -------
+    dict[str, object]
+        Summary dictionary containing output file paths and call counts.
+    """
+    n_jobs = resolve_job_count(jobs)
+    show_progress = progress_enabled(progress)
+    n_stages = len(PIPELINE_STAGES)
+
+    pipeline_cfg = resolve_pipeline_config(config_path, profile_override)
+    LOGGER.info(
+        "Loaded configuration (profile=%s, ufboot_min=%.1f%%, min_div=%.4f)",
+        pipeline_cfg.phylogeny.active_profile,
+        pipeline_cfg.phylogeny.profile.reassortant_min_ufboot,
+        pipeline_cfg.phylogeny.min_patristic_divergence,
+    )
+
+    if n_jobs > 1:
+        LOGGER.info("Parallel stages will use %d worker processes", n_jobs)
+
+    with ProgressBar(
+        total=1,
+        label="Reading metadata",
+        enabled=show_progress,
+        stage_position=(1, n_stages),
+    ) as bar:
+        metadata_index = load_metadata(metadata_path, config=pipeline_cfg.metadata)
+        bar.update(1, detail=metadata_path.name)
+    LOGGER.info(
+        "Indexed %d assemblies across %d segments (%s)",
+        len(metadata_index.assemblies),
+        len(metadata_index.segments),
+        ", ".join(metadata_index.segments),
+    )
+
+    tree_paths = resolve_tree_paths(
+        trees_dir=trees_dir,
+        explicit_trees=explicit_trees,
+        expected_segments=metadata_index.segments,
+    )
+    segment_trees = load_all_segment_trees(
+        tree_paths=tree_paths,
+        metadata_index=metadata_index,
+        phylogeny_config=pipeline_cfg.phylogeny,
+        jobs=n_jobs,
+        progress=show_progress,
+        stage_position=(2, n_stages),
+    )
+    LOGGER.info("Loaded and reconciled trees for %d segments", len(segment_trees))
+
+    screening_summary = run_dual_metric_screening(
+        metadata_index=metadata_index,
+        segment_trees=segment_trees,
+        screening_config=pipeline_cfg.screening,
+        jobs=n_jobs,
+        progress=show_progress,
+        stage_position=(3, n_stages),
+    )
+    LOGGER.info(
+        "Dual-metric screening flagged %d candidate assemblies (%d segment pairs)",
+        len(screening_summary.candidate_assemblies),
+        len(screening_summary.candidate_pairs),
+    )
+
+    split_summary = confirm_bootstrap_splits(
+        metadata_index=metadata_index,
+        segment_trees=segment_trees,
+        phylogeny_config=pipeline_cfg.phylogeny,
+        screening_summary=screening_summary,
+        jobs=n_jobs,
+        progress=show_progress,
+        stage_position=(4, n_stages),
+    )
+    LOGGER.info(
+        "Bootstrap confirmation identified %d supported and %d candidate pair conflicts",
+        len(split_summary.confirmed_pairs),
+        len(split_summary.candidate_pairs),
+    )
+
+    classifications, _ = classify_all_assemblies(
+        metadata_index=metadata_index,
+        screening_summary=screening_summary,
+        split_summary=split_summary,
+        phylogeny_config=pipeline_cfg.phylogeny,
+        progress=show_progress,
+        stage_position=(5, n_stages),
+    )
+
+    calls_file, pairwise_file = export_reassortment_reports(
+        output_dir=output_dir,
+        classifications=classifications,
+        metadata_index=metadata_index,
+        screening_summary=screening_summary,
+        split_summary=split_summary,
+        jobs=n_jobs,
+        progress=show_progress,
+        stage_position=(6, n_stages),
+    )
+
+    manifest_file: Path | None = None
+    exported_subtrees_count = 0
+    if not skip_subtrees:
+        exported, manifest_file = export_flagged_subtrees(
+            output_dir=output_dir / "subtrees",
+            classifications=classifications,
+            metadata_index=metadata_index,
+            segment_trees=segment_trees,
+            screening_summary=screening_summary,
+            context_k=context_k,
+            include_candidates=include_candidates,
+            jobs=n_jobs,
+            progress=show_progress,
+            stage_position=(7, n_stages),
+        )
+        exported_subtrees_count = len(exported)
+
+    n_reassortant = sum(1 for c in classifications if c.status == STATUS_REASSORTANT)
+    n_candidate = sum(1 for c in classifications if c.status == STATUS_CANDIDATE)
+    n_non_reassortant = sum(
+        1 for c in classifications if c.status == STATUS_NON_REASSORTANT
+    )
+
+    LOGGER.info(
+        "Classification complete: %d Reassortant, %d Candidate, %d Non-Reassortant",
+        n_reassortant,
+        n_candidate,
+        n_non_reassortant,
+    )
+    LOGGER.info("Reports written to: %s", output_dir)
+
+    return {
+        "calls_file": calls_file,
+        "pairwise_file": pairwise_file,
+        "manifest_file": manifest_file,
+        "exported_subtrees_count": exported_subtrees_count,
+        "reassortant_count": n_reassortant,
+        "candidate_count": n_candidate,
+        "non_reassortant_count": n_non_reassortant,
+    }
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entry point for ``reassortment-detector``.
+
+    Parameters
+    ----------
+    argv : Sequence[str], optional
+        Command-line arguments. Defaults to ``sys.argv[1:]``.
+
+    Returns
+    -------
+    int
+        Process exit code (``0`` on success, ``1`` on failure).
+    """
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(levelname)s: %(message)s",
+    )
+
+    if args.trees_dir is None and not args.segment_tree:
+        parser.error("Provide --trees-dir and/or at least two --segment-tree options.")
+
+    try:
+        run_pipeline(
+            metadata_path=args.metadata,
+            output_dir=args.output_dir,
+            trees_dir=args.trees_dir,
+            explicit_trees=args.segment_tree,
+            config_path=args.config,
+            profile_override=args.profile,
+            skip_subtrees=args.skip_subtrees,
+            context_k=args.context_k,
+            include_candidates=args.include_candidates,
+            jobs=args.jobs,
+            progress=args.progress,
+        )
+    except (FileNotFoundError, ValueError) as exc:
+        LOGGER.error("%s", exc)
+        return 1
+
+    return 0
+
+
+def _parse_segment_tree_spec(spec: str) -> tuple[str, Path, Path]:
+    """Parse a ``SEGMENT=CONTREE,UFBOOT`` CLI option string.
+
+    Parameters
+    ----------
+    spec : str
+        Raw option string.
+
+    Returns
+    -------
+    tuple[str, Path, Path]
+        Parsed ``(segment, contree_path, ufboot_path)``.
+
+    Raises
+    ------
+    ValueError
+        If ``spec`` does not match ``SEGMENT=CONTREE,UFBOOT``.
+    """
+    if "=" not in spec:
+        raise ValueError(
+            f"Invalid --segment-tree format '{spec}'. Expected SEGMENT=CONTREE,UFBOOT."
+        )
+    segment_part, files_part = spec.split("=", 1)
+    segment = segment_part.strip()
+    file_tokens = [tok.strip() for tok in files_part.split(",")]
+    if not segment or len(file_tokens) != 2 or not all(file_tokens):
+        raise ValueError(
+            f"Invalid --segment-tree format '{spec}'. Expected SEGMENT=CONTREE,UFBOOT."
+        )
+    return segment, Path(file_tokens[0]), Path(file_tokens[1])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
