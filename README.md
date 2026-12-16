@@ -36,10 +36,23 @@ reassortment_detector/
 │       │   ├── distances.py
 │       │   ├── splits.py
 │       │   ├── matrix.py
-│       │   └── classifier.py
+│       │   ├── classifier.py
+│       │   ├── controls.py      # self-against-self null control
+│       │   ├── windows.py       # target vs reference time windows
+│       │   └── depth.py         # topological node depth (Euler tour + sparse-table LCA)
 │       └── reporting/
 │           ├── tables.py
 │           └── subtrees.py
+├── scripts/                     # analysis drivers, not part of the package
+│   ├── make_subset.py           # seeded assembly-level subset sampler
+│   ├── compare_calls.py         # per-assembly diff of two call tables
+│   ├── window_sweep.py          # sliding / expanding window runs
+│   ├── pair_summary.py          # collapse pairwise metrics to one row per pair
+│   ├── threshold_grid.py        # depth-by-breadth threshold exploration
+│   └── compare_depth_measures.py
+├── docs/
+│   ├── call_quality_plan.md     # running plan, decisions and results
+│   └── sessao-call-quality-2026-12-16.md
 ├── tests/
 │   ├── test_metadata.py
 │   ├── test_trees.py
@@ -48,9 +61,169 @@ reassortment_detector/
 │   ├── test_classifier.py
 │   ├── test_reporting.py
 │   ├── test_equivalence.py
+│   ├── test_controls.py
+│   ├── test_depth.py
+│   ├── test_progress.py
 │   └── test_cli.py
 └── pyproject.toml
 ```
+
+## Replicating this repository on another machine
+
+Command by command. Steps 1-4 need no data; the pipeline cannot run without the
+inputs listed under **Data you must supply** below, which are deliberately not in
+git.
+
+### 1. Clone
+
+```bash
+git clone git@github.com:jopereira88/reassortment_detector.git
+cd reassortment_detector
+```
+
+Over HTTPS instead, if you have no SSH key on the machine:
+
+```bash
+git clone https://github.com/jopereira88/reassortment_detector.git
+cd reassortment_detector
+```
+
+If port 22 is blocked for SSH, GitHub also serves SSH on 443:
+
+```bash
+git clone ssh://git@ssh.github.com:443/jopereira88/reassortment_detector.git
+cd reassortment_detector
+```
+
+### 2. Check out the working branch
+
+`main` and the tag `stats/call-quality` are the frozen pre-change baseline; the
+current work is on `stats/call-quality-impl`.
+
+```bash
+git fetch --all --tags
+git checkout stats/call-quality-impl
+git log --oneline -5
+```
+
+### 3. Create the environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip setuptools wheel
+pip install -e ".[dev]"
+```
+
+Developed and measured on **Python 3.12.4** with numpy 2.5.5, pandas 3.1.2,
+scipy 1.18.1, treeswift 1.1.51, PyYAML 6.0.5, pytest 9.2.0. `pyproject.toml`
+pins only lower bounds, so to reproduce exactly:
+
+```bash
+pip install "numpy==2.5.5" "pandas==3.1.2" "scipy==1.18.1" "treeswift==1.1.51" "pyyaml==6.0.5" "pytest==9.2.0"
+```
+
+### 4. Verify the install
+
+```bash
+reassortment-detector --help
+pytest -q          # expect 89 passed
+```
+
+### 5. Put the data in place
+
+```bash
+mkdir -p data/raw/trees data/results data/subsets
+# copy members.tsv to data/raw/ and the IQ-TREE outputs to data/raw/trees/
+md5sum -c docs/data_manifest.md5
+```
+
+### 6. Rebuild the 10% subset
+
+Seeded, so it reproduces byte for byte:
+
+```bash
+python scripts/make_subset.py \
+  --metadata data/raw/members.tsv \
+  --output data/subsets/members_10pct.tsv \
+  --fraction 0.10 --seed 20251215
+```
+
+Expect **12,436 assemblies / 99,488 rows / 8 segments**.
+
+### 7. Run the pipeline
+
+The eight-segment run behind every number in `docs/call_quality_plan.md`. Note
+that **NS has no `.contree`**, so its `.treefile` is passed instead; this is why
+the run uses explicit `--segment-tree` rather than `--trees-dir`.
+
+```bash
+python -m reassortment_detector.cli \
+  -m data/subsets/members_10pct.tsv \
+  -o data/results/out_allyears \
+  -s HA=data/raw/trees/HA.contree,data/raw/trees/HA.ufboot \
+  -s MP=data/raw/trees/MP.contree,data/raw/trees/MP.ufboot \
+  -s NA=data/raw/trees/NA.contree,data/raw/trees/NA.ufboot \
+  -s NP=data/raw/trees/NP.contree,data/raw/trees/NP.ufboot \
+  -s NS=data/raw/trees/NS.treefile,data/raw/trees/NS.ufboot \
+  -s PA=data/raw/trees/PA.contree,data/raw/trees/PA.ufboot \
+  -s PB1=data/raw/trees/PB1.contree,data/raw/trees/PB1.ufboot \
+  -s PB2=data/raw/trees/PB2.contree,data/raw/trees/PB2.ufboot \
+  -c config/default_config.yaml -p standard_95 \
+  --skip-subtrees -j 6 --no-progress
+```
+
+Expect `8924 Reassortant, 1927 Candidate, 580 Non-Reassortant, 0 Not Analysed`.
+Add `--since 2009` to restrict the **target** window to 2009 onward, which gives
+11,431 classified assemblies; the reference population stays whole either way.
+
+### 8. The null control
+
+```bash
+python -m reassortment_detector.cli \
+  -m data/subsets/members_10pct.tsv -o data/results/out_control \
+  -s MP=data/raw/trees/MP.contree,data/raw/trees/MP.ufboot \
+  --control-segment MP -c config/default_config.yaml -p standard_95 --no-progress
+```
+
+Expect **0 conflicts at every threshold**.
+
+## Data you must supply
+
+Not in git: `.gitignore` excludes `data/raw/*`, `data/results/*` and
+`data/subsets/*`. Together these are about **820 MB**, which is why.
+
+| File | Size | MD5 |
+| :--- | ---: | :--- |
+| `data/raw/members.tsv` | 124,278,940 | `b71aa663d0776a863a7a7b65a5a5d601` |
+| `data/raw/trees/HA.contree` | 359,049 | `1995bf8cd59e9a982550d3437fe58918` |
+| `data/raw/trees/MP.contree` | 191,438 | `5eabf4f58feb054eb4ada49d0e8e938e` |
+| `data/raw/trees/NA.contree` | 331,987 | `d568f31aca7017c6ff9848e9d2fd344d` |
+| `data/raw/trees/NP.contree` | 261,300 | `b56cca56d6a737d51d4786ce28cbc7da` |
+| `data/raw/trees/PA.contree` | 277,880 | `d2ef0f558f0914c947b4a08aa941aa11` |
+| `data/raw/trees/PB1.contree` | 301,977 | `1b51b4d7a14320facbb2485e63894317` |
+| `data/raw/trees/PB2.contree` | 294,495 | `3959b1ebea7ba45c2484114b4477f836` |
+| `data/raw/trees/HA.ufboot` | 111,854,000 | `be92ac2e00018488fa4c141b7332dc8b` |
+| `data/raw/trees/MP.ufboot` | 60,088,000 | `fa479e58940b6f918ecf4f5c0f6f7d21` |
+| `data/raw/trees/NA.ufboot` | 103,688,000 | `9f263a767f5793fc315d6057cc9bc2dd` |
+| `data/raw/trees/NP.ufboot` | 82,264,000 | `cfb9ebf738f6a512758349c3fab67e8b` |
+| `data/raw/trees/NS.ufboot` | 76,818,000 | `522f419b3fa92cd4d65a3fe86bb662a2` |
+| `data/raw/trees/PA.ufboot` | 86,827,000 | `ce403bc25480c4e50266e89de8d9a866` |
+| `data/raw/trees/PB1.ufboot` | 94,745,000 | `cbfba57b8d7f603ae5a6d0d111762400` |
+| `data/raw/trees/PB2.ufboot` | 92,224,000 | `069fcb67cf826f693c67a88846fc1ffd` |
+| `data/raw/trees/NS.treefile` | 230,413 | `e4dc331c100bdcae1df855b31698298a` |
+
+**`NS.contree` does not exist** — only `NS.treefile`. Any command using all eight
+segments must pass NS explicitly, as step 7 does; `--trees-dir` alone will skip it.
+
+The remaining `.treefile` outputs are present but unused by the runs above:
+HA `5bdf5fef0586ce0807b2ed6d7ac73efe`, MP `299e37def461de2a13e5b343f13e4570`,
+NA `9d6ea6325d07c85c5719378c27e27745`, NP `7d9fb2668e30c6cd4e4428c97f880fce`,
+PA `cbfd4c82a2790bcd9634152195bc1fce`, PB1 `0d9f906ebca766215ec834f87eb340e2`,
+PB2 `aabfa5e902111b4659840a91dea126c3`.
+
+Everything under `data/subsets/` and `data/results/` is **regenerated** by steps 6
+to 8 and never needs copying.
 
 ## Installation
 
@@ -83,7 +256,9 @@ pytest -v
 ## Input Requirements
 
 ### 1. Metadata Table
-A semicolon-delimited (`;`) table containing the following required columns:
+A delimited table containing the following required columns. The shipped
+`config/default_config.yaml` sets `metadata.delimiter: "\t"`, so a **tab**-separated
+table is the default; change that key for semicolon- or comma-separated input.
 
 ```text
 organism;cluster_number;centroid;accession;assembly;segment;genotype;ha_subtype;na_subtype;host;country;collection_date;length;identity_to_centroid

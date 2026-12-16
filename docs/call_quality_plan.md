@@ -476,7 +476,7 @@ Before anything merges to `main`:
 | 1 | §7 defect fixes (5a, 5b) | none — merge to `main` | done 2026-12-16 |
 | 2 | §2 classification baseline | none — definition only | decided 2026-12-16 |
 | 3 | §3 null controls | needs §2 | self-against-self done 2026-12-16; permutation outstanding |
-| 4 | §2 clade assignment and constellations | needs §2, §3 | |
+| 4 | §2 clade assignment and constellations | needs §2, §3 | redirected — see §10 |
 | 5 | §4 screening metrics | needs §3 | |
 | 6 | §5 support statistic | needs §3 | |
 | 7 | §6 call semantics | needs §3, §5 | |
@@ -490,6 +490,81 @@ the target is defined: measuring the false-positive rate for "any discordance
 anywhere" measures the wrong quantity, however carefully. Steps 5–7 are
 retained but demoted — §2.1 shows they cannot fix the call rate on their own,
 so they are calibration of a method whose target §2 supplies.
+
+## 10. Forward plan (set 2026-12-16)
+
+The baseline work was redirected by one measurement, recorded in §10.1. What
+follows replaces the open half of §9's running order.
+
+### 10.1 The detection floor is a stratum property, not a date
+
+Treating every pre-2009 genome as a negative gives a 97.4% apparent
+false-positive rate: 979 of 1,005 are called reassortant and none is called
+non-reassortant. That does not measure the method, because the floor is a blank
+rather than a label set — and the floor contains 41 mixed-subtype co-infection
+assemblies and four reference genomes of pandemic reassortant lineages (1968
+H2N2, 2004 H3N2), so asserting it clean would contradict both the literature and
+this branch's own mixed-subtype rule.
+
+The gradient is also not chronological. It is population composition: the
+pre-2009 set is rich in diverse avian subtypes (H3N8, H4N6, H6N2, H10N7, H11N9)
+while post-2009 is H3N2-human heavy, and cross-lineage distance is what drives
+the signal. Holding subtype and host constant, at breadth <=5 and depth >=0.5:
+
+| stratum | n pre | n post | floor % | post % | excess |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| H3N2 / human | 274 | 4,550 | 0.4% | 0.4% | -0.0 pp |
+| H1N1 / human | 111 | 3,072 | 7.2% | 6.2% | -1.0 pp |
+| H1N1 / swine | 63 | 327 | 57.1% | 66.4% | **+9.2 pp** |
+| H3N2 / swine | 33 | 264 | 75.8% | 66.7% | -9.1 pp |
+
+The floor reads about zero in human H3N2 and 57-76% in swine, which is
+biologically right: swine are the mixing vessel, so a high baseline of genuine
+incongruence belongs there. Three of four strata show about zero excess and
+swine H1N1 stands out, which is where post-2009 reassortment is documented.
+
+Limits to carry forward: only four strata have >=30 assemblies either side of
+2009 in the 10% subset, the floors rest on 33-274 genomes, and this is a single
+threshold.
+
+### 10.2 Steps, in order
+
+| # | Step | Gate | Why here |
+| :--- | :--- | :--- | :--- |
+| 1 | Per-stratum floor calibration | needs §10.1 | turns the blank into the detection threshold |
+| 2 | Permutation control | none | the only null that binds the screening metrics |
+| 3 | Force-include the validation panel | none | 225 mixed + 7 RefSeq, currently lost to sampling |
+| 4 | Left-edge policy | needs step 1 | too small a prior population must be unclassifiable |
+| 5 | Shallow-and-narrow threshold | needs step 1 | intra-subtype reassortment sits in the discarded quadrant |
+| 6 | Connected-component absorption fix | none | 22.7% of calls name a conflict yet no discordant segment |
+| 7 | Clade assignment and constellations | needs steps 1-4 | the chronology-first novelty test proper |
+
+**Per-stratum floor calibration.** Estimate each subtype-by-host stratum's
+pre-2009 blank, then report a call as excess over that stratum's floor rather
+than as raw incongruence. Open: what to do with a stratum holding too few
+pre-2009 genomes to estimate a blank at all. The honest default is to leave it
+unclassifiable rather than to borrow a neighbouring stratum's floor.
+
+**Permutation control.** Shuffle the assembly-to-tip mapping within a segment and
+rerun. The self-against-self control cannot test the screening metrics, because
+both halves share a consensus tree and the candidate gate must be bypassed for
+it to admit anything at all; only a permutation breaks the association the
+screening metrics depend on.
+
+**Shallow-and-narrow threshold.** Human H3N2 reads 0.4% at breadth <=5, depth
+>=0.5, yet intra-subtype reassortment is well documented there. It is shallow
+because the parents are close relatives, which is exactly the quadrant the
+global filter discards. A single global threshold therefore cannot serve both
+cross-lineage and intra-subtype detection, and the per-stratum floor is what
+makes a per-stratum threshold estimable.
+
+**Depth measure.** Node depth is the better-behaved axis, being markedly less
+confounded with breadth (-0.389 against -0.562), but it showed no accuracy gain
+over patristic divergence on the one biological proxy available
+(surface-polymerase enrichment 1.33x against 1.31x, a tie). Adopt it for axis
+independence, and do not claim it improves detection: that is not established.
+The two disagree on 24.8% of comparisons, so the choice does change which
+genomes are called.
 
 ---
 
