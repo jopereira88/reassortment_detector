@@ -523,9 +523,19 @@ biologically right: swine are the mixing vessel, so a high baseline of genuine
 incongruence belongs there. Three of four strata show about zero excess and
 swine H1N1 stands out, which is where post-2009 reassortment is documented.
 
+Tightening to breadth <=1 and depth >=5 sharpens the separation rather than
+flattening it, which is what a working detector should do: human H3N2 +0.1 pp,
+human H1N1 -1.5 pp, swine H3N2 -4.5 pp, and swine H1N1 **+17.6 pp** (12.7% floor
+against 30.3%). The unstratified row shows why stratification is required at all,
+reading -26 to -37 pp: without it the post-2009 era appears *less* reassortant
+than the floor, because the earlier population is more diverse rather than older.
+
+Full table in `data/results/stratum_floor.tsv`, which is gitignored and therefore
+machine-local; it regenerates from `out_allyears/`.
+
 Limits to carry forward: only four strata have >=30 assemblies either side of
-2009 in the 10% subset, the floors rest on 33-274 genomes, and this is a single
-threshold.
+2009 in the 10% subset, the floors rest on 33-274 genomes, and the swine strata
+in particular are small.
 
 ### 10.2 Steps, in order
 
