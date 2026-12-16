@@ -13,8 +13,10 @@ venv/
 .coverage
 
 # Project data & results
+# Subsets are regenerated deterministically by scripts/make_subset.py
 data/raw/*
 data/results/*
+data/subsets/*
 !data/raw/.gitkeep
 !data/results/.gitkeep
 
