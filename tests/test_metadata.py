@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from reassortment_detector.config import MetadataConfig
@@ -129,3 +130,96 @@ def test_missing_file_raises_file_not_found(tmp_path: Path) -> None:
     """Verify non-existent metadata path raises FileNotFoundError."""
     with pytest.raises(FileNotFoundError):
         load_metadata(tmp_path / "does_not_exist.csv")
+
+def _write_table(path: Path, rows: list[dict[str, object]]) -> Path:
+    """Write a minimal metadata table covering the required columns."""
+    base = {
+        "organism": "Influenza A virus",
+        "cluster_number": ">Cluster 0",
+        "centroid": "C1",
+        "accession": "A1",
+        "assembly": "ASM",
+        "segment": "HA",
+        "genotype": "H1N1",
+        "ha_subtype": "H1",
+        "na_subtype": "N1",
+        "host": "Homo sapiens",
+        "country": "USA",
+        "collection_date": "2009-04-09",
+        "length": 1700,
+        "identity_to_centroid": 100.0,
+    }
+    frame = pd.DataFrame([{**base, **row} for row in rows])
+    frame.to_csv(path, sep="\t", index=False)
+    return path
+
+
+def test_blank_collection_date_imputed_from_sibling_segments(tmp_path: Path) -> None:
+    """Verify a segment with no date borrows the assembly's agreed date."""
+    path = _write_table(
+        tmp_path / "m.tsv",
+        [
+            {"segment": "HA", "accession": "A1", "centroid": "C1", "collection_date": "1934"},
+            {"segment": "NA", "accession": "A2", "centroid": "C2", "collection_date": ""},
+            {"segment": "NP", "accession": "A3", "centroid": "C3", "collection_date": "1934"},
+        ],
+    )
+    idx = load_metadata(path, config=MetadataConfig(delimiter="\t"))
+    rec = idx.records.set_index("segment")
+
+    assert rec.loc["NA", "collection_date"] == "1934"
+    assert bool(rec.loc["NA", "collection_date_imputed"]) is True
+    # Observed values must not be marked as imputed.
+    assert bool(rec.loc["HA", "collection_date_imputed"]) is False
+
+
+def test_imputation_never_invents_precision(tmp_path: Path) -> None:
+    """Verify disagreeing precisions collapse to the coarsest shared value."""
+    path = _write_table(
+        tmp_path / "m.tsv",
+        [
+            {"segment": "HA", "accession": "A1", "centroid": "C1", "collection_date": "1999-03-15"},
+            {"segment": "NA", "accession": "A2", "centroid": "C2", "collection_date": ""},
+            {"segment": "NP", "accession": "A3", "centroid": "C3", "collection_date": "1999"},
+        ],
+    )
+    idx = load_metadata(path, config=MetadataConfig(delimiter="\t"))
+    rec = idx.records.set_index("segment")
+
+    # Year agrees, day does not exist in every record: do not fabricate one.
+    assert rec.loc["NA", "collection_date"] == "1999"
+
+
+def test_conflicting_sibling_dates_are_not_imputed(tmp_path: Path) -> None:
+    """Verify genuinely disagreeing dates leave the blank in place."""
+    path = _write_table(
+        tmp_path / "m.tsv",
+        [
+            {"segment": "HA", "accession": "A1", "centroid": "C1", "collection_date": "1999"},
+            {"segment": "NA", "accession": "A2", "centroid": "C2", "collection_date": ""},
+            {"segment": "NP", "accession": "A3", "centroid": "C3", "collection_date": "2009"},
+        ],
+    )
+    idx = load_metadata(path, config=MetadataConfig(delimiter="\t"))
+    rec = idx.records.set_index("segment")
+
+    assert rec.loc["NA", "collection_date"] == ""
+    assert bool(rec.loc["NA", "collection_date_imputed"]) is False
+
+
+def test_imputation_can_be_disabled(tmp_path: Path) -> None:
+    """Verify the config switch leaves blanks untouched."""
+    path = _write_table(
+        tmp_path / "m.tsv",
+        [
+            {"segment": "HA", "accession": "A1", "centroid": "C1", "collection_date": "1934"},
+            {"segment": "NA", "accession": "A2", "centroid": "C2", "collection_date": ""},
+        ],
+    )
+    idx = load_metadata(
+        path, config=MetadataConfig(delimiter="\t", impute_collection_date=False)
+    )
+    rec = idx.records.set_index("segment")
+
+    assert rec.loc["NA", "collection_date"] == ""
+    assert not bool(idx.records["collection_date_imputed"].any())

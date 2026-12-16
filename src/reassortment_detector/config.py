@@ -24,11 +24,17 @@ class MetadataConfig:
         Minimum number of mapped segments required to retain an assembly.
     min_sequence_length : int
         Optional minimum sequence length filter (0 disables filtering).
+    impute_collection_date : bool
+        Whether to fill a blank ``collection_date`` from the assembly's other
+        segment rows when those agree. The date belongs to the isolate rather
+        than to each segment, and the chronological baseline needs one per
+        assembly. Imputed values are flagged in ``collection_date_imputed``.
     """
 
     delimiter: str = ";"
     min_segments_per_assembly: int = 2
     min_sequence_length: int = 0
+    impute_collection_date: bool = True
 
 
 @dataclass(frozen=True)
@@ -173,6 +179,7 @@ def load_config(
         delimiter=str(meta_raw.get("delimiter", ";")),
         min_segments_per_assembly=int(meta_raw.get("min_segments_per_assembly", 2)),
         min_sequence_length=int(meta_raw.get("min_sequence_length", 0)),
+        impute_collection_date=bool(meta_raw.get("impute_collection_date", True)),
     )
 
     screen_raw = raw.get("screening", {})

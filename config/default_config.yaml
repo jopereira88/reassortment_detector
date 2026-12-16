@@ -2,6 +2,9 @@ metadata:
   delimiter: "\t"
   min_segments_per_assembly: 2
   min_sequence_length: 0
+  # Fill a blank collection_date from the assembly's other segments when they
+  # agree; imputed values are flagged in collection_date_imputed
+  impute_collection_date: true
 
 screening:
   # Both k-NN overlap and Spearman rank correlation are always evaluated together

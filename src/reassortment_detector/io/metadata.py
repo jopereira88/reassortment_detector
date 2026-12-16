@@ -38,7 +38,8 @@ class MetadataIndex:
     ----------
     records : pd.DataFrame
         Cleaned, deduplicated, and filtered metadata table including
-        ``is_exact_match`` and ``ambiguous_segment`` boolean flags.
+        ``is_exact_match``, ``ambiguous_segment`` and
+        ``collection_date_imputed`` boolean flags.
     assembly_to_tips : dict[str, dict[str, str]]
         Mapping from ``assembly_id`` to ``{segment: centroid_id}``.
     tip_to_assemblies : dict[str, dict[str, set[str]]]
@@ -120,6 +121,7 @@ def load_metadata(
 
     df = _clean_and_filter_rows(df, min_length=cfg.min_sequence_length)
     df = _resolve_duplicates(df)
+    df = _impute_collection_dates(df, enabled=cfg.impute_collection_date)
     df = _filter_incomplete_assemblies(df, min_segments=cfg.min_segments_per_assembly)
 
     assembly_to_tips, tip_to_assemblies = _build_indices(df)
@@ -178,6 +180,95 @@ def _clean_and_filter_rows(df: pd.DataFrame, min_length: int) -> pd.DataFrame:
         | (cleaned["identity_to_centroid"] >= 100.0)
     )
     return cleaned
+
+
+def _impute_collection_dates(df: pd.DataFrame, enabled: bool = True) -> pd.DataFrame:
+    """Fill blank ``collection_date`` values from sibling rows of the same assembly.
+
+    A collection date is a property of the isolate, not of its individual
+    segments, so a segment row lacking one can borrow it from the assembly's
+    other segments. Imputation is applied only when the non-blank sibling
+    dates agree; where they differ in precision, the coarsest shared
+    representation is used rather than inventing a day or month that was never
+    observed. Assemblies whose siblings genuinely disagree, and those with no
+    dated sibling at all, are left blank.
+
+    This matters because the classification baseline is chronological (see
+    ``docs/call_quality_plan.md`` section 2): an assembly with no date cannot be
+    placed relative to its reference population, so it would otherwise drop out
+    of the analysis entirely.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Metadata rows carrying ``assembly`` and ``collection_date`` columns.
+    enabled : bool, optional
+        When ``False``, no value is imputed and every row is flagged as not
+        imputed (default is ``True``).
+
+    Returns
+    -------
+    pd.DataFrame
+        Rows with blanks filled where recoverable and a boolean
+        ``collection_date_imputed`` column marking every filled value, so an
+        imputed date is never mistaken for an observed one.
+    """
+    out = df.copy()
+    out["collection_date"] = out["collection_date"].fillna("").astype(str).str.strip()
+    out["collection_date_imputed"] = False
+
+    if not enabled or out.empty:
+        return out
+
+    blank = out["collection_date"] == ""
+    if not bool(blank.any()):
+        return out
+
+    # Only assemblies that have both a blank and at least one dated row.
+    affected = set(out.loc[blank, "assembly"].unique())
+    for assembly in affected:
+        rows = out["assembly"] == assembly
+        observed = sorted({d for d in out.loc[rows, "collection_date"] if d != ""})
+        if not observed:
+            continue
+
+        resolved = _coarsest_agreeing_date(observed)
+        if resolved is None:
+            continue
+
+        fill = rows & blank
+        out.loc[fill, "collection_date"] = resolved
+        out.loc[fill, "collection_date_imputed"] = True
+
+    return out
+
+
+def _coarsest_agreeing_date(observed: list[str]) -> str | None:
+    """Reduce observed dates to the coarsest representation they all agree on.
+
+    Parameters
+    ----------
+    observed : list[str]
+        Distinct non-blank ``collection_date`` values for one assembly.
+
+    Returns
+    -------
+    str or None
+        ``YYYY-MM-DD``, ``YYYY-MM`` or ``YYYY`` when every value agrees at that
+        precision, otherwise ``None``. Never returns a precision finer than the
+        least precise input, so no day or month is invented.
+    """
+    if not observed:
+        return None
+    if len(observed) == 1:
+        return observed[0]
+
+    # Compare at successively coarser precisions: full date, month, year.
+    for width in (10, 7, 4):
+        truncated = {value[:width] for value in observed}
+        if len(truncated) == 1 and all(len(value) >= width for value in observed):
+            return truncated.pop()
+    return None
 
 
 def _resolve_duplicates(df: pd.DataFrame) -> pd.DataFrame:
