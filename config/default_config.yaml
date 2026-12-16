@@ -28,3 +28,8 @@ phylogeny:
   # Minimum patristic divergence above the >99% cluster noise floor
   min_patristic_divergence: 0.015
   candidate_min_ufboot: 70.0
+  # Tie between the two largest concordant groups (no majority backbone):
+  #   "ambiguous"    - leave the backbone empty and mark the partition ambiguous
+  #   "support_mass" - award backbone to the tied group with the least disputed
+  #                    membership (lowest summed conflict support)
+  backbone_tie_rule: "ambiguous"

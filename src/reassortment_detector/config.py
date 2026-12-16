@@ -8,6 +8,9 @@ from typing import Any
 
 import yaml
 
+#: Recognized strategies for resolving a tie between largest concordant groups.
+BACKBONE_TIE_RULES: frozenset[str] = frozenset({"ambiguous", "support_mass"})
+
 
 @dataclass(frozen=True)
 class MetadataConfig:
@@ -82,12 +85,35 @@ class PhylogenyConfig:
         Minimum patristic distance required to exceed the >99% clustering noise floor.
     candidate_min_ufboot : float
         Lower UFBoot support bound for classifying an assembly as a candidate.
+    backbone_tie_rule : str
+        How to resolve a tie between the two largest concordant groups, where
+        no group holds a majority. ``ambiguous`` (default) reports the
+        partition as explicitly ambiguous and leaves the backbone empty.
+        ``support_mass`` breaks the tie in favour of the tied group with the
+        lower summed conflict support, i.e. the group whose membership the
+        evidence disputes least.
     """
 
     active_profile: str
     profile: StringencyProfile
     min_patristic_divergence: float = 0.015
     candidate_min_ufboot: float = 70.0
+    backbone_tie_rule: str = "ambiguous"
+
+    def __post_init__(self) -> None:
+        """Validate the configured backbone tie rule.
+
+        Raises
+        ------
+        ValueError
+            If ``backbone_tie_rule`` is not a recognized rule name.
+        """
+        if self.backbone_tie_rule not in BACKBONE_TIE_RULES:
+            available = ", ".join(sorted(BACKBONE_TIE_RULES))
+            raise ValueError(
+                f"Unknown backbone_tie_rule '{self.backbone_tie_rule}'. "
+                f"Available: {available}"
+            )
 
 
 @dataclass(frozen=True)
@@ -178,6 +204,7 @@ def load_config(
         profile=profile_cfg,
         min_patristic_divergence=float(phylo_raw.get("min_patristic_divergence", 0.015)),
         candidate_min_ufboot=float(phylo_raw.get("candidate_min_ufboot", 70.0)),
+        backbone_tie_rule=str(phylo_raw.get("backbone_tie_rule", "ambiguous")),
     )
 
     _validate_config(metadata_cfg, screening_cfg, phylogeny_cfg)

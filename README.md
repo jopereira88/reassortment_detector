@@ -183,7 +183,7 @@ reassortment-detector \
 
 Running the pipeline writes the following artifacts to `--output-dir`:
 
-* **`reassortment_calls.tsv`**: Per-assembly summary containing `status` (`Reassortant (High Confidence)`, `Candidate / Inconclusive`, or `Non-Reassortant`), `reason`, `backbone_segments`, `discordant_segments`, `concordance_groups`, `max_ufboot_support`, `max_patristic_divergence`, `min_knn_overlap`, `min_spearman_rho`, `mapping_resolution_flag`, closest backbone/discordant neighbor annotations, and metadata fields.
+* **`reassortment_calls.tsv`**: Per-assembly summary containing `status` (`Reassortant (High Confidence)`, `Candidate / Inconclusive`, `Non-Reassortant`, or `Not Analysed` when fewer than two of the assembly's segments had a tree), `reason`, `mapped_segments`, `analysed_segments`, `unanalysed_segments`, `backbone_segments`, `discordant_segments`, `concordance_groups`, `partition_ambiguous`, `max_ufboot_support`, `max_patristic_divergence`, `min_knn_overlap`, `min_spearman_rho`, `mapping_resolution_flag`, closest backbone/discordant neighbor annotations, and metadata fields.
 * **`pairwise_metrics.tsv`**: Detailed per-assembly, per-segment-pair metrics combining k-NN overlap, Spearman $\rho$, median cross-segment patristic divergence, and `.ufboot` split conflict frequencies.
 * **`subtrees/subtree_manifest.tsv`** & **`subtrees/<ASSEMBLY>/*.nwk`**: Pruned Newick subtrees for flagged assemblies (each discordant segment plus a representative backbone segment) preserving local and cross-segment context tips for tanglegram inspection.
 

@@ -189,10 +189,34 @@ Confidence)` with an empty `discordant_segments` field and all eight segments in
 a single concordance group. Restrict the matrix to analysed segments and report
 the remainder as not analysed.
 
+*Decided (2026-12-16):* matrix axes are restricted to segments with loaded
+trees, passed in from the CLI. The calls table gains `analysed_segments` and
+`unanalysed_segments` alongside the existing `mapped_segments`, which keeps its
+meaning of every segment in the metadata.
+
+A consequence needing its own label: once unanalysed segments are excluded, an
+assembly may retain fewer than two analysed segments, leaving no pair to
+compare. Reporting those as `Non-Reassortant` would assert an absence of
+reassortment that was never measured, so they take a fourth status,
+**`Not Analysed`**, with reason `insufficient_analysed_segments`. Consumers
+counting three statuses must be updated.
+
 **5b. Backbone tie rule.** When the two largest concordant groups tie, backbone
 is empty and every conflicting segment is labelled discordant. On the subset this
 fired for 2,323 assemblies. Decide whether to break the tie (by support mass, for
 instance) or to report the partition as explicitly ambiguous.
+
+*Decided (2026-12-16):* both, behind `phylogeny.backbone_tie_rule`, defaulting
+to `ambiguous` per ground rule 1. The unresolved case is now marked by a
+`partition_ambiguous` column rather than left implicit in an empty backbone.
+
+A limit found while implementing `support_mass`: with exactly **two** groups the
+rule cannot fire, because both groups share the same set of cross-group pairs
+and so carry identical external conflict mass by construction. It can only
+separate tied groups when there are three or more. A two-segment conflict, and
+any clean 2-vs-2 split, therefore stays ambiguous under either rule — the
+symmetry is in the data, not in the tie-breaker. How much of the observed 2,323
+this leaves untouched is a measurement for §2.
 
 **5c. Consensus/replicate mismatch.** Distances come from a `.contree` collapsed
 at the profile threshold, while splits come from uncollapsed `.ufboot`
@@ -241,3 +265,12 @@ varies only the centroid block size, calling `compute_knn_overlap` and
 
 Scripts for both belong in `scripts/` on this branch (step 1 of §8), so the
 figures can be regenerated rather than trusted.
+
+*Added (2026-12-16):*
+
+- `scripts/make_subset.py` — seeded assembly-level subset. The §6 runs used
+  `--fraction 0.10 --seed 20251215`, giving 12,436 assemblies over all eight
+  segments. Segment restriction is now a separate `--segments` option rather
+  than a requirement, since 5a no longer corrupts the partition.
+- `scripts/compare_calls.py` — per-assembly diff of two `reassortment_calls.tsv`
+  files, reporting status transitions rather than totals alone, as §7 requires.

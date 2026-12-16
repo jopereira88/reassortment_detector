@@ -19,6 +19,7 @@ from reassortment_detector.config import (
 from reassortment_detector.core.classifier import (
     STATUS_CANDIDATE,
     STATUS_NON_REASSORTANT,
+    STATUS_NOT_ANALYSED,
     STATUS_REASSORTANT,
     classify_all_assemblies,
 )
@@ -410,6 +411,7 @@ def run_pipeline(
         screening_summary=screening_summary,
         split_summary=split_summary,
         phylogeny_config=pipeline_cfg.phylogeny,
+        analysed_segments=tuple(segment_trees.keys()),
         progress=show_progress,
         stage_position=(5, n_stages),
     )
@@ -447,12 +449,15 @@ def run_pipeline(
     n_non_reassortant = sum(
         1 for c in classifications if c.status == STATUS_NON_REASSORTANT
     )
+    n_not_analysed = sum(1 for c in classifications if c.status == STATUS_NOT_ANALYSED)
 
     LOGGER.info(
-        "Classification complete: %d Reassortant, %d Candidate, %d Non-Reassortant",
+        "Classification complete: %d Reassortant, %d Candidate, "
+        "%d Non-Reassortant, %d Not Analysed",
         n_reassortant,
         n_candidate,
         n_non_reassortant,
+        n_not_analysed,
     )
     LOGGER.info("Reports written to: %s", output_dir)
 
@@ -464,6 +469,7 @@ def run_pipeline(
         "reassortant_count": n_reassortant,
         "candidate_count": n_candidate,
         "non_reassortant_count": n_non_reassortant,
+        "not_analysed_count": n_not_analysed,
     }
 
 

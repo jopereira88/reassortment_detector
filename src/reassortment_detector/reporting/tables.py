@@ -164,11 +164,14 @@ def _build_call_row(
         "reason": call.reason,
         "profile_used": call.profile_used,
         "mapped_segments": ",".join(call.mapped_segments),
+        "analysed_segments": ",".join(call.analysed_segments),
+        "unanalysed_segments": ",".join(call.unanalysed_segments),
         "backbone_segments": ",".join(call.backbone_segments),
         "discordant_segments": ",".join(call.discordant_segments),
         "concordance_groups": ";".join(
             ",".join(group) for group in call.concordance_groups
         ),
+        "partition_ambiguous": call.partition_ambiguous,
         "max_ufboot_support": round(call.max_ufboot_support, 2),
         "max_patristic_divergence": round(call.max_patristic_divergence, 6),
         "min_knn_overlap": round(call.min_knn_overlap, 4),

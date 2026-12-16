@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 import numpy as np
@@ -20,6 +21,7 @@ from reassortment_detector.progress import iter_with_progress
 STATUS_REASSORTANT = "Reassortant (High Confidence)"
 STATUS_CANDIDATE = "Candidate / Inconclusive"
 STATUS_NON_REASSORTANT = "Non-Reassortant"
+STATUS_NOT_ANALYSED = "Not Analysed"
 
 
 @dataclass(frozen=True)
@@ -32,14 +34,22 @@ class AssemblyClassification:
         Assembly identifier.
     status : str
         Classification label: ``Reassortant (High Confidence)``,
-        ``Candidate / Inconclusive``, or ``Non-Reassortant``.
+        ``Candidate / Inconclusive``, ``Non-Reassortant``, or ``Not Analysed``
+        when fewer than two of the assembly's segments carried a tree.
     reason : str
         Machine-readable justification for the assigned status.
     profile_used : str
         Active phylogenetic stringency profile (e.g., ``strict_99``,
         ``standard_95``, ``permissive_90``).
     mapped_segments : tuple[str, ...]
-        Sorted tuple of segments mapped to this assembly.
+        Sorted tuple of segments mapped to this assembly in the metadata,
+        whether or not each was analysed.
+    analysed_segments : tuple[str, ...]
+        Segments that carried a loaded tree and therefore formed the axes of
+        the conflict matrix. Only these can enter a concordance group.
+    unanalysed_segments : tuple[str, ...]
+        Mapped segments excluded for lack of a tree. Reported as not analysed
+        rather than counted as concordant.
     backbone_segments : tuple[str, ...]
         Segments forming the unique majority concordant backbone.
     discordant_segments : tuple[str, ...]
@@ -47,6 +57,11 @@ class AssemblyClassification:
         segments in a symmetric tie).
     concordance_groups : tuple[tuple[str, ...], ...]
         Connected components of the concordance graph for this assembly.
+    partition_ambiguous : bool
+        ``True`` when the assembly's segments split into more than one
+        concordance group but no group holds a majority, so no backbone could
+        be identified. The discordant set then lists every conflicting segment
+        rather than the reassorted ones, and must not be read as the latter.
     max_ufboot_support : float
         Maximum bootstrap conflict support observed across all segment pairs.
     max_patristic_divergence : float
@@ -70,9 +85,12 @@ class AssemblyClassification:
     reason: str
     profile_used: str
     mapped_segments: tuple[str, ...]
+    analysed_segments: tuple[str, ...]
+    unanalysed_segments: tuple[str, ...]
     backbone_segments: tuple[str, ...]
     discordant_segments: tuple[str, ...]
     concordance_groups: tuple[tuple[str, ...], ...]
+    partition_ambiguous: bool
     max_ufboot_support: float
     max_patristic_divergence: float
     min_knn_overlap: float
@@ -153,7 +171,18 @@ def classify_assembly(
         groups, backbone, discordant = partition_backbone_and_discordant(
             segments=conflict_matrix.segments,
             conflict_mask=conflict_matrix.candidate_conflict_mask,
+            tie_rule=phylogeny_config.backbone_tie_rule,
+            support_matrix=conflict_matrix.ufboot_matrix,
         )
+    elif k_seg < 2:
+        # Fewer than two analysed segments: no segment pair existed to compare,
+        # so concordance was never tested. Reporting this as Non-Reassortant
+        # would assert an absence of reassortment that was never measured.
+        status = STATUS_NOT_ANALYSED
+        reason = "insufficient_analysed_segments"
+        groups = conflict_matrix.concordance_groups
+        backbone = conflict_matrix.backbone_segments
+        discordant = ()
     else:
         status = STATUS_NON_REASSORTANT
         reason = "concordant"
@@ -166,10 +195,15 @@ def classify_assembly(
         status=status,
         reason=reason,
         profile_used=phylogeny_config.active_profile,
-        mapped_segments=conflict_matrix.segments,
+        mapped_segments=tuple(
+            sorted(conflict_matrix.segments + conflict_matrix.unanalysed_segments)
+        ),
+        analysed_segments=conflict_matrix.segments,
+        unanalysed_segments=conflict_matrix.unanalysed_segments,
         backbone_segments=backbone,
         discordant_segments=discordant,
         concordance_groups=groups,
+        partition_ambiguous=(len(groups) > 1 and not backbone),
         max_ufboot_support=max_uf,
         max_patristic_divergence=max_div,
         min_knn_overlap=min_knn,
@@ -186,6 +220,7 @@ def classify_all_assemblies(
     screening_summary: ScreeningSummary,
     split_summary: SplitConfirmationSummary,
     phylogeny_config: PhylogenyConfig,
+    analysed_segments: Iterable[str] | None = None,
     progress: bool = False,
     stage_position: tuple[int, int] | None = None,
 ) -> tuple[list[AssemblyClassification], dict[str, AssemblyConflictMatrix]]:
@@ -201,6 +236,11 @@ def classify_all_assemblies(
         Bootstrap split confirmation summary.
     phylogeny_config : PhylogenyConfig
         Active stringency profile (99%, 95%, or 90%) and noise floor.
+    analysed_segments : Iterable[str] or None, optional
+        Segments for which trees were loaded. Conflict matrix axes are
+        restricted to these so that a segment lacking a tree cannot read as
+        concordant with every other segment. ``None`` admits all mapped
+        segments (legacy behaviour).
     progress : bool, optional
         Whether to render live progress bars (default is ``False``).
     stage_position : tuple[int, int] or None, optional
@@ -216,6 +256,7 @@ def classify_all_assemblies(
         screening_summary=screening_summary,
         split_summary=split_summary,
         phylogeny_config=phylogeny_config,
+        analysed_segments=analysed_segments,
         progress=progress,
         stage_position=stage_position,
     )
