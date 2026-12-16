@@ -100,8 +100,8 @@ depth, not confidence**, and no step in the original plan supplied it.
 ### 2.2 The classification baseline
 
 *Decided 2026-12-16.* A call is about a **constellation that is new at the time
-it appears**, judged against a reference population stratified by **subtype ×
-host × time window**, with chronology primary.
+it appears**, judged against a reference population defined by **time**, with subtype and
+host reported alongside rather than used to partition it (revised below).
 
 Chronology is primary because reassortment is directional: a genome can only
 draw segments from lineages that already exist. Novelty must therefore be
@@ -117,9 +117,29 @@ Definitions, for an assembly *X* with collection date *t*:
 2. **Constellation.** *K(X)* is the tuple of *C_s* over the analysed segments.
    This is the genotype the metadata lacks: its `genotype` column holds only
    the HA/NA subtype, which says nothing about the internal genes.
-3. **Reference population.** *R(X)* = assemblies with the same HA/NA subtype
-   and host, and `collection_date` **strictly before** *t*, optionally bounded
-   to a lookback window *W*.
+3. **Reference population.** *R(X)* = assemblies with `collection_date`
+   **strictly before** *t*, optionally bounded to a lookback window *W*.
+   Subtype and host are recorded and reported, **not** used to partition the
+   reference population.
+
+   *Revised 2026-12-16 (loosened).* The original definition made subtype and
+   host hard keys. Measured against the data, that narrows the definition for
+   no gain: in the 2009-onward window there are 1,667 distinct subtype x host
+   strata and **1,373 of them (82%) hold fewer than 10 assemblies**, while
+   H3N2/human and H1N1/human alone hold 67% of the data. Hard stratification
+   would therefore leave most non-seasonal genomes with no usable reference
+   population and render them unclassifiable — the very genomes most likely to
+   carry a real reassortment.
+
+   Worse, it builds in a contradiction: a reassortant frequently *changes* its
+   subtype, since HA and NA are themselves segments. Keying the reference
+   population on subtype asks whether a genome is novel among genomes that
+   already share its defining trait, which suppresses exactly the events of
+   interest. The same applies to host for any cross-species reassortment.
+
+   Chronology stays primary and does the work on its own. Subtype and host
+   become annotations on the call, and donor search runs across all subtypes
+   and hosts.
 4. **Call.** *X* is a reassortment **event** iff *K(X)* occurs in no member of
    *R(X)*. If *K(X)* has prior occurrence, *X* **inherited** it and is not an
    independent event. If *R(X)* is smaller than *n_min*, *X* is
@@ -136,11 +156,12 @@ the unit of inference becomes the dated event, not the assembly, and the
   2026), so a constellation can look new purely because its predecessor was
   never collected. This is the principal threat and §3's controls must
   quantify it before any novelty claim is published.
-- **Host stratification is not donor search.** If *R(X)* is restricted by host,
-  a swine-to-human reassortant looks new in humans although its constellation
-  already existed in swine. Stratify the *expectation* by host, but search
-  *donors* across all hosts and report the donor's host; otherwise every host
-  jump reads as a reassortment.
+- **Host and subtype are annotations, not keys.** Restricting *R(X)* by host
+  would make a swine-to-human reassortant look new in humans although its
+  constellation already existed in swine, so every host jump would read as a
+  reassortment. Restricting by subtype is worse still, since a reassortant
+  often changes subtype. Both are reported, and donor search spans all hosts
+  and subtypes.
 - **The left edge must not default to non-reassortant.** The earliest genomes in
   any stratum have no prior population. They are unclassifiable, and recording
   them as `Non-Reassortant` would repeat the error of asserting an absence that

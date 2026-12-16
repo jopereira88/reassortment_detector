@@ -12,6 +12,7 @@ from reassortment_detector.core.classifier import (
     STATUS_NON_REASSORTANT,
     STATUS_NOT_ANALYSED,
     STATUS_REASSORTANT,
+    classify_all_assemblies,
     classify_assembly,
 )
 from reassortment_detector.core.distances import (
@@ -427,3 +428,37 @@ def test_unanalysable_assembly_is_not_called_non_reassortant() -> None:
     assert call.analysed_segments == ("HA",)
     assert call.unanalysed_segments == ("NA", "PB2")
     assert call.partition_ambiguous is False
+
+
+def test_target_window_narrows_calls_but_not_the_reference_population() -> None:
+    """Verify a target restriction limits the call set only.
+
+    Assemblies outside the window must still be present in the index, so they
+    remain available as the earlier population a target is compared against.
+    """
+    assembly_to_tips = {
+        "OLD": {"HA": "ha_1", "PB2": "pb2_1"},
+        "NEW": {"HA": "ha_2", "PB2": "pb2_2"},
+    }
+    cfg = PhylogenyConfig(
+        active_profile="standard_95",
+        profile=StringencyProfile(95.0, 95.0, 95.0),
+    )
+    screening = ScreeningSummary(
+        pair_results=[], candidate_pairs=[], candidate_assemblies=(), segment_matrices={}
+    )
+    splits = SplitConfirmationSummary(pair_conflicts=[], confirmed_pairs=[], candidate_pairs=[])
+    index = _metadata_index_for(assembly_to_tips)
+
+    calls, matrices = classify_all_assemblies(
+        metadata_index=index,
+        screening_summary=screening,
+        split_summary=splits,
+        phylogeny_config=cfg,
+        analysed_segments=("HA", "PB2"),
+        target_assemblies=("NEW",),
+    )
+
+    assert [c.assembly for c in calls] == ["NEW"]
+    # The excluded assembly keeps its matrix, so it is still available as context.
+    assert set(matrices) == {"OLD", "NEW"}

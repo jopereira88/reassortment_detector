@@ -485,6 +485,7 @@ def run_pipeline(
         split_summary=split_summary,
         phylogeny_config=pipeline_cfg.phylogeny,
         analysed_segments=tuple(segment_trees.keys()),
+        target_assemblies=target_assemblies,
         progress=show_progress,
         stage_position=(5, n_stages),
     )

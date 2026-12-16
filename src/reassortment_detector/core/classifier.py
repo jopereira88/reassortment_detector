@@ -221,6 +221,7 @@ def classify_all_assemblies(
     split_summary: SplitConfirmationSummary,
     phylogeny_config: PhylogenyConfig,
     analysed_segments: Iterable[str] | None = None,
+    target_assemblies: Iterable[str] | None = None,
     progress: bool = False,
     stage_position: tuple[int, int] | None = None,
 ) -> tuple[list[AssemblyClassification], dict[str, AssemblyConflictMatrix]]:
@@ -241,6 +242,12 @@ def classify_all_assemblies(
         restricted to these so that a segment lacking a tree cannot read as
         concordant with every other segment. ``None`` admits all mapped
         segments (legacy behaviour).
+    target_assemblies : Iterable[str] or None, optional
+        Restrict which assemblies are classified, e.g. to a collection-date
+        window. Every assembly still contributes to the trees and to the
+        screening and split stages, so the ones left out remain available as
+        the reference population; only the call set is narrowed. ``None``
+        classifies every assembly.
     progress : bool, optional
         Whether to render live progress bars (default is ``False``).
     stage_position : tuple[int, int] or None, optional
@@ -264,8 +271,14 @@ def classify_all_assemblies(
     flags_by_asm = _extract_assembly_mapping_flags(metadata_index)
     classifications: list[AssemblyClassification] = []
 
+    if target_assemblies is None:
+        to_classify = metadata_index.assemblies
+    else:
+        targets = set(target_assemblies)
+        to_classify = tuple(a for a in metadata_index.assemblies if a in targets)
+
     for assembly_id in iter_with_progress(
-        metadata_index.assemblies,
+        to_classify,
         label="Classifying",
         enabled=progress,
         stage_position=stage_position,
