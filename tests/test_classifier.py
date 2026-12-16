@@ -462,3 +462,78 @@ def test_target_window_narrows_calls_but_not_the_reference_population() -> None:
     assert [c.assembly for c in calls] == ["NEW"]
     # The excluded assembly keeps its matrix, so it is still available as context.
     assert set(matrices) == {"OLD", "NEW"}
+
+
+def _mixed_cfg(enabled: bool = True) -> PhylogenyConfig:
+    """Profile with the mixed-subtype rule switched on or off."""
+    return PhylogenyConfig(
+        active_profile="standard_95",
+        profile=StringencyProfile(95.0, 95.0, 95.0),
+        min_patristic_divergence=0.015,
+        candidate_min_ufboot=70.0,
+        call_mixed_subtype_as_reassortant=enabled,
+    )
+
+
+def test_mixed_subtype_annotation_calls_reassortant_with_its_own_reason() -> None:
+    """Verify a mixed-sample assembly is called on the annotation, and says so."""
+    cfg = _mixed_cfg()
+    mat = build_assembly_conflict_matrix(
+        "ASM_MIX",
+        ("HA", "NA", "PB2"),
+        [_make_screening("ASM_MIX", "HA", "NA", knn=1.0, rho=0.99, div=0.002)],
+        [],
+        cfg,
+    )
+    call = classify_assembly(
+        mat, cfg, all_exact_match=True, has_ambiguous_segment=False,
+        mixed_subtype_sample=True,
+    )
+
+    assert call.status == STATUS_REASSORTANT
+    assert call.reason == "mixed_subtype_annotation"
+    assert call.mixed_subtype_sample is True
+
+
+def test_confirmed_conflict_outranks_the_mixed_annotation() -> None:
+    """Verify phylogenetic confirmation keeps its reason, with the flag retained.
+
+    The reason field must record how a call was reached, so a measured call is
+    never relabelled as an annotation-derived one.
+    """
+    cfg = _mixed_cfg()
+    mat = build_assembly_conflict_matrix(
+        "ASM_BOTH",
+        ("HA", "PB2"),
+        [_make_screening("ASM_BOTH", "HA", "PB2", knn=0.0, rho=-0.3, div=0.2, is_cand=True)],
+        [_make_split_conflict("ASM_BOTH", "HA", "PB2", ufboot=98.0)],
+        cfg,
+    )
+    call = classify_assembly(
+        mat, cfg, all_exact_match=True, has_ambiguous_segment=False,
+        mixed_subtype_sample=True,
+    )
+
+    assert call.status == STATUS_REASSORTANT
+    assert call.reason == "confirmed_ufboot_and_divergence"
+    assert call.mixed_subtype_sample is True
+
+
+def test_mixed_rule_can_be_disabled_leaving_the_flag_visible() -> None:
+    """Verify switching the rule off restores the measured call but keeps the flag."""
+    cfg = _mixed_cfg(enabled=False)
+    mat = build_assembly_conflict_matrix(
+        "ASM_MIX",
+        ("HA", "NA", "PB2"),
+        [_make_screening("ASM_MIX", "HA", "NA", knn=1.0, rho=0.99, div=0.002)],
+        [],
+        cfg,
+    )
+    call = classify_assembly(
+        mat, cfg, all_exact_match=True, has_ambiguous_segment=False,
+        mixed_subtype_sample=True,
+    )
+
+    assert call.status == STATUS_NON_REASSORTANT
+    assert call.reason == "concordant"
+    assert call.mixed_subtype_sample is True

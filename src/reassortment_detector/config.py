@@ -98,6 +98,12 @@ class PhylogenyConfig:
         ``support_mass`` breaks the tie in favour of the tied group with the
         lower summed conflict support, i.e. the group whose membership the
         evidence disputes least.
+    call_mixed_subtype_as_reassortant : bool
+        Whether an assembly whose source annotation reports a mixed-subtype
+        sample is called reassortant on that basis. Such a call carries the
+        reason ``mixed_subtype_annotation``, so it stays distinguishable from
+        one confirmed phylogenetically; a confirmed conflict keeps its own
+        reason and takes precedence.
     """
 
     active_profile: str
@@ -105,6 +111,7 @@ class PhylogenyConfig:
     min_patristic_divergence: float = 0.015
     candidate_min_ufboot: float = 70.0
     backbone_tie_rule: str = "ambiguous"
+    call_mixed_subtype_as_reassortant: bool = True
 
     def __post_init__(self) -> None:
         """Validate the configured backbone tie rule.
@@ -212,6 +219,9 @@ def load_config(
         min_patristic_divergence=float(phylo_raw.get("min_patristic_divergence", 0.015)),
         candidate_min_ufboot=float(phylo_raw.get("candidate_min_ufboot", 70.0)),
         backbone_tie_rule=str(phylo_raw.get("backbone_tie_rule", "ambiguous")),
+        call_mixed_subtype_as_reassortant=bool(
+            phylo_raw.get("call_mixed_subtype_as_reassortant", True)
+        ),
     )
 
     _validate_config(metadata_cfg, screening_cfg, phylogeny_cfg)

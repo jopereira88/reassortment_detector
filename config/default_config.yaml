@@ -36,3 +36,7 @@ phylogeny:
   #   "support_mass" - award backbone to the tied group with the least disputed
   #                    membership (lowest summed conflict support)
   backbone_tie_rule: "ambiguous"
+  # Call an assembly reassortant when its source annotation reports a
+  # mixed-subtype sample (co-infection). Such calls carry the reason
+  # "mixed_subtype_annotation" so they stay separable from confirmed ones.
+  call_mixed_subtype_as_reassortant: true

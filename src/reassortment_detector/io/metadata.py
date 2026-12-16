@@ -38,8 +38,8 @@ class MetadataIndex:
     ----------
     records : pd.DataFrame
         Cleaned, deduplicated, and filtered metadata table including
-        ``is_exact_match``, ``ambiguous_segment`` and
-        ``collection_date_imputed`` boolean flags.
+        ``is_exact_match``, ``ambiguous_segment``,
+        ``collection_date_imputed`` and ``mixed_subtype_sample`` boolean flags.
     assembly_to_tips : dict[str, dict[str, str]]
         Mapping from ``assembly_id`` to ``{segment: centroid_id}``.
     tip_to_assemblies : dict[str, dict[str, set[str]]]
@@ -122,6 +122,7 @@ def load_metadata(
     df = _clean_and_filter_rows(df, min_length=cfg.min_sequence_length)
     df = _resolve_duplicates(df)
     df = _impute_collection_dates(df, enabled=cfg.impute_collection_date)
+    df = _flag_mixed_subtype_samples(df)
     df = _filter_incomplete_assemblies(df, min_segments=cfg.min_segments_per_assembly)
 
     assembly_to_tips, tip_to_assemblies = _build_indices(df)
@@ -180,6 +181,42 @@ def _clean_and_filter_rows(df: pd.DataFrame, min_length: int) -> pd.DataFrame:
         | (cleaned["identity_to_centroid"] >= 100.0)
     )
     return cleaned
+
+
+def _flag_mixed_subtype_samples(df: pd.DataFrame) -> pd.DataFrame:
+    """Flag assemblies whose source annotation reports a mixed-subtype sample.
+
+    In this dataset the marker sits on the six internal segments (PB2, PB1, PA,
+    NP, MP, NS) while HA and NA carry a typed subtype, because the subtype is
+    defined by HA and NA whereas the internal segments could not be attributed
+    to either virus in the sample. That is a co-infection: more than one virus
+    was present, which is the precondition for reassortment.
+
+    The flag is set for every row of an affected assembly, since the condition
+    is a property of the isolate rather than of one segment.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Metadata rows carrying ``assembly`` and ``genotype`` columns.
+
+    Returns
+    -------
+    pd.DataFrame
+        Rows with a boolean ``mixed_subtype_sample`` column added.
+    """
+    out = df.copy()
+    out["mixed_subtype_sample"] = False
+    if out.empty or "genotype" not in out.columns:
+        return out
+
+    is_mixed = out["genotype"].fillna("").astype(str).str.strip().str.lower() == "mixed"
+    if not bool(is_mixed.any()):
+        return out
+
+    affected = set(out.loc[is_mixed, "assembly"].unique())
+    out["mixed_subtype_sample"] = out["assembly"].isin(affected)
+    return out
 
 
 def _impute_collection_dates(df: pd.DataFrame, enabled: bool = True) -> pd.DataFrame:

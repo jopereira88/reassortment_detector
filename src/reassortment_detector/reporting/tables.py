@@ -182,6 +182,7 @@ def _build_call_row(
             "exact_100" if call.all_exact_match else "clustered_gt99"
         ),
         "has_ambiguous_segment": call.has_ambiguous_segment,
+        "mixed_subtype_sample": call.mixed_subtype_sample,
         "closest_clade_backbone": closest_backbone,
         "closest_clade_discordant": closest_discordant,
     }

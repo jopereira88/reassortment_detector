@@ -223,3 +223,38 @@ def test_imputation_can_be_disabled(tmp_path: Path) -> None:
 
     assert rec.loc["NA", "collection_date"] == ""
     assert not bool(idx.records["collection_date_imputed"].any())
+
+
+def test_mixed_subtype_annotation_flags_the_whole_assembly(tmp_path: Path) -> None:
+    """Verify the marker on internal segments flags every row of the assembly.
+
+    The annotation sits on the internal segments, which cannot be attributed to
+    either virus in the sample, while HA and NA carry the typed subtype. The
+    condition belongs to the isolate, so it must reach every row.
+    """
+    path = _write_table(
+        tmp_path / "m.tsv",
+        [
+            {"segment": "HA", "accession": "A1", "centroid": "C1", "genotype": "H9N2"},
+            {"segment": "NA", "accession": "A2", "centroid": "C2", "genotype": "H9N2"},
+            {"segment": "PB2", "accession": "A3", "centroid": "C3", "genotype": "mixed"},
+            {"segment": "NP", "accession": "A4", "centroid": "C4", "genotype": "Mixed"},
+        ],
+    )
+    idx = load_metadata(path, config=MetadataConfig(delimiter="\t"))
+
+    assert bool(idx.records["mixed_subtype_sample"].all())
+
+
+def test_untyped_assembly_is_not_flagged_mixed(tmp_path: Path) -> None:
+    """Verify ordinary assemblies carry the flag as False."""
+    path = _write_table(
+        tmp_path / "m.tsv",
+        [
+            {"segment": "HA", "accession": "A1", "centroid": "C1", "genotype": "H3N2"},
+            {"segment": "NA", "accession": "A2", "centroid": "C2", "genotype": "H3N2"},
+        ],
+    )
+    idx = load_metadata(path, config=MetadataConfig(delimiter="\t"))
+
+    assert not bool(idx.records["mixed_subtype_sample"].any())

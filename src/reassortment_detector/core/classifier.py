@@ -78,6 +78,11 @@ class AssemblyClassification:
         ``True`` if every mapped segment matched its centroid at 100% identity.
     has_ambiguous_segment : bool
         ``True`` if any mapped segment required duplicate tie-breaking.
+    mixed_subtype_sample : bool
+        ``True`` if the source annotation reports a mixed-subtype sample for
+        this assembly, i.e. more than one virus was present. Set independently
+        of the phylogeny, so it remains visible whether or not it drove the
+        call.
     """
 
     assembly: str
@@ -99,6 +104,7 @@ class AssemblyClassification:
     candidate_pair_count: int
     all_exact_match: bool
     has_ambiguous_segment: bool
+    mixed_subtype_sample: bool
 
 
 def classify_assembly(
@@ -106,6 +112,7 @@ def classify_assembly(
     phylogeny_config: PhylogenyConfig,
     all_exact_match: bool,
     has_ambiguous_segment: bool,
+    mixed_subtype_sample: bool = False,
 ) -> AssemblyClassification:
     """Classify one assembly from its KxK conflict matrix and active profile.
 
@@ -119,6 +126,12 @@ def classify_assembly(
         Whether all mapped segments of the assembly are exact centroid matches.
     has_ambiguous_segment : bool
         Whether any mapped segment had duplicate input records.
+    mixed_subtype_sample : bool, optional
+        Whether the source annotation reports a mixed-subtype sample. When
+        ``phylogeny_config.call_mixed_subtype_as_reassortant`` is set, this
+        calls the assembly reassortant with reason
+        ``mixed_subtype_annotation``. A phylogenetically confirmed conflict
+        takes precedence and keeps its own reason.
 
     Returns
     -------
@@ -158,6 +171,19 @@ def classify_assembly(
         groups = conflict_matrix.concordance_groups
         backbone = conflict_matrix.backbone_segments
         discordant = conflict_matrix.discordant_segments
+    elif mixed_subtype_sample and phylogeny_config.call_mixed_subtype_as_reassortant:
+        # The annotation reports more than one virus in the sample, so the
+        # segments cannot be attributed to a single parent. Called on that
+        # basis, and the reason says so: this is not a phylogenetic
+        # confirmation, and must stay distinguishable from one.
+        status = STATUS_REASSORTANT
+        reason = "mixed_subtype_annotation"
+        groups, backbone, discordant = partition_backbone_and_discordant(
+            segments=conflict_matrix.segments,
+            conflict_mask=conflict_matrix.candidate_conflict_mask,
+            tie_rule=phylogeny_config.backbone_tie_rule,
+            support_matrix=conflict_matrix.ufboot_matrix,
+        )
     elif candidate_count > 0:
         status = STATUS_CANDIDATE
         if max_uf >= (reassort_min_uf - 1e-9):
@@ -212,6 +238,7 @@ def classify_assembly(
         candidate_pair_count=candidate_count,
         all_exact_match=all_exact_match,
         has_ambiguous_segment=has_ambiguous_segment,
+        mixed_subtype_sample=mixed_subtype_sample,
     )
 
 
@@ -283,13 +310,16 @@ def classify_all_assemblies(
         enabled=progress,
         stage_position=stage_position,
     ):
-        all_exact, has_ambig = flags_by_asm.get(assembly_id, (False, False))
+        all_exact, has_ambig, is_mixed = flags_by_asm.get(
+            assembly_id, (False, False, False)
+        )
         classifications.append(
             classify_assembly(
                 conflict_matrix=matrices[assembly_id],
                 phylogeny_config=phylogeny_config,
                 all_exact_match=all_exact,
                 has_ambiguous_segment=has_ambig,
+                mixed_subtype_sample=is_mixed,
             )
         )
 
@@ -298,8 +328,8 @@ def classify_all_assemblies(
 
 def _extract_assembly_mapping_flags(
     metadata_index: MetadataIndex,
-) -> dict[str, tuple[bool, bool]]:
-    """Summarize exact-match and ambiguous-segment flags per assembly.
+) -> dict[str, tuple[bool, bool, bool]]:
+    """Summarize per-assembly mapping and annotation flags.
 
     Parameters
     ----------
@@ -309,18 +339,27 @@ def _extract_assembly_mapping_flags(
 
     Returns
     -------
-    dict[str, tuple[bool, bool]]
-        Mapping from ``assembly_id`` to ``(all_exact_match, has_ambiguous_segment)``.
+    dict[str, tuple[bool, bool, bool]]
+        Mapping from ``assembly_id`` to ``(all_exact_match,
+        has_ambiguous_segment, mixed_subtype_sample)``.
     """
     records = metadata_index.records
     if records.empty:
         return {}
 
-    grouped = records.groupby("assembly").agg(
-        all_exact_match=("is_exact_match", "all"),
-        has_ambiguous_segment=("ambiguous_segment", "any"),
-    )
+    aggregations = {
+        "all_exact_match": ("is_exact_match", "all"),
+        "has_ambiguous_segment": ("ambiguous_segment", "any"),
+    }
+    if "mixed_subtype_sample" in records.columns:
+        aggregations["mixed_subtype_sample"] = ("mixed_subtype_sample", "any")
+
+    grouped = records.groupby("assembly").agg(**aggregations)
     return {
-        str(asm): (bool(row["all_exact_match"]), bool(row["has_ambiguous_segment"]))
+        str(asm): (
+            bool(row["all_exact_match"]),
+            bool(row["has_ambiguous_segment"]),
+            bool(row.get("mixed_subtype_sample", False)),
+        )
         for asm, row in grouped.iterrows()
     }
