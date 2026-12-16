@@ -203,6 +203,53 @@ for the screening metrics specifically.
 **Exit criterion.** A table of empirical FPR versus threshold for both controls.
 Everything after this step is measured against it.
 
+### Result: the split statistic is specific (measured 2026-12-16)
+
+`--control-segment SEGMENT --since 2009`, 10% subset, 1,000 replicates split
+into two interleaved halves of 500, screening bypassed:
+
+| segment | assemblies | unit classes | supported splits (A / B) | conflicts | FPR at every threshold 70–100 |
+| :--- | ---: | ---: | :--- | ---: | ---: |
+| MP | 11,431 | 34 (2024 window) | 39 / 39 | 0 | 0.0000% |
+| NS | 11,431 | 1,373 | 1,293 / 1,291 | 0 | 0.0000% |
+
+NS is the informative one: 1,373 unit classes and ~1,292 supported splits per
+half. The two halves disagree on *how many* splits clear the threshold
+(1,293 versus 1,291), which establishes that they are independent estimates
+rather than identical copies — the control carries real variance — and yet not
+one incompatible split pair arose.
+
+**Bootstrap resampling alone does not fabricate conflicts.** The split
+statistic is specific, and the observed call rate is therefore not a
+statistical artefact: it is genuine topological incongruence, which agrees
+with §2.1's finding that 89.7% of calls sit at exactly 100% support. The false
+positives this project set out to remove are **definitional, not
+statistical**.
+
+This also retires §3's stated deliverable. The threshold at which the
+empirical FPR falls below 1% and 0.1% is *every* threshold, so no UFBoot
+cutoff can be calibrated from this control, and §5's choice of support
+statistic cannot be decided by it either.
+
+**Validate the control before trusting a zero.** A null returning zero is
+indistinguishable from a control that measures nothing. Two checks are
+therefore part of the control, not optional extras:
+
+1. A **positive control** in `tests/test_controls.py` arranges the halves to
+   hold incompatible topologies at full support and requires the control to
+   report them.
+2. The per-pair debug line records unit classes and supported-split counts, so
+   an early exit on an empty split set is visible rather than silent.
+
+**Limits.** Both halves share the source consensus tree and therefore an
+identical tip-to-unit mapping, which collapses assemblies onto distinct
+centroids (3,169 assemblies to 34 classes for MP in the 2024 window). This
+control thus tests only whether bootstrap noise alone invents incompatible
+splits; it does not test two segments with genuinely different tip structures,
+which is the real case. It also cannot test screening at all — identical
+consensus trees give identical distances, so screening would admit nothing.
+The permutation control remains necessary and is now the binding one.
+
 ---
 
 ## 4. Step 2 — Screening metrics
@@ -407,7 +454,7 @@ Before anything merges to `main`:
 | :--- | :--- | :--- | :--- |
 | 1 | §7 defect fixes (5a, 5b) | none — merge to `main` | done 2026-12-16 |
 | 2 | §2 classification baseline | none — definition only | decided 2026-12-16 |
-| 3 | §3 null controls | needs §2 | |
+| 3 | §3 null controls | needs §2 | self-against-self done 2026-12-16; permutation outstanding |
 | 4 | §2 clade assignment and constellations | needs §2, §3 | |
 | 5 | §4 screening metrics | needs §3 | |
 | 6 | §5 support statistic | needs §3 | |
