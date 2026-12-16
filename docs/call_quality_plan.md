@@ -246,8 +246,28 @@ rule cannot fire, because both groups share the same set of cross-group pairs
 and so carry identical external conflict mass by construction. It can only
 separate tied groups when there are three or more. A two-segment conflict, and
 any clean 2-vs-2 split, therefore stays ambiguous under either rule — the
-symmetry is in the data, not in the tie-breaker. How much of the observed 2,323
-this leaves untouched is a measurement for §2.
+symmetry is in the data, not in the tie-breaker.
+
+*Measured (2026-12-16, 10% subset, MP/NS/NP analysed).* `support_mass` against
+the `ambiguous` default: no status moved; 1,105 of 3,117 ambiguous partitions
+(35.4%) were resolved, leaving 2,012. Every resolution took the same shape —
+a **three-way mutual conflict** awarded a *single-segment* backbone, with the
+other two called discordant:
+
+| backbone chosen | discordant | count |
+| :--- | :--- | ---: |
+| MP | NP,NS | 235 |
+| NP | MP,NS | 278 |
+| NS | MP,NP | 592 |
+
+This argues against ever promoting `support_mass` to the default. Where all
+three analysed segments mutually conflict, no segment is a backbone in any
+meaningful sense; the rule manufactures one from a margin in bootstrap support
+and thereby asserts that two of three segments reassorted. That is the kind of
+unsupported confidence this branch exists to remove, so the rule stays opt-in
+and is better read as a diagnostic than as a call. The 2,012 left unresolved
+are two-group ties, which it cannot touch, plus three-group ties whose masses
+are numerically equal.
 
 **5c. Consensus/replicate mismatch.** Distances come from a `.contree` collapsed
 at the profile threshold, while splits come from uncollapsed `.ufboot`
