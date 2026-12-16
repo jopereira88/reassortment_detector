@@ -23,10 +23,12 @@ from reassortment_detector.core.classifier import (
     STATUS_REASSORTANT,
     classify_all_assemblies,
 )
+from reassortment_detector.core.controls import run_self_against_self_control
 from reassortment_detector.core.distances import run_dual_metric_screening
 from reassortment_detector.core.splits import confirm_bootstrap_splits
-from reassortment_detector.io.metadata import load_metadata
-from reassortment_detector.io.trees import load_all_segment_trees
+from reassortment_detector.core.windows import select_target_assemblies
+from reassortment_detector.io.metadata import MetadataIndex, load_metadata
+from reassortment_detector.io.trees import SegmentTrees, load_all_segment_trees
 from reassortment_detector.parallel import resolve_job_count
 from reassortment_detector.progress import PIPELINE_STAGES, ProgressBar, progress_enabled
 from reassortment_detector.reporting.subtrees import export_flagged_subtrees
@@ -111,6 +113,37 @@ def build_parser() -> argparse.ArgumentParser:
             "Stringency profile override (e.g., strict_99, standard_95, "
             "permissive_90)."
         ),
+    )
+    parser.add_argument(
+        "--control-segment",
+        type=str,
+        default=None,
+        metavar="SEGMENT",
+        help=(
+            "Run the self-against-self null control on SEGMENT instead of the "
+            "normal pipeline: its bootstrap replicates are split into two "
+            "halves treated as two pseudo-segments. Both describe the same "
+            "history, so every conflict reported is a false positive and the "
+            "output is an empirical error rate by support threshold."
+        ),
+    )
+    parser.add_argument(
+        "--since",
+        type=int,
+        default=None,
+        metavar="YEAR",
+        help=(
+            "Only classify assemblies collected in or after YEAR. Restricts "
+            "the assemblies being called, never the earlier population they "
+            "are compared against."
+        ),
+    )
+    parser.add_argument(
+        "--until",
+        type=int,
+        default=None,
+        metavar="YEAR",
+        help="Only classify assemblies collected in or before YEAR.",
     )
     parser.add_argument(
         "--skip-subtrees",
@@ -297,6 +330,9 @@ def run_pipeline(
     include_candidates: bool = False,
     jobs: int = 1,
     progress: bool | None = None,
+    control_segment: str | None = None,
+    since: int | None = None,
+    until: int | None = None,
 ) -> dict[str, object]:
     """Execute the full reassortment detection workflow end-to-end.
 
@@ -326,6 +362,13 @@ def run_pipeline(
         Number of worker processes for the parallel stages (default is ``1``).
     progress : bool or None, optional
         Force progress bars on or off. ``None`` auto-detects a terminal.
+    control_segment : str or None, optional
+        Run the self-against-self null control on this segment instead of the
+        normal pipeline.
+    since : int or None, optional
+        Earliest collection year to classify, inclusive.
+    until : int or None, optional
+        Latest collection year to classify, inclusive.
 
     Returns
     -------
@@ -376,6 +419,36 @@ def run_pipeline(
         stage_position=(2, n_stages),
     )
     LOGGER.info("Loaded and reconciled trees for %d segments", len(segment_trees))
+
+    target_assemblies: tuple[str, ...] | None = None
+    if since is not None or until is not None:
+        target_assemblies = select_target_assemblies(
+            metadata_index, since=since, until=until
+        )
+        LOGGER.info(
+            "Target window %s-%s selects %d of %d assemblies for classification "
+            "(earlier assemblies are retained as reference population)",
+            since if since is not None else "start",
+            until if until is not None else "present",
+            len(target_assemblies),
+            len(metadata_index.assemblies),
+        )
+
+    if control_segment is not None:
+        if control_segment not in segment_trees:
+            available = ", ".join(sorted(segment_trees))
+            raise ValueError(
+                f"Segment '{control_segment}' has no loaded trees. Available: {available}"
+            )
+        return _run_null_control(
+            source=segment_trees[control_segment],
+            metadata_index=metadata_index,
+            phylogeny_config=pipeline_cfg.phylogeny,
+            output_dir=output_dir,
+            assemblies=target_assemblies,
+            jobs=n_jobs,
+            progress=show_progress,
+        )
 
     screening_summary = run_dual_metric_screening(
         metadata_index=metadata_index,
@@ -473,6 +546,79 @@ def run_pipeline(
     }
 
 
+def _run_null_control(
+    source: SegmentTrees,
+    metadata_index: MetadataIndex,
+    phylogeny_config: PhylogenyConfig,
+    output_dir: Path,
+    assemblies: tuple[str, ...] | None,
+    jobs: int,
+    progress: bool,
+) -> dict[str, object]:
+    """Run the self-against-self control and write its error-rate table.
+
+    Parameters
+    ----------
+    source : SegmentTrees
+        Loaded trees for the segment used as its own control.
+    metadata_index : MetadataIndex
+        Indexed metadata.
+    phylogeny_config : PhylogenyConfig
+        Active stringency profile.
+    output_dir : Path
+        Destination directory for the control report.
+    assemblies : tuple[str, ...] or None
+        Target-window restriction, if any.
+    jobs : int
+        Worker processes for the split stage.
+    progress : bool
+        Whether to render progress bars.
+
+    Returns
+    -------
+    dict[str, object]
+        Summary containing the report path and the measured error rates.
+    """
+    result = run_self_against_self_control(
+        source=source,
+        metadata_index=metadata_index,
+        phylogeny_config=phylogeny_config,
+        assemblies=assemblies,
+        jobs=jobs,
+        progress=progress,
+        stage_position=(1, 1),
+    )
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report = output_dir / f"null_control_{result.segment}.tsv"
+    result.fpr_table.to_csv(report, sep="\t", index=False)
+
+    LOGGER.info(
+        "Null control on %s: %d replicates split into two halves, "
+        "%d assemblies evaluated, %d conflicts reported (all false positives)",
+        result.segment,
+        result.n_replicates,
+        result.n_assemblies,
+        len(result.conflicts),
+    )
+    for row in result.fpr_table.itertuples(index=False):
+        LOGGER.info(
+            "  UFBoot >= %5.1f: %7d false positives, FPR %7.4f%%",
+            row.ufboot_threshold,
+            row.false_positives,
+            100.0 * row.fpr,
+        )
+
+    return {
+        "control_segment": result.segment,
+        "control_report": report,
+        "n_replicates": result.n_replicates,
+        "n_assemblies": result.n_assemblies,
+        "false_positive_count": len(result.conflicts),
+        "fpr_table": result.fpr_table,
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for ``reassortment-detector``.
 
@@ -510,6 +656,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             include_candidates=args.include_candidates,
             jobs=args.jobs,
             progress=args.progress,
+            control_segment=args.control_segment,
+            since=args.since,
+            until=args.until,
         )
     except (FileNotFoundError, ValueError) as exc:
         LOGGER.error("%s", exc)

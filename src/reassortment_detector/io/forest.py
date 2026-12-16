@@ -23,7 +23,7 @@ root.
 from __future__ import annotations
 
 import logging
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -432,3 +432,49 @@ def iter_replicate_splits(
                 splits.add(mask if mask < complement else complement)
 
         yield splits
+
+
+def subset_forest(
+    forest: BootstrapForest,
+    indices: Sequence[int],
+    segment: str | None = None,
+) -> BootstrapForest:
+    """Build a forest holding only the selected replicates of ``forest``.
+
+    Replicates are copied by slicing the existing token buffer, so no Newick
+    text is re-parsed and no replicate tree is rebuilt.
+
+    Parameters
+    ----------
+    forest : BootstrapForest
+        Source forest.
+    indices : Sequence[int]
+        Replicate indices to retain, in the order they should appear.
+    segment : str or None, optional
+        Segment identifier for the result. Defaults to the source segment.
+
+    Returns
+    -------
+    BootstrapForest
+        Forest over the selected replicates, sharing the source tip labels.
+
+    Raises
+    ------
+    IndexError
+        If any index falls outside the source forest's replicate range.
+    """
+    n_reps = forest.n_replicates
+    for idx in indices:
+        if not 0 <= idx < n_reps:
+            raise IndexError(
+                f"Replicate index {idx} out of range for forest with {n_reps} replicates."
+            )
+
+    encoded = [
+        forest.tokens[forest.offsets[idx] : forest.offsets[idx + 1]] for idx in indices
+    ]
+    return _assemble_forest(
+        segment if segment is not None else forest.segment,
+        forest.tip_labels,
+        encoded,
+    )
