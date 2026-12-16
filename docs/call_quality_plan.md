@@ -8,7 +8,7 @@ original implementation.
 **Scope boundary.** `main` holds performance work that is result-preserving by
 construction. This branch deliberately *changes results*. Nothing here merges to
 `main` without a side-by-side comparison on the same input and an explicit
-decision recorded in §7.
+decision recorded in §8.
 
 ---
 
@@ -51,9 +51,9 @@ identity.
 ## 1. Ground rules
 
 1. **Every statistic change is opt-in behind config**, defaulting to current
-   behaviour, until §7 decides otherwise. A run must be reproducible from its
+   behaviour, until §8 decides otherwise. A run must be reproducible from its
    config alone.
-2. **No change lands without a control run** (§2) showing its effect on the
+2. **No change lands without a control run** (§3) showing its effect on the
    false-positive rate, not only on the call counts.
 3. **Reference implementations stay.** `tests/test_equivalence.py` pins the
    performance work to per-assembly references; new statistics get their own
@@ -65,7 +65,119 @@ identity.
 
 ---
 
-## 2. Step 1 — Null control (do this first)
+## 2. Step 0 — What counts as a reassortant
+
+*Added 2026-12-16, and it precedes everything below.*
+
+**Every influenza A lineage is reassortant somewhere in its history.** The
+pandemic lineages of 1957, 1968 and 2009 are reassortment events, and every
+descendant inherits that discordance. A method that asks "do this genome's
+segment trees disagree anywhere in their shared history?" therefore answers
+*yes* for almost every influenza A genome, and the observed call rate is not a
+surprise — it is the correct answer to the wrong question.
+
+### 2.1 Why no statistic in §4–§6 can fix this
+
+Measured on the 10% subset, among the 6,149 high-confidence reassortants:
+
+| statistic | median | p05 | p95 |
+| :--- | ---: | ---: | ---: |
+| `max_ufboot_support` | 100.0 | 97.9 | 100.0 |
+| `max_patristic_divergence` | 0.169 | 0.032 | 1.295 |
+
+89.7% of calls sit at exactly 100% bootstrap support, and 27.9% carry a
+cross-segment divergence above 0.5 substitutions per site. The conflicts are
+neither marginal nor noisy: they are real, deep, and the bootstrap is certain
+about them. Raising the profile from `standard_95` to `strict_99` removes only
+7.6% of calls.
+
+So the support statistic is not the binding constraint. Bootstrap support
+measures *how certain we are that two trees differ*, never *when they
+diverged*; §5's variants (`min_marginal`, `product`, `paired`) recalibrate
+confidence and will all pass a split that sits at 100%. **The missing axis is
+depth, not confidence**, and no step in the original plan supplied it.
+
+### 2.2 The classification baseline
+
+*Decided 2026-12-16.* A call is about a **constellation that is new at the time
+it appears**, judged against a reference population stratified by **subtype ×
+host × time window**, with chronology primary.
+
+Chronology is primary because reassortment is directional: a genome can only
+draw segments from lineages that already exist. Novelty must therefore be
+judged against the **past**, never against the whole dataset. This is the
+difference between a causal comparison and a symmetric one, and it is what
+makes the claim falsifiable.
+
+Definitions, for an assembly *X* with collection date *t*:
+
+1. **Clade assignment.** For each segment *s*, cut the segment tree at a stated
+   support and divergence threshold and assign every tip to a clade
+   *C_s*. The thresholds are configuration, recorded with every run.
+2. **Constellation.** *K(X)* is the tuple of *C_s* over the analysed segments.
+   This is the genotype the metadata lacks: its `genotype` column holds only
+   the HA/NA subtype, which says nothing about the internal genes.
+3. **Reference population.** *R(X)* = assemblies with the same HA/NA subtype
+   and host, and `collection_date` **strictly before** *t*, optionally bounded
+   to a lookback window *W*.
+4. **Call.** *X* is a reassortment **event** iff *K(X)* occurs in no member of
+   *R(X)*. If *K(X)* has prior occurrence, *X* **inherited** it and is not an
+   independent event. If *R(X)* is smaller than *n_min*, *X* is
+   **unclassifiable** — it has no past to be new against.
+
+Point 4 dissolves §6/4b's multiple-testing problem rather than correcting it:
+the unit of inference becomes the dated event, not the assembly, and the
+~3.5 million per-assembly tests were never independent to begin with.
+
+### 2.3 Threats to validity, to be measured not assumed
+
+- **Sampling bias becomes causal.** "Not seen before" conflates *did not exist*
+  with *was not sequenced*. Early sampling is sparse (the table spans 1902 to
+  2026), so a constellation can look new purely because its predecessor was
+  never collected. This is the principal threat and §3's controls must
+  quantify it before any novelty claim is published.
+- **Host stratification is not donor search.** If *R(X)* is restricted by host,
+  a swine-to-human reassortant looks new in humans although its constellation
+  already existed in swine. Stratify the *expectation* by host, but search
+  *donors* across all hosts and report the donor's host; otherwise every host
+  jump reads as a reassortment.
+- **The left edge must not default to non-reassortant.** The earliest genomes in
+  any stratum have no prior population. They are unclassifiable, and recording
+  them as `Non-Reassortant` would repeat the error of asserting an absence that
+  was never measured.
+- **Reservoirs versus window width.** Avian reservoirs reintroduce long-absent
+  segments, so a short *W* will call re-emergence novel. Default to all prior
+  history and treat a rolling window as a sensitivity analysis.
+
+### 2.4 Validation panel
+
+The dataset carries 7 RefSeq assemblies (`GCF_` prefix, `NC_` accessions,
+complete 8-segment genomes), the only genomes here with external ground truth.
+They are a **validation panel, not an assumption**: their status is measured
+and compared against the literature, never assigned. Under §2.2, the 2009
+pandemic H1N1 (`GCF_001343785.1`) and the 2013 H7N9 (`GCF_000928555.1`) should
+appear as novel constellations at their collection dates, while A/PR/8/1934
+(`GCF_000865725.1`) and the Gs/GD H5N1 progenitor (`GCF_000864105.1`) should
+not. A run that disagrees is reporting an error, and that is the point of
+keeping them measured.
+
+Sampling drops them: none of the 7 fell into the 10% subset, so they must be
+force-included.
+
+### 2.5 Parameters still to calibrate
+
+| parameter | meaning | default to start from |
+| :--- | :--- | :--- |
+| clade support cut | min support to define a clade boundary | profile threshold |
+| clade radius | max patristic radius within a clade | from §3's null |
+| *W* | lookback window | all prior history |
+| *n_min* | smallest usable reference population | to be set from §3 |
+
+None of these can be fixed by preference; each needs the §3 controls.
+
+---
+
+## 3. Step 1 — Null control (do this first)
 
 Nothing else can be judged without an error rate. No new statistics yet.
 
@@ -93,7 +205,7 @@ Everything after this step is measured against it.
 
 ---
 
-## 3. Step 2 — Screening metrics
+## 4. Step 2 — Screening metrics
 
 The screening stage is meant to be a cheap filter that precedes bootstrap
 confirmation. Today it admits 99.97% of assemblies.
@@ -109,7 +221,7 @@ spearman_flagged` is maximally permissive. With 2a in place, measure the
 flag rate and FPR for OR, AND, and a combined score, and pick on evidence.
 
 **2c. Calibrate thresholds from the data** rather than fixed 0.50/0.80 — e.g.
-a quantile of the permutation null from §2.
+a quantile of the permutation null from §3.
 
 **Measurements.** For each variant: flag rate, FPR from both controls, and
 agreement with the final bootstrap-confirmed call set (a good filter should
@@ -117,7 +229,7 @@ retain confirmed calls while shedding the rest).
 
 ---
 
-## 4. Step 3 — The support statistic
+## 5. Step 3 — The support statistic
 
 `evaluate_segment_pair_splits` reports `min(freq_i, freq_j)` — the minimum of
 two *marginal* split frequencies — as `ufboot_support`. `GEMINI.md` §5.3
@@ -145,13 +257,13 @@ to, since their meaning changes with the statistic.
 
 ---
 
-## 5. Step 4 — What a call is about
+## 6. Step 4 — What a call is about
 
 **4a. Conflict-set size must affect the status.** `conflict_set_size` is
 computed and reported but unused in classification. A minimal conflict set
 covering a 5,443-assembly tie group is clade-level incongruence, not evidence
 that one assembly reassorted. Add a category (e.g. `Clade-level incongruence`)
-and a size gate, chosen from the control distributions in §2.
+and a size gate, chosen from the control distributions in §3.
 
 **4b. Multiple testing.** 28 segment pairs × 124,355 assemblies is on the order
 of 3.5 million tests. Convert the control-derived null into per-call q-values
@@ -172,7 +284,7 @@ from that pair's empirical distribution.
 **4e. Temporal plausibility.** `collection_date` is carried through to the report
 but never used. A putative parent clade that postdates the reassortant is a
 cheap and strong false-positive filter. Add it as an annotation first, a filter
-only once §2 quantifies what it removes.
+only once §3 quantifies what it removes.
 
 **4f. A concordant segment still bridges a conflict** *(found 2026-12-16, while
 measuring 5a)*. Defect 5a was the *unanalysed* case of a general property: the
@@ -207,9 +319,9 @@ shares will differ once more segments carry trees.
 
 ---
 
-## 6. Step 5 — Defects to fix regardless of methodology
+## 7. Step 5 — Defects to fix regardless of methodology
 
-These are bugs or omissions, not statistical choices, and are not gated on §7.
+These are bugs or omissions, not statistical choices, and are not gated on §8.
 
 **5a. Unanalysed segments bridge the concordance graph.**
 `build_assembly_conflict_matrix` keys the K×K matrix on `assembly_to_tips`, so a
@@ -276,32 +388,40 @@ accident.
 
 ---
 
-## 7. Decision gate
+## 8. Decision gate
 
 Before anything merges to `main`:
 
 1. Side-by-side run of `main` versus this branch on the same subset, with both
    call sets diffed, not just counted.
-2. The control table from §2 for both.
+2. The control table from §3 for both.
 3. A written statement of which statistic each stringency profile now denotes.
 4. A migration note for anyone who has already produced results with `main`,
    since calls will move.
 
 ---
 
-## 8. Running order
+## 9. Running order
 
-| # | Step | Gate |
-| :--- | :--- | :--- |
-| 1 | §6 defect fixes (5a, 5b) | none — merge to `main` |
-| 2 | §2 null controls | none — measurement only |
-| 3 | §3 screening metrics | needs §2 |
-| 4 | §4 support statistic | needs §2 |
-| 5 | §5 call semantics | needs §2, §4 |
-| 6 | §7 decision gate | needs all |
+| # | Step | Gate | Status |
+| :--- | :--- | :--- | :--- |
+| 1 | §7 defect fixes (5a, 5b) | none — merge to `main` | done 2026-12-16 |
+| 2 | §2 classification baseline | none — definition only | decided 2026-12-16 |
+| 3 | §3 null controls | needs §2 | |
+| 4 | §2 clade assignment and constellations | needs §2, §3 | |
+| 5 | §4 screening metrics | needs §3 | |
+| 6 | §5 support statistic | needs §3 | |
+| 7 | §6 call semantics | needs §3, §5 | |
+| 8 | §8 decision gate | needs all | |
 
-§6 first because those are defects whose presence corrupts the control
+§7 first because those are defects whose presence corrupts the control
 measurements themselves.
+
+§2 now precedes the controls, because an error rate is only interpretable once
+the target is defined: measuring the false-positive rate for "any discordance
+anywhere" measures the wrong quantity, however carefully. Steps 5–7 are
+retained but demoted — §2.1 shows they cannot fix the call rate on their own,
+so they are calibration of a method whose target §2 supplies.
 
 ---
 
@@ -309,19 +429,19 @@ measurements themselves.
 
 The 10% subset is an assembly-level sample (every sampled assembly keeps all of
 its segments), seeded for reproducibility; the metadata must then be restricted
-to the segments being analysed, or §6/5a corrupts the partition. The congruent
+to the segments being analysed, or §7/5a corrupts the partition. The congruent
 clustering demonstration builds two distance matrices of identical topology and
 varies only the centroid block size, calling `compute_knn_overlap` and
 `compute_spearman_correlations` directly.
 
-Scripts for both belong in `scripts/` on this branch (step 1 of §8), so the
+Scripts for both belong in `scripts/` on this branch (step 1 of §9), so the
 figures can be regenerated rather than trusted.
 
 *Added (2026-12-16):*
 
-- `scripts/make_subset.py` — seeded assembly-level subset. The §6 runs used
+- `scripts/make_subset.py` — seeded assembly-level subset. The §7 runs used
   `--fraction 0.10 --seed 20251215`, giving 12,436 assemblies over all eight
   segments. Segment restriction is now a separate `--segments` option rather
   than a requirement, since 5a no longer corrupts the partition.
 - `scripts/compare_calls.py` — per-assembly diff of two `reassortment_calls.tsv`
-  files, reporting status transitions rather than totals alone, as §7 requires.
+  files, reporting status transitions rather than totals alone, as §8 requires.
