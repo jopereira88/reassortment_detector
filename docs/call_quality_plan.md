@@ -174,6 +174,37 @@ but never used. A putative parent clade that postdates the reassortant is a
 cheap and strong false-positive filter. Add it as an annotation first, a filter
 only once §2 quantifies what it removes.
 
+**4f. A concordant segment still bridges a conflict** *(found 2026-12-16, while
+measuring 5a)*. Defect 5a was the *unanalysed* case of a general property: the
+concordance partition takes **connected components**, so any segment concordant
+with both parties to a conflict merges them into one group. Fixing 5a removes
+the all-zeros bridge but not this one.
+
+Measured on the 10% subset after 5a, among 6,149 high-confidence reassortants
+with MP/NS/NP analysed:
+
+| confirmed pairs | concordance groups | count | share | discordant set |
+| ---: | :--- | ---: | ---: | :--- |
+| 3 | `MP;NP;NS` | 2,527 | 41.1% | all three (ambiguous tie) |
+| 2 | one segment isolated | 2,226 | 36.2% | the isolated segment |
+| 1 | `MP,NP,NS` | 1,396 | 22.7% | **empty** |
+
+The 1,396 are self-contradictory as reported: status `Reassortant (High
+Confidence)`, one confirmed conflicting pair, and yet `backbone_segments` lists
+every analysed segment while `discordant_segments` is empty. With three
+segments and one conflicting pair, the third is concordant with both and joins
+them, so a single component absorbs a confirmed conflict.
+
+So only 36.2% of reassortant calls currently name a single implicated segment.
+Connected components are the wrong primitive for "which segment moved": a
+conflicting *pair* is the evidence, and the partition should not be able to
+discard it. Options: report the conflicting pairs directly as the call's
+evidence (§4c), or partition by something that cannot absorb an edge, such as
+the components of the *conflict* graph rather than the concordance graph.
+Decide alongside §4a, since both concern what a call is about; note that with
+K = 3 analysed segments the three cases above exhaust the possibilities, so the
+shares will differ once more segments carry trees.
+
 ---
 
 ## 6. Step 5 — Defects to fix regardless of methodology
