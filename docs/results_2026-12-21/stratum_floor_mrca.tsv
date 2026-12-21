@@ -1,0 +1,1978 @@
+stratum	breadth_max	depth_min	n_pre	n_post	floor_pct	floor_lo	floor_hi	post_pct	excess_pp	excess_lo	excess_hi	verdict
+ALL (unstratified)	500	0.0	1005	11431	100.0	99.619	100.0	84.288	-15.712	-16.39	-14.954	deficit
+H10N1 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
+H10N1 / Arenaria interpres	500	0.0	0	4				100.0				unclassifiable
+H10N1 / Aves	500	0.0	0	1				100.0				unclassifiable
+H10N2 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N2 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H10N2 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N2 / Aythya marila	500	0.0	0	1				100.0				unclassifiable
+H10N2 / Branta bernicla	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N2 / Somateria mollissima	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N3 / Anas platyrhynchos	500	0.0	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H10N3 / Anatidae	500	0.0	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H10N3 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H10N3 / Bucephala clangula	500	0.0	0	1				100.0				unclassifiable
+H10N3 / Gallus gallus	500	0.0	0	1				100.0				unclassifiable
+H10N3 / Spatula clypeata	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H10N4 / Anatidae	500	0.0	0	2				100.0				unclassifiable
+H10N4 / Arenaria interpres	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N4 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N4 / Calidris canutus	500	0.0	0	1				100.0				unclassifiable
+H10N5 / Anas carolinensis	500	0.0	0	1				100.0				unclassifiable
+H10N5 / Arenaria interpres	500	0.0	0	5				100.0				unclassifiable
+H10N5 / Chroicocephalus ridibundus	500	0.0	0	1				100.0				unclassifiable
+H10N5 / Larus	500	0.0	0	1				100.0				unclassifiable
+H10N6 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H10N6 / Gallus gallus	500	0.0	0	6				100.0				unclassifiable
+H10N6 / Melanitta perspicillata	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Anas castanea	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Anas gracilis	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Anas platyrhynchos	500	0.0	9	15	100.0	70.085	100.0	100.0	0.0	-20.388	29.915	unclassifiable
+H10N7 / Anas rubripes	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Anser albifrons	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Anseriformes	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Arenaria interpres	500	0.0	10	19	100.0	72.247	100.0	100.0	0.0	-16.818	27.753	unclassifiable
+H10N7 / Aves	500	0.0	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H10N7 / Aythya collaris	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N7 / Calidris alba	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H10N7 / Calidris canutus	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Larus argentatus	500	0.0	0	1				100.0				unclassifiable
+H10N7 / Mareca strepera	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N7 / Uria aalge	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H10N8 / Anas carolinensis	500	0.0	0	1				100.0				unclassifiable
+H10N8 / Anatidae	500	0.0	0	2				100.0				unclassifiable
+H10N8 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H10N8 / Gallus gallus	500	0.0	0	1				100.0				unclassifiable
+H10N8 / Homo sapiens	500	0.0	0	1				100.0				unclassifiable
+H10N9 / Anas platyrhynchos	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H10N9 / Arenaria interpres	500	0.0	0	3				100.0				unclassifiable
+H10N9 / Spatula clypeata	500	0.0	0	1				100.0				unclassifiable
+H11N1 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
+H11N1 / Arenaria interpres	500	0.0	0	3				100.0				unclassifiable
+H11N1 / Calidris canutus	500	0.0	0	1				100.0				unclassifiable
+H11N1 / Leucophaeus atricilla	500	0.0	0	1				100.0				unclassifiable
+H11N2 / Anas platyrhynchos	500	0.0	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H11N2 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H11N2 / Anser canagicus	500	0.0	0	1				100.0				unclassifiable
+H11N2 / Arenaria interpres	500	0.0	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H11N2 / Calidris pusilla	500	0.0	0	1				100.0				unclassifiable
+H11N2 / Pygoscelis antarcticus	500	0.0	0	1				100.0				unclassifiable
+H11N2 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H11N3 / Anas	500	0.0	0	1				100.0				unclassifiable
+H11N3 / Anas crecca	500	0.0	0	1				100.0				unclassifiable
+H11N3 / Anas platyrhynchos	500	0.0	0	2				100.0				unclassifiable
+H11N3 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H11N3 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H11N5 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H11N5 / Arenaria interpres	500	0.0	0	2				100.0				unclassifiable
+H11N6 / Anatidae	500	0.0	0	2				100.0				unclassifiable
+H11N6 / Larus glaucoides	500	0.0	0	1				100.0				unclassifiable
+H11N7 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H11N8 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H11N8 / Calidris alba	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H11N9 / Aix galericulata	500	0.0	0	1				100.0				unclassifiable
+H11N9 / Anas acuta	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H11N9 / Anas carolinensis	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H11N9 / Anas crecca	500	0.0	0	2				100.0				unclassifiable
+H11N9 / Anas platyrhynchos	500	0.0	13	12	100.0	77.19	100.0	100.0	0.0	-24.249	22.81	unclassifiable
+H11N9 / Anatidae	500	0.0	0	3				100.0				unclassifiable
+H11N9 / Arenaria interpres	500	0.0	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H11N9 / Aves	500	0.0	0	2				100.0				unclassifiable
+H11N9 / Spatula discors	500	0.0	0	2				100.0				unclassifiable
+H11N9 / Threskiornithidae	500	0.0	0	1				100.0				unclassifiable
+H11N9 / Uria lomvia	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H12N2 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H12N2 / Arenaria interpres	500	0.0	0	3				100.0				unclassifiable
+H12N4 / Arenaria interpres	500	0.0	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H12N4 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H12N5 / Anas	500	0.0	0	1				100.0				unclassifiable
+H12N5 / Anas platyrhynchos	500	0.0	5	3	100.0	56.552	100.0	100.0	0.0	-56.15	43.448	unclassifiable
+H12N5 / Anatidae	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H12N5 / Arenaria interpres	500	0.0	4	3	100.0	51.011	100.0	100.0	0.0	-56.15	48.989	unclassifiable
+H12N5 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H12N5 / Bucephala clangula	500	0.0	0	1				100.0				unclassifiable
+H12N5 / Calidris canutus	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H12N5 / Charadriiformes	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H12N6 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H12N6 / Anatidae	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H12N7 / Arenaria interpres	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H13N2 / Charadriiformes	500	0.0	0	1				100.0				unclassifiable
+H13N6 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H13N6 / Chroicocephalus ridibundus	500	0.0	0	18				100.0				unclassifiable
+H13N6 / Larus delawarensis	500	0.0	0	1				100.0				unclassifiable
+H13N6 / Larus glaucescens	500	0.0	0	3				100.0				unclassifiable
+H13N6 / Larus hyperboreus	500	0.0	0	1				100.0				unclassifiable
+H13N6 / Larus michahellis	500	0.0	0	1				100.0				unclassifiable
+H13N6 / Leucophaeus atricilla	500	0.0	0	2				100.0				unclassifiable
+H13N6 / Lophodytes cucullatus	500	0.0	0	1				100.0				unclassifiable
+H13N8 / Anas flavirostris	500	0.0	0	1				100.0				unclassifiable
+H13N8 / Chroicocephalus ridibundus	500	0.0	4	6	100.0	51.011	100.0	100.0	0.0	-39.033	48.989	unclassifiable
+H13N8 / Larus delawarensis	500	0.0	0	2				100.0				unclassifiable
+H13N8 / Larus glaucescens	500	0.0	0	1				100.0				unclassifiable
+H13N9 / Arenaria interpres	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H13N9 / Leucophaeus pipixcan	500	0.0	0	2				100.0				unclassifiable
+H13N9 / Thalasseus elegans	500	0.0	0	1				100.0				unclassifiable
+H14N3 / Spatula discors	500	0.0	0	2				100.0				unclassifiable
+H14N6 / Clangula hyemalis	500	0.0	0	1				100.0				unclassifiable
+H14N7 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H15N5 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
+H15N9 / Ardenna pacifica	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H16N3 / Chroicocephalus ridibundus	500	0.0	3	5	100.0	43.85	100.0	100.0	0.0	-43.448	56.15	unclassifiable
+H16N3 / Larus argentatus	500	0.0	0	2				100.0				unclassifiable
+H16N3 / Larus canus	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H16N3 / Larus glaucescens	500	0.0	0	12				100.0				unclassifiable
+H16N3 / Larus marinus	500	0.0	0	1				100.0				unclassifiable
+H16N3 / Larus smithsonianus	500	0.0	0	1				100.0				unclassifiable
+H16N3 / Leucophaeus pipixcan	500	0.0	0	1				100.0				unclassifiable
+H17N10 / Sturnira lilium	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Anas cyanoptera	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Anas platyrhynchos	500	0.0	8	21	100.0	67.559	100.0	100.0	0.0	-15.464	32.441	unclassifiable
+H1N1 / Anas rubripes	500	0.0	0	5				100.0				unclassifiable
+H1N1 / Anatidae	500	0.0	0	3				100.0				unclassifiable
+H1N1 / Anser albifrons	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Anser fabalis	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Arenaria interpres	500	0.0	0	4				100.0				unclassifiable
+H1N1 / Aves	500	0.0	2	3	100.0	34.238	100.0	100.0	0.0	-56.15	65.762	unclassifiable
+H1N1 / Calidris canutus	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N1 / Emberiza spodocephala	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Felis catus	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Homo sapiens	500	0.0	111	3072	100.0	96.655	100.0	78.906	-21.094	-22.572	-17.465	deficit
+H1N1 / Meleagris gallopavo	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Mustela lutreola	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Podiceps grisegena	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Spatula discors	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N1 / Sus scrofa	500	0.0	63	325	100.0	94.253	100.0	91.077	-8.923	-12.521	-2.599	deficit
+H1N1 / Sus scrofa scrofa	500	0.0	0	1				100.0				unclassifiable
+H1N1 / Zalophus californianus	500	0.0	0	1				100.0				unclassifiable
+H1N2 / Anatidae	500	0.0	0	3				100.0				unclassifiable
+H1N2 / Anseriformes	500	0.0	0	1				100.0				unclassifiable
+H1N2 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N2 / Cairina moschata	500	0.0	0	1				100.0				unclassifiable
+H1N2 / Columba livia	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N2 / Gallus gallus	500	0.0	0	1				100.0				unclassifiable
+H1N2 / Homo sapiens	500	0.0	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H1N2 / Meleagris gallopavo	500	0.0	0	2				100.0				unclassifiable
+H1N2 / Sus scrofa	500	0.0	7	276	100.0	64.567	100.0	100.0	0.0	-1.373	35.433	unclassifiable
+H1N2v / Homo sapiens	500	0.0	0	1				100.0				unclassifiable
+H1N3 / Anas platyrhynchos	500	0.0	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H1N3 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H1N3 / Arenaria interpres	500	0.0	0	2				100.0				unclassifiable
+H1N3 / Larus delawarensis	500	0.0	0	1				100.0				unclassifiable
+H1N3 / Spatula clypeata	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N3 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H1N4 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H1N4 / Arenaria interpres	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N6 / Uria aalge	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N6 / Uria lomvia	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N7 / Arenaria interpres	500	0.0	0	2				100.0				unclassifiable
+H1N8 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H1N8 / Anser	500	0.0	0	1				100.0				unclassifiable
+H1N8 / Arenaria interpres	500	0.0	0	2				100.0				unclassifiable
+H1N9 / Arenaria interpres	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N9 / Aves	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H1N9 / Gallus gallus	500	0.0	0	1				100.0				unclassifiable
+H1N9 / Leucophaeus atricilla	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H1N9 / Uria lomvia	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H2N1 / Anas platyrhynchos	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H2N2 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H2N2 / Anser albifrons	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H2N2 / Cairina moschata	500	0.0	0	2				100.0				unclassifiable
+H2N2 / Calidris fuscicollis	500	0.0	0	1				100.0				unclassifiable
+H2N2 / Gallus gallus	500	0.0	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H2N2 / Homo sapiens	500	0.0	4	0	100.0	51.011	100.0					unclassifiable
+H2N2 / Numididae	500	0.0	2	5	100.0	34.238	100.0	100.0	0.0	-43.448	65.762	unclassifiable
+H2N2 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H2N3 / Anas acuta	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H2N3 / Anas platyrhynchos	500	0.0	5	8	100.0	56.552	100.0	100.0	0.0	-32.441	43.448	unclassifiable
+H2N3 / Anatidae	500	0.0	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H2N3 / Aythya fuligula	500	0.0	0	1				100.0				unclassifiable
+H2N3 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H2N4 / Anas platyrhynchos	500	0.0	0	3				100.0				unclassifiable
+H2N5 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H2N5 / Calidris alba	500	0.0	0	1				100.0				unclassifiable
+H2N5 / Calidris fuscicollis	500	0.0	0	1				100.0				unclassifiable
+H2N5 / Larus argentatus	500	0.0	0	1				100.0				unclassifiable
+H2N5 / Larus fuscus	500	0.0	0	1				100.0				unclassifiable
+H2N5 / Larus marinus	500	0.0	0	1				100.0				unclassifiable
+H2N7 / Anas platyrhynchos	500	0.0	0	2				100.0				unclassifiable
+H2N7 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H2N8 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
+H2N9 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
+H2N9 / Aves	500	0.0	0	1				100.0				unclassifiable
+H2N9 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H3N1 / Anas platyrhynchos	500	0.0	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H3N1 / Arenaria interpres	500	0.0	0	2				100.0				unclassifiable
+H3N1 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N1 / Sus scrofa	500	0.0	1	4	100.0	20.655	100.0	100.0	0.0	-48.989	79.345	unclassifiable
+H3N2 / Aix sponsa	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N2 / Anas	500	0.0	0	3				100.0				unclassifiable
+H3N2 / Anas platyrhynchos	500	0.0	8	2	100.0	67.559	100.0	100.0	0.0	-65.762	32.441	unclassifiable
+H3N2 / Anas rubripes	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N2 / Anatidae	500	0.0	3	3	100.0	43.85	100.0	100.0	0.0	-56.15	56.15	unclassifiable
+H3N2 / Arenaria interpres	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H3N2 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N2 / Cairina moschata	500	0.0	0	1				100.0				unclassifiable
+H3N2 / Canis lupus familiaris	500	0.0	1	35	100.0	20.655	100.0	100.0	0.0	-9.89	79.345	unclassifiable
+H3N2 / Felidae	500	0.0	0	1				100.0				unclassifiable
+H3N2 / Felis catus	500	0.0	0	1				100.0				unclassifiable
+H3N2 / Homo sapiens	500	0.0	274	4545	100.0	98.617	100.0	86.051	-13.949	-14.987	-12.257	deficit
+H3N2 / Meleagris gallopavo	500	0.0	0	1				0.0				unclassifiable
+H3N2 / Neogale vison	500	0.0	0	2				100.0				unclassifiable
+H3N2 / Spatula discors	500	0.0	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H3N2 / Sus scrofa	500	0.0	33	261	100.0	89.573	100.0	100.0	0.0	-1.45	10.427	indistinguishable
+H3N2 / Sus scrofa scrofa	500	0.0	0	8				100.0				unclassifiable
+H3N2v / Homo sapiens	500	0.0	0	1				100.0				unclassifiable
+H3N3 / Aves	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H3N3 / Gallus gallus	500	0.0	0	2				100.0				unclassifiable
+H3N3 / Numenius arquata	500	0.0	0	1				100.0				unclassifiable
+H3N3 / Spatula clypeata	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N3 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H3N5 / Anas platyrhynchos	500	0.0	3	0	100.0	43.85	100.0					unclassifiable
+H3N5 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H3N5 / Spatula clypeata	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H3N6 / Anas acuta	500	0.0	0	1				100.0				unclassifiable
+H3N6 / Anas platyrhynchos	500	0.0	4	5	100.0	51.011	100.0	100.0	0.0	-43.448	48.989	unclassifiable
+H3N6 / Anas rubripes	500	0.0	0	1				100.0				unclassifiable
+H3N6 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H3N6 / Arenaria interpres	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H3N6 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N6 / Polysticta stelleri	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N6 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H3N7 / Anser canagicus	500	0.0	0	2				100.0				unclassifiable
+H3N7 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H3N8 / Anas	500	0.0	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H3N8 / Anas acuta	500	0.0	3	16	100.0	43.85	100.0	100.0	0.0	-19.361	56.15	unclassifiable
+H3N8 / Anas carolinensis	500	0.0	5	0	100.0	56.552	100.0					unclassifiable
+H3N8 / Anas crecca	500	0.0	2	7	100.0	34.238	100.0	100.0	0.0	-35.433	65.762	unclassifiable
+H3N8 / Anas platyrhynchos	500	0.0	25	53	100.0	86.681	100.0	100.0	0.0	-6.758	13.319	unclassifiable
+H3N8 / Anas rubripes	500	0.0	2	6	100.0	34.238	100.0	100.0	0.0	-39.033	65.762	unclassifiable
+H3N8 / Anatidae	500	0.0	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H3N8 / Anseriformes	500	0.0	1	8	100.0	20.655	100.0	100.0	0.0	-32.441	79.345	unclassifiable
+H3N8 / Ardenna pacifica	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N8 / Arenaria interpres	500	0.0	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H3N8 / Aves	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H3N8 / Cairina moschata	500	0.0	0	1				100.0				unclassifiable
+H3N8 / Calidris alba	500	0.0	0	1				100.0				unclassifiable
+H3N8 / Calidris canutus	500	0.0	0	1				100.0				unclassifiable
+H3N8 / Canis lupus familiaris	500	0.0	0	1				100.0				unclassifiable
+H3N8 / Equus caballus	500	0.0	5	37	100.0	56.552	100.0	100.0	0.0	-9.406	43.448	unclassifiable
+H3N8 / Equus ferus	500	0.0	0	6				100.0				unclassifiable
+H3N8 / Gallus gallus	500	0.0	0	34				100.0				unclassifiable
+H3N8 / Mareca americana	500	0.0	0	1				100.0				unclassifiable
+H3N8 / Mareca penelope	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N8 / Mareca strepera	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N8 / Spatula discors	500	0.0	4	14	100.0	51.011	100.0	100.0	0.0	-21.531	48.989	unclassifiable
+H3N8 / Sus scrofa	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H3N9 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N1 / Anas platyrhynchos	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H4N1 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N1 / Sus scrofa	500	0.0	0	1				100.0				unclassifiable
+H4N2 / Anas platyrhynchos	500	0.0	3	1	100.0	43.85	100.0	100.0	0.0	-79.345	56.15	unclassifiable
+H4N2 / Anatidae	500	0.0	0	2				100.0				unclassifiable
+H4N2 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N2 / Spatula clypeata	500	0.0	0	1				100.0				unclassifiable
+H4N2 / Spatula discors	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H4N3 / Anas carolinensis	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N3 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H4N3 / Spatula discors	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N4 / Laridae	500	0.0	0	2				100.0				unclassifiable
+H4N5 / Anas platyrhynchos	500	0.0	0	2				100.0				unclassifiable
+H4N6 / Anas	500	0.0	0	2				100.0				unclassifiable
+H4N6 / Anas acuta	500	0.0	2	6	100.0	34.238	100.0	100.0	0.0	-39.033	65.762	unclassifiable
+H4N6 / Anas carolinensis	500	0.0	0	7				100.0				unclassifiable
+H4N6 / Anas crecca	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N6 / Anas cyanoptera	500	0.0	0	1				100.0				unclassifiable
+H4N6 / Anas gracilis	500	0.0	0	1				100.0				unclassifiable
+H4N6 / Anas platyrhynchos	500	0.0	19	63	100.0	83.182	100.0	100.0	0.0	-5.747	16.818	unclassifiable
+H4N6 / Anas rubripes	500	0.0	3	4	100.0	43.85	100.0	100.0	0.0	-48.989	56.15	unclassifiable
+H4N6 / Anatidae	500	0.0	1	9	100.0	20.655	100.0	100.0	0.0	-29.915	79.345	unclassifiable
+H4N6 / Anser canagicus	500	0.0	0	1				100.0				unclassifiable
+H4N6 / Anseriformes	500	0.0	0	1				100.0				unclassifiable
+H4N6 / Arenaria interpres	500	0.0	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H4N6 / Aves	500	0.0	3	0	100.0	43.85	100.0					unclassifiable
+H4N6 / Aythya americana	500	0.0	0	1				100.0				unclassifiable
+H4N6 / Branta canadensis	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N6 / Larus glaucescens	500	0.0	0	1				100.0				unclassifiable
+H4N6 / Mareca americana	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N6 / Spatula clypeata	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N6 / Spatula discors	500	0.0	2	19	100.0	34.238	100.0	100.0	0.0	-16.818	65.762	unclassifiable
+H4N6 / Spatula querquedula	500	0.0	0	1				100.0				unclassifiable
+H4N8 / Anas cyanoptera	500	0.0	0	1				100.0				unclassifiable
+H4N8 / Anas platyrhynchos	500	0.0	2	4	100.0	34.238	100.0	100.0	0.0	-48.989	65.762	unclassifiable
+H4N8 / Bucephala albeola	500	0.0	0	3				100.0				unclassifiable
+H4N8 / Bucephala clangula	500	0.0	0	2				100.0				unclassifiable
+H4N8 / Calidris minutilla	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H4N8 / Calidris ruficollis	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N8 / Gallus gallus	500	0.0	0	1				100.0				unclassifiable
+H4N8 / Larus marinus	500	0.0	0	1				100.0				unclassifiable
+H4N8 / Larus schistisagus	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H4N8 / Spatula discors	500	0.0	0	7				100.0				unclassifiable
+H4N9 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
+H4N9 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H4N9 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N1 / Accipiter cooperii	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Accipitridae	500	0.0	0	3				100.0				unclassifiable
+H5N1 / Aechmophorus occidentalis	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Aegypius monachus	500	0.0	0	43				100.0				unclassifiable
+H5N1 / Aix sponsa	500	0.0	0	11				100.0				unclassifiable
+H5N1 / Alca torda	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Anarhynchus nivosus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Anas	500	0.0	1	23	100.0	20.655	100.0	100.0	0.0	-14.312	79.345	unclassifiable
+H5N1 / Anas acuta	500	0.0	0	13				100.0				unclassifiable
+H5N1 / Anas carolinensis	500	0.0	0	4				100.0				unclassifiable
+H5N1 / Anas platyrhynchos	500	0.0	0	45				100.0				unclassifiable
+H5N1 / Anas rubripes	500	0.0	0	4				100.0				unclassifiable
+H5N1 / Anas sp.	500	0.0	0	5				100.0				unclassifiable
+H5N1 / Anatidae	500	0.0	4	44	100.0	51.011	100.0	100.0	0.0	-8.03	48.989	unclassifiable
+H5N1 / Anser albifrons	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Anser anser	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Anser caerulescens	500	0.0	0	45				100.0				unclassifiable
+H5N1 / Anser rossii	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Antigone canadensis	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Arctocephalus gazella	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Ardea herodias	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Aves	500	0.0	0	29				100.0				unclassifiable
+H5N1 / Aythya americana	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Aythya collaris	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Aythya ferina	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Bos taurus	500	0.0	0	427				0.937				unclassifiable
+H5N1 / Branta canadensis	500	0.0	0	69				100.0				unclassifiable
+H5N1 / Branta hutchinsii	500	0.0	0	8				100.0				unclassifiable
+H5N1 / Bubo scandiacus	500	0.0	0	3				100.0				unclassifiable
+H5N1 / Bubo virginianus	500	0.0	0	23				100.0				unclassifiable
+H5N1 / Bucephala clangula	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Buteo jamaicensis	500	0.0	0	35				100.0				unclassifiable
+H5N1 / Buteo lagopus	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Buteo lineatus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Buteo swainsoni	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Cairina moschata	500	0.0	1	7	100.0	20.655	100.0	100.0	0.0	-35.433	79.345	unclassifiable
+H5N1 / Calidris alba	500	0.0	0	6				100.0				unclassifiable
+H5N1 / Capra hircus	500	0.0	0	5				100.0				unclassifiable
+H5N1 / Cathartes aura	500	0.0	0	23				100.0				unclassifiable
+H5N1 / Columba livia	500	0.0	0	1				0.0				unclassifiable
+H5N1 / Coragyps atratus	500	0.0	0	7				100.0				unclassifiable
+H5N1 / Corvus	500	0.0	0	3				100.0				unclassifiable
+H5N1 / Corvus brachyrhynchos	500	0.0	0	27				100.0				unclassifiable
+H5N1 / Corvus caurinus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Corvus corax	500	0.0	0	5				100.0				unclassifiable
+H5N1 / Cyanocitta cristata	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Cygnus atratus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Cygnus columbianus	500	0.0	0	3				100.0				unclassifiable
+H5N1 / Cygnus cygnus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Cygnus olor	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H5N1 / Dromaius novaehollandiae	500	0.0	0	2				50.0				unclassifiable
+H5N1 / Falco peregrinus	500	0.0	1	7	100.0	20.655	100.0	85.714	-14.286	-51.313	65.92	unclassifiable
+H5N1 / Falco rusticolus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Felis catus	500	0.0	0	14				7.143				unclassifiable
+H5N1 / Gallus gallus	500	0.0	7	90	100.0	64.567	100.0	70.0	-30.0	-40.127	6.436	unclassifiable
+H5N1 / Gymnogyps californianus	500	0.0	0	3				100.0				unclassifiable
+H5N1 / Haliaeetus leucocephalus	500	0.0	0	31				100.0				unclassifiable
+H5N1 / Hirundo rustica	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Homo sapiens	500	0.0	2	7	100.0	34.238	100.0	42.857	-57.143	-84.178	16.034	unclassifiable
+H5N1 / Hydroprogne caspia	500	0.0	0	3				100.0				unclassifiable
+H5N1 / Laridae	500	0.0	0	3				100.0				unclassifiable
+H5N1 / Larus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Larus argentatus	500	0.0	0	10				100.0				unclassifiable
+H5N1 / Larus canus	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N1 / Larus delawarensis	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Larus hyperboreus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Larus marinus	500	0.0	0	7				100.0				unclassifiable
+H5N1 / Larus occidentalis	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Leopardus geoffroyi	500	0.0	0	1				0.0				unclassifiable
+H5N1 / Leptailurus serval	500	0.0	0	1				0.0				unclassifiable
+H5N1 / Leucophaeus pipixcan	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Lophodytes cucullatus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Lynx rufus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Mareca americana	500	0.0	0	10				100.0				unclassifiable
+H5N1 / Mareca strepera	500	0.0	0	5				100.0				unclassifiable
+H5N1 / Melanitta americana	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Meleagris gallopavo	500	0.0	0	49				87.755				unclassifiable
+H5N1 / Mephitidae	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Mephitis mephitis	500	0.0	0	7				100.0				unclassifiable
+H5N1 / Mergus merganser	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Mirounga angustirostris	500	0.0	0	9				100.0				unclassifiable
+H5N1 / Mirounga leonina	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Morus bassanus	500	0.0	0	8				100.0				unclassifiable
+H5N1 / Mustela lutreola	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Numididae sp.	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Otaria byronia	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Panthera leo	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Passer domesticus	500	0.0	0	1				0.0				unclassifiable
+H5N1 / Pelecanidae	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Pelecanus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Pelecanus erythrorhynchos	500	0.0	0	4				100.0				unclassifiable
+H5N1 / Pelecanus occidentalis	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Phalacrocorax auritus	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Phalacrocorax brasilianus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Phoca vitulina	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Pica hudsonia	500	0.0	0	6				100.0				unclassifiable
+H5N1 / Podiceps auritus	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Podiceps major	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Puma concolor	500	0.0	0	2				50.0				unclassifiable
+H5N1 / Rynchops niger	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Somateria mollissima	500	0.0	0	5				100.0				unclassifiable
+H5N1 / Spatula clypeata	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Spatula discors	500	0.0	0	18				100.0				unclassifiable
+H5N1 / Stercorarius maccormicki	500	0.0	0	2				100.0				unclassifiable
+H5N1 / Sterna hirundinacea	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Sterna hirundo	500	0.0	0	3				100.0				unclassifiable
+H5N1 / Sterna paradisaea	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Strigidae	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Sula leucogaster	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Sula variegata	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Sus scrofa	500	0.0	0	4				0.0				unclassifiable
+H5N1 / Thalasseus maximus	500	0.0	0	1				100.0				unclassifiable
+H5N1 / Uria aalge	500	0.0	0	5				100.0				unclassifiable
+H5N1 / Vulpes vulpes	500	0.0	0	4				100.0				unclassifiable
+H5N2 / Anas acuta	500	0.0	0	5				100.0				unclassifiable
+H5N2 / Anas carolinensis	500	0.0	0	3				100.0				unclassifiable
+H5N2 / Anas platyrhynchos	500	0.0	7	13	100.0	64.567	100.0	100.0	0.0	-22.81	35.433	unclassifiable
+H5N2 / Anatidae	500	0.0	1	15	100.0	20.655	100.0	100.0	0.0	-20.388	79.345	unclassifiable
+H5N2 / Anser canagicus	500	0.0	0	1				100.0				unclassifiable
+H5N2 / Arenaria interpres	500	0.0	0	2				100.0				unclassifiable
+H5N2 / Aves	500	0.0	7	1	100.0	64.567	100.0	100.0	0.0	-79.345	35.433	unclassifiable
+H5N2 / Cairina moschata	500	0.0	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H5N2 / Calidris	500	0.0	0	1				100.0				unclassifiable
+H5N2 / Galliformes	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N2 / Gallus gallus	500	0.0	8	33	100.0	67.559	100.0	100.0	0.0	-10.427	32.441	unclassifiable
+H5N2 / Mareca americana	500	0.0	0	1				100.0				unclassifiable
+H5N2 / Meleagris gallopavo	500	0.0	0	16				100.0				unclassifiable
+H5N2 / Psittacidae	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N2 / Spatula clypeata	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N3 / Anas	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N3 / Anas platyrhynchos	500	0.0	0	2				100.0				unclassifiable
+H5N3 / Anatidae	500	0.0	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H5N3 / Aves	500	0.0	0	1				100.0				unclassifiable
+H5N4 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N5 / Anas platyrhynchos	500	0.0	0	3				100.0				unclassifiable
+H5N5 / Anatidae	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H5N5 / Ardea purpurea	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Accipiter gentilis	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Anas	500	0.0	0	9				100.0				unclassifiable
+H5N6 / Anas carolinensis	500	0.0	0	2				100.0				unclassifiable
+H5N6 / Anas crecca	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Anas platyrhynchos	500	0.0	0	5				100.0				unclassifiable
+H5N6 / Anatidae	500	0.0	0	16				100.0				unclassifiable
+H5N6 / Aves	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Aythya ferina	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Butastur indicus	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Cairina moschata	500	0.0	0	7				100.0				unclassifiable
+H5N6 / Columbidae	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Cygnus columbianus	500	0.0	0	3				100.0				unclassifiable
+H5N6 / Cygnus cygnus	500	0.0	0	5				100.0				unclassifiable
+H5N6 / Falco peregrinus	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Gallinula chloropus	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Gallus gallus	500	0.0	0	8				100.0				unclassifiable
+H5N6 / Haliaeetus albicilla	500	0.0	0	1				100.0				unclassifiable
+H5N6 / Mustela lutreola	500	0.0	0	4				100.0				unclassifiable
+H5N7 / Arenaria interpres	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N7 / Charadriiformes	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N8 / Aix galericulata	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Anas	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Anas crecca	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Anas platyrhynchos	500	0.0	0	5				100.0				unclassifiable
+H5N8 / Anatidae	500	0.0	0	17				100.0				unclassifiable
+H5N8 / Anser albifrons	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Cairina moschata	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Cygnus atratus	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Cygnus columbianus	500	0.0	0	2				100.0				unclassifiable
+H5N8 / Cygnus olor	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Falco peregrinus	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Fulica atra	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Galliformes	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Gallus gallus	500	0.0	0	22				100.0				unclassifiable
+H5N8 / Laridae	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Numididae	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Sibirionetta formosa	500	0.0	0	5				100.0				unclassifiable
+H5N8 / Spatula clypeata	500	0.0	0	3				100.0				unclassifiable
+H5N8 / Tachybaptus ruficollis	500	0.0	0	1				100.0				unclassifiable
+H5N8 / Tadorna ferruginea	500	0.0	0	1				100.0				unclassifiable
+H5N9 / Anas carolinensis	500	0.0	0	1				100.0				unclassifiable
+H5N9 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H5N9 / Himantopus melanurus	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Anas acuta	500	0.0	4	0	100.0	51.011	100.0					unclassifiable
+H6N1 / Anas carolinensis	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Anas platyrhynchos	500	0.0	6	1	100.0	60.967	100.0	100.0	0.0	-79.345	39.033	unclassifiable
+H6N1 / Anatidae	500	0.0	3	1	100.0	43.85	100.0	100.0	0.0	-79.345	56.15	unclassifiable
+H6N1 / Anser albifrons	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Anser anser	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Anser fabalis	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Arenaria interpres	500	0.0	0	6				100.0				unclassifiable
+H6N1 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N1 / Aythya collaris	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H6N1 / Branta canadensis	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Calidris alba	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N1 / Charadriiformes	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Gallus gallus	500	0.0	0	4				100.0				unclassifiable
+H6N1 / Leucophaeus atricilla	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Mareca americana	500	0.0	0	1				100.0				unclassifiable
+H6N1 / Mareca strepera	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N1 / Spatula discors	500	0.0	0	1				100.0				unclassifiable
+H6N2 / Anas	500	0.0	0	3				100.0				unclassifiable
+H6N2 / Anas acuta	500	0.0	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H6N2 / Anas carolinensis	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Anas platyrhynchos	500	0.0	11	6	100.0	74.117	100.0	100.0	0.0	-39.033	25.883	unclassifiable
+H6N2 / Anatidae	500	0.0	23	8	100.0	85.688	100.0	100.0	0.0	-32.441	14.312	unclassifiable
+H6N2 / Anser albifrons	500	0.0	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H6N2 / Anser fabalis	500	0.0	0	2				100.0				unclassifiable
+H6N2 / Arenaria interpres	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Aves	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Branta leucopsis	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N2 / Fulica	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N2 / Fulica atra	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N2 / Gallus gallus	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Mareca americana	500	0.0	0	1				100.0				unclassifiable
+H6N2 / Spatula clypeata	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N3 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N3 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N4 / Anas platyrhynchos	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H6N4 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N5 / Anas carolinensis	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N5 / Anas platyrhynchos	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N5 / Anatidae	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H6N5 / Anser albifrons	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N5 / Mareca americana	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N6 / Anas	500	0.0	0	7				100.0				unclassifiable
+H6N6 / Anas carolinensis	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H6N6 / Anas platyrhynchos	500	0.0	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H6N6 / Anatidae	500	0.0	10	16	100.0	72.247	100.0	100.0	0.0	-19.361	27.753	unclassifiable
+H6N6 / Cairina moschata	500	0.0	0	4				100.0				unclassifiable
+H6N6 / Gallus gallus	500	0.0	0	3				100.0				unclassifiable
+H6N8 / Anas carolinensis	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Anas platyrhynchos	500	0.0	5	4	100.0	56.552	100.0	100.0	0.0	-48.989	43.448	unclassifiable
+H6N8 / Anatidae	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Anser albifrons	500	0.0	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H6N8 / Anser anser	500	0.0	0	2				100.0				unclassifiable
+H6N8 / Anser fabalis	500	0.0	0	1				100.0				unclassifiable
+H6N8 / Arenaria interpres	500	0.0	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H6N8 / Aves	500	0.0	4	0	100.0	51.011	100.0					unclassifiable
+H6N8 / Aythya collaris	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Bucephala albeola	500	0.0	0	1				100.0				unclassifiable
+H6N8 / Cygnus bewickii	500	0.0	0	1				100.0				unclassifiable
+H6N8 / Haematopus ater	500	0.0	0	1				100.0				unclassifiable
+H6N8 / Larus dominicanus	500	0.0	0	1				100.0				unclassifiable
+H6N8 / Leucophaeus atricilla	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Mareca penelope	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H6N8 / Numenius phaeopus	500	0.0	0	1				100.0				unclassifiable
+H6N8 / Spatula clypeata	500	0.0	0	1				100.0				unclassifiable
+H6N9 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H7N1 / Anas	500	0.0	0	1				100.0				unclassifiable
+H7N1 / Anas carolinensis	500	0.0	0	1				100.0				unclassifiable
+H7N1 / Anas crecca	500	0.0	0	1				100.0				unclassifiable
+H7N1 / Gallus gallus	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H7N1 / Spatula clypeata	500	0.0	0	1				100.0				unclassifiable
+H7N1 / Struthio camelus	500	0.0	0	1				100.0				unclassifiable
+H7N2 / Alectoris chukar	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H7N2 / Anas carolinensis	500	0.0	0	1				100.0				unclassifiable
+H7N2 / Anatidae	500	0.0	0	1				100.0				unclassifiable
+H7N2 / Arenaria interpres	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H7N2 / Cairina moschata	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H7N2 / Felidae	500	0.0	0	1				100.0				unclassifiable
+H7N2 / Gallus gallus	500	0.0	5	1	100.0	56.552	100.0	100.0	0.0	-79.345	43.448	unclassifiable
+H7N2 / Meleagris gallopavo	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H7N2 / Numididae	500	0.0	3	0	100.0	43.85	100.0					unclassifiable
+H7N3 / Anas	500	0.0	0	1				100.0				unclassifiable
+H7N3 / Anas acuta	500	0.0	0	2				100.0				unclassifiable
+H7N3 / Anas carolinensis	500	0.0	3	3	100.0	43.85	100.0	100.0	0.0	-56.15	56.15	unclassifiable
+H7N3 / Anas platyrhynchos	500	0.0	3	7	100.0	43.85	100.0	100.0	0.0	-35.433	56.15	unclassifiable
+H7N3 / Anas rubripes	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H7N3 / Anatidae	500	0.0	1	9	100.0	20.655	100.0	100.0	0.0	-29.915	79.345	unclassifiable
+H7N3 / Arenaria interpres	500	0.0	2	8	100.0	34.238	100.0	100.0	0.0	-32.441	65.762	unclassifiable
+H7N3 / Aves	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H7N3 / Gallus gallus	500	0.0	1	8	100.0	20.655	100.0	100.0	0.0	-32.441	79.345	unclassifiable
+H7N3 / Leucophaeus atricilla	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H7N3 / Mareca strepera	500	0.0	0	1				100.0				unclassifiable
+H7N3 / Meleagris gallopavo	500	0.0	0	2				100.0				unclassifiable
+H7N3 / Spatula clypeata	500	0.0	0	2				100.0				unclassifiable
+H7N3 / Spatula discors	500	0.0	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H7N5 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
+H7N6 / Anas carolinensis	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H7N6 / Anas flavirostris	500	0.0	0	1				100.0				unclassifiable
+H7N6 / Arenaria interpres	500	0.0	0	3				100.0				unclassifiable
+H7N6 / Gallus gallus	500	0.0	0	2				100.0				unclassifiable
+H7N6 / Meleagris gallopavo	500	0.0	0	1				100.0				unclassifiable
+H7N7 / Anas	500	0.0	0	1				100.0				unclassifiable
+H7N7 / Anas acuta	500	0.0	0	1				100.0				unclassifiable
+H7N7 / Anas carolinensis	500	0.0	0	1				100.0				unclassifiable
+H7N7 / Anas crecca	500	0.0	0	1				100.0				unclassifiable
+H7N7 / Anas platyrhynchos	500	0.0	4	5	100.0	51.011	100.0	100.0	0.0	-43.448	48.989	unclassifiable
+H7N7 / Anas superciliosa	500	0.0	0	1				100.0				unclassifiable
+H7N7 / Anatidae	500	0.0	2	7	100.0	34.238	100.0	100.0	0.0	-35.433	65.762	unclassifiable
+H7N7 / Anser albifrons	500	0.0	0	1				100.0				unclassifiable
+H7N7 / Aves	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H7N7 / Spatula discors	500	0.0	0	3				100.0				unclassifiable
+H7N8 / Meleagris gallopavo	500	0.0	0	1				100.0				unclassifiable
+H7N9 / Anas cyanoptera	500	0.0	0	1				100.0				unclassifiable
+H7N9 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
+H7N9 / Anatidae	500	0.0	0	8				100.0				unclassifiable
+H7N9 / Columbidae	500	0.0	0	2				100.0				unclassifiable
+H7N9 / Gallus gallus	500	0.0	0	66				100.0				unclassifiable
+H7N9 / Homo sapiens	500	0.0	0	13				100.0				unclassifiable
+H7N9 / Numididae	500	0.0	0	1				100.0				unclassifiable
+H7N9 / Spatula discors	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H8N4 / Anas	500	0.0	0	1				100.0				unclassifiable
+H8N4 / Anas acuta	500	0.0	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H8N4 / Anas crecca	500	0.0	0	1				100.0				unclassifiable
+H8N4 / Anas platyrhynchos	500	0.0	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H8N4 / Anseriformes	500	0.0	0	1				100.0				unclassifiable
+H8N4 / Arenaria interpres	500	0.0	0	1				100.0				unclassifiable
+H8N4 / Spatula discors	500	0.0	0	2				100.0				unclassifiable
+H9N1 / Arenaria interpres	500	0.0	0	2				100.0				unclassifiable
+H9N1 / Aves	500	0.0	4	0	100.0	51.011	100.0					unclassifiable
+H9N2 / Anas	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Anas platyrhynchos	500	0.0	0	3				100.0				unclassifiable
+H9N2 / Anas sp.	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Anatidae	500	0.0	2	21	100.0	34.238	100.0	100.0	0.0	-15.464	65.762	unclassifiable
+H9N2 / Anser brachyrhynchus	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H9N2 / Arenaria interpres	500	0.0	3	1	100.0	43.85	100.0	100.0	0.0	-79.345	56.15	unclassifiable
+H9N2 / Aves	500	0.0	3	2	100.0	43.85	100.0	100.0	0.0	-65.762	56.15	unclassifiable
+H9N2 / Cairina moschata	500	0.0	0	5				100.0				unclassifiable
+H9N2 / Columba	500	0.0	0	2				100.0				unclassifiable
+H9N2 / Columbidae	500	0.0	1	4	100.0	20.655	100.0	100.0	0.0	-48.989	79.345	unclassifiable
+H9N2 / Coturnix	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Coturnix japonica	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Eupodotis senegalensis	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Francolinus pintadeanus	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Galliformes	500	0.0	0	2				100.0				unclassifiable
+H9N2 / Gallus gallus	500	0.0	13	247	100.0	77.19	100.0	100.0	0.0	-1.531	22.81	unclassifiable
+H9N2 / Homo sapiens	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Mareca strepera	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H9N2 / Meleagris	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Meleagris gallopavo	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Mustela lutreola	500	0.0	0	3				100.0				unclassifiable
+H9N2 / Nyctereutes procyonoides	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Phasianidae	500	0.0	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H9N2 / Streptopelia	500	0.0	0	1				100.0				unclassifiable
+H9N2 / Sus scrofa	500	0.0	0	1				100.0				unclassifiable
+H9N5 / Arenaria interpres	500	0.0	4	1	100.0	51.011	100.0	100.0	0.0	-79.345	48.989	unclassifiable
+H9N6 / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+H9N9 / Arenaria interpres	500	0.0	2	0	100.0	34.238	100.0					unclassifiable
+H9N9 / Gallus gallus	500	0.0	0	2				100.0				unclassifiable
+MIXED / Anas platyrhynchos	500	0.0	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+MIXED / Anatidae	500	0.0	0	6				100.0				unclassifiable
+MIXED / Aves	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
+MIXED / Canis lupus familiaris	500	0.0	0	1				100.0				unclassifiable
+MIXED / Gallus gallus	500	0.0	0	7				100.0				unclassifiable
+MIXED / Homo sapiens	500	0.0	0	8				100.0				unclassifiable
+MIXED / Larus dominicanus	500	0.0	0	1				100.0				unclassifiable
+MIXED / Sus scrofa	500	0.0	0	6				100.0				unclassifiable
+ALL (unstratified)	5	0.3197	1005	11431	68.955	66.027	71.739	19.167	-49.788	-52.661	-46.77	deficit
+H10N1 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
+H10N1 / Arenaria interpres	5	0.3197	0	4				100.0				unclassifiable
+H10N1 / Aves	5	0.3197	0	1				100.0				unclassifiable
+H10N2 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N2 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H10N2 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N2 / Aythya marila	5	0.3197	0	1				100.0				unclassifiable
+H10N2 / Branta bernicla	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N2 / Somateria mollissima	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N3 / Anas platyrhynchos	5	0.3197	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H10N3 / Anatidae	5	0.3197	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H10N3 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H10N3 / Bucephala clangula	5	0.3197	0	1				100.0				unclassifiable
+H10N3 / Gallus gallus	5	0.3197	0	1				100.0				unclassifiable
+H10N3 / Spatula clypeata	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H10N4 / Anatidae	5	0.3197	0	2				100.0				unclassifiable
+H10N4 / Arenaria interpres	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N4 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N4 / Calidris canutus	5	0.3197	0	1				100.0				unclassifiable
+H10N5 / Anas carolinensis	5	0.3197	0	1				100.0				unclassifiable
+H10N5 / Arenaria interpres	5	0.3197	0	5				100.0				unclassifiable
+H10N5 / Chroicocephalus ridibundus	5	0.3197	0	1				100.0				unclassifiable
+H10N5 / Larus	5	0.3197	0	1				100.0				unclassifiable
+H10N6 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H10N6 / Gallus gallus	5	0.3197	0	6				100.0				unclassifiable
+H10N6 / Melanitta perspicillata	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Anas castanea	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Anas gracilis	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Anas platyrhynchos	5	0.3197	9	15	100.0	70.085	100.0	100.0	0.0	-20.388	29.915	unclassifiable
+H10N7 / Anas rubripes	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Anser albifrons	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Anseriformes	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Arenaria interpres	5	0.3197	10	19	100.0	72.247	100.0	89.474	-10.526	-31.394	18.246	unclassifiable
+H10N7 / Aves	5	0.3197	1	3	100.0	20.655	100.0	0.0	-100.0	-100.0	-2.797	unclassifiable
+H10N7 / Aythya collaris	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N7 / Calidris alba	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H10N7 / Calidris canutus	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Larus argentatus	5	0.3197	0	1				100.0				unclassifiable
+H10N7 / Mareca strepera	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N7 / Uria aalge	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H10N8 / Anas carolinensis	5	0.3197	0	1				100.0				unclassifiable
+H10N8 / Anatidae	5	0.3197	0	2				100.0				unclassifiable
+H10N8 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H10N8 / Gallus gallus	5	0.3197	0	1				100.0				unclassifiable
+H10N8 / Homo sapiens	5	0.3197	0	1				100.0				unclassifiable
+H10N9 / Anas platyrhynchos	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H10N9 / Arenaria interpres	5	0.3197	0	3				100.0				unclassifiable
+H10N9 / Spatula clypeata	5	0.3197	0	1				100.0				unclassifiable
+H11N1 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
+H11N1 / Arenaria interpres	5	0.3197	0	3				100.0				unclassifiable
+H11N1 / Calidris canutus	5	0.3197	0	1				100.0				unclassifiable
+H11N1 / Leucophaeus atricilla	5	0.3197	0	1				100.0				unclassifiable
+H11N2 / Anas platyrhynchos	5	0.3197	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H11N2 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H11N2 / Anser canagicus	5	0.3197	0	1				100.0				unclassifiable
+H11N2 / Arenaria interpres	5	0.3197	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H11N2 / Calidris pusilla	5	0.3197	0	1				100.0				unclassifiable
+H11N2 / Pygoscelis antarcticus	5	0.3197	0	1				100.0				unclassifiable
+H11N2 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H11N3 / Anas	5	0.3197	0	1				100.0				unclassifiable
+H11N3 / Anas crecca	5	0.3197	0	1				100.0				unclassifiable
+H11N3 / Anas platyrhynchos	5	0.3197	0	2				100.0				unclassifiable
+H11N3 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H11N3 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H11N5 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H11N5 / Arenaria interpres	5	0.3197	0	2				100.0				unclassifiable
+H11N6 / Anatidae	5	0.3197	0	2				100.0				unclassifiable
+H11N6 / Larus glaucoides	5	0.3197	0	1				100.0				unclassifiable
+H11N7 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H11N8 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H11N8 / Calidris alba	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H11N9 / Aix galericulata	5	0.3197	0	1				100.0				unclassifiable
+H11N9 / Anas acuta	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H11N9 / Anas carolinensis	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H11N9 / Anas crecca	5	0.3197	0	2				100.0				unclassifiable
+H11N9 / Anas platyrhynchos	5	0.3197	13	12	100.0	77.19	100.0	100.0	0.0	-24.249	22.81	unclassifiable
+H11N9 / Anatidae	5	0.3197	0	3				100.0				unclassifiable
+H11N9 / Arenaria interpres	5	0.3197	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H11N9 / Aves	5	0.3197	0	2				100.0				unclassifiable
+H11N9 / Spatula discors	5	0.3197	0	2				100.0				unclassifiable
+H11N9 / Threskiornithidae	5	0.3197	0	1				100.0				unclassifiable
+H11N9 / Uria lomvia	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H12N2 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H12N2 / Arenaria interpres	5	0.3197	0	3				100.0				unclassifiable
+H12N4 / Arenaria interpres	5	0.3197	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H12N4 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H12N5 / Anas	5	0.3197	0	1				100.0				unclassifiable
+H12N5 / Anas platyrhynchos	5	0.3197	5	3	100.0	56.552	100.0	100.0	0.0	-56.15	43.448	unclassifiable
+H12N5 / Anatidae	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H12N5 / Arenaria interpres	5	0.3197	4	3	100.0	51.011	100.0	100.0	0.0	-56.15	48.989	unclassifiable
+H12N5 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H12N5 / Bucephala clangula	5	0.3197	0	1				100.0				unclassifiable
+H12N5 / Calidris canutus	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H12N5 / Charadriiformes	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H12N6 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H12N6 / Anatidae	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H12N7 / Arenaria interpres	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H13N2 / Charadriiformes	5	0.3197	0	1				100.0				unclassifiable
+H13N6 / Arenaria interpres	5	0.3197	0	1				0.0				unclassifiable
+H13N6 / Chroicocephalus ridibundus	5	0.3197	0	18				22.222				unclassifiable
+H13N6 / Larus delawarensis	5	0.3197	0	1				100.0				unclassifiable
+H13N6 / Larus glaucescens	5	0.3197	0	3				100.0				unclassifiable
+H13N6 / Larus hyperboreus	5	0.3197	0	1				100.0				unclassifiable
+H13N6 / Larus michahellis	5	0.3197	0	1				100.0				unclassifiable
+H13N6 / Leucophaeus atricilla	5	0.3197	0	2				100.0				unclassifiable
+H13N6 / Lophodytes cucullatus	5	0.3197	0	1				100.0				unclassifiable
+H13N8 / Anas flavirostris	5	0.3197	0	1				100.0				unclassifiable
+H13N8 / Chroicocephalus ridibundus	5	0.3197	4	6	100.0	51.011	100.0	100.0	0.0	-39.033	48.989	unclassifiable
+H13N8 / Larus delawarensis	5	0.3197	0	2				100.0				unclassifiable
+H13N8 / Larus glaucescens	5	0.3197	0	1				100.0				unclassifiable
+H13N9 / Arenaria interpres	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H13N9 / Leucophaeus pipixcan	5	0.3197	0	2				100.0				unclassifiable
+H13N9 / Thalasseus elegans	5	0.3197	0	1				100.0				unclassifiable
+H14N3 / Spatula discors	5	0.3197	0	2				100.0				unclassifiable
+H14N6 / Clangula hyemalis	5	0.3197	0	1				100.0				unclassifiable
+H14N7 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H15N5 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
+H15N9 / Ardenna pacifica	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H16N3 / Chroicocephalus ridibundus	5	0.3197	3	5	100.0	43.85	100.0	100.0	0.0	-43.448	56.15	unclassifiable
+H16N3 / Larus argentatus	5	0.3197	0	2				100.0				unclassifiable
+H16N3 / Larus canus	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H16N3 / Larus glaucescens	5	0.3197	0	12				100.0				unclassifiable
+H16N3 / Larus marinus	5	0.3197	0	1				100.0				unclassifiable
+H16N3 / Larus smithsonianus	5	0.3197	0	1				0.0				unclassifiable
+H16N3 / Leucophaeus pipixcan	5	0.3197	0	1				100.0				unclassifiable
+H17N10 / Sturnira lilium	5	0.3197	0	1				100.0				unclassifiable
+H1N1 / Anas cyanoptera	5	0.3197	0	1				100.0				unclassifiable
+H1N1 / Anas platyrhynchos	5	0.3197	8	21	100.0	67.559	100.0	100.0	0.0	-15.464	32.441	unclassifiable
+H1N1 / Anas rubripes	5	0.3197	0	5				100.0				unclassifiable
+H1N1 / Anatidae	5	0.3197	0	3				100.0				unclassifiable
+H1N1 / Anser albifrons	5	0.3197	0	1				100.0				unclassifiable
+H1N1 / Anser fabalis	5	0.3197	0	1				100.0				unclassifiable
+H1N1 / Arenaria interpres	5	0.3197	0	4				100.0				unclassifiable
+H1N1 / Aves	5	0.3197	2	3	100.0	34.238	100.0	100.0	0.0	-56.15	65.762	unclassifiable
+H1N1 / Calidris canutus	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N1 / Emberiza spodocephala	5	0.3197	0	1				0.0				unclassifiable
+H1N1 / Felis catus	5	0.3197	0	1				0.0				unclassifiable
+H1N1 / Homo sapiens	5	0.3197	111	3072	31.532	23.629	40.67	4.427	-27.104	-36.267	-19.163	deficit
+H1N1 / Meleagris gallopavo	5	0.3197	0	1				0.0				unclassifiable
+H1N1 / Mustela lutreola	5	0.3197	0	1				0.0				unclassifiable
+H1N1 / Podiceps grisegena	5	0.3197	0	1				100.0				unclassifiable
+H1N1 / Spatula discors	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N1 / Sus scrofa	5	0.3197	63	325	52.381	40.27	64.218	65.231	12.85	-0.131	25.941	indistinguishable
+H1N1 / Sus scrofa scrofa	5	0.3197	0	1				0.0				unclassifiable
+H1N1 / Zalophus californianus	5	0.3197	0	1				0.0				unclassifiable
+H1N2 / Anatidae	5	0.3197	0	3				100.0				unclassifiable
+H1N2 / Anseriformes	5	0.3197	0	1				100.0				unclassifiable
+H1N2 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N2 / Cairina moschata	5	0.3197	0	1				100.0				unclassifiable
+H1N2 / Columba livia	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N2 / Gallus gallus	5	0.3197	0	1				100.0				unclassifiable
+H1N2 / Homo sapiens	5	0.3197	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H1N2 / Meleagris gallopavo	5	0.3197	0	2				100.0				unclassifiable
+H1N2 / Sus scrofa	5	0.3197	7	276	85.714	48.687	97.432	74.275	-11.439	-24.369	25.898	unclassifiable
+H1N2v / Homo sapiens	5	0.3197	0	1				100.0				unclassifiable
+H1N3 / Anas platyrhynchos	5	0.3197	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H1N3 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H1N3 / Arenaria interpres	5	0.3197	0	2				100.0				unclassifiable
+H1N3 / Larus delawarensis	5	0.3197	0	1				100.0				unclassifiable
+H1N3 / Spatula clypeata	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N3 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H1N4 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H1N4 / Arenaria interpres	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N6 / Uria aalge	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N6 / Uria lomvia	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N7 / Arenaria interpres	5	0.3197	0	2				100.0				unclassifiable
+H1N8 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H1N8 / Anser	5	0.3197	0	1				100.0				unclassifiable
+H1N8 / Arenaria interpres	5	0.3197	0	2				100.0				unclassifiable
+H1N9 / Arenaria interpres	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N9 / Aves	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H1N9 / Gallus gallus	5	0.3197	0	1				100.0				unclassifiable
+H1N9 / Leucophaeus atricilla	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H1N9 / Uria lomvia	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H2N1 / Anas platyrhynchos	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H2N2 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H2N2 / Anser albifrons	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H2N2 / Cairina moschata	5	0.3197	0	2				50.0				unclassifiable
+H2N2 / Calidris fuscicollis	5	0.3197	0	1				100.0				unclassifiable
+H2N2 / Gallus gallus	5	0.3197	1	3	100.0	20.655	100.0	66.667	-33.333	-79.234	50.539	unclassifiable
+H2N2 / Homo sapiens	5	0.3197	4	0	100.0	51.011	100.0					unclassifiable
+H2N2 / Numididae	5	0.3197	2	5	100.0	34.238	100.0	20.0	-80.0	-96.378	-1.729	unclassifiable
+H2N2 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H2N3 / Anas acuta	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H2N3 / Anas platyrhynchos	5	0.3197	5	8	100.0	56.552	100.0	100.0	0.0	-32.441	43.448	unclassifiable
+H2N3 / Anatidae	5	0.3197	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H2N3 / Aythya fuligula	5	0.3197	0	1				100.0				unclassifiable
+H2N3 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H2N4 / Anas platyrhynchos	5	0.3197	0	3				100.0				unclassifiable
+H2N5 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H2N5 / Calidris alba	5	0.3197	0	1				100.0				unclassifiable
+H2N5 / Calidris fuscicollis	5	0.3197	0	1				100.0				unclassifiable
+H2N5 / Larus argentatus	5	0.3197	0	1				100.0				unclassifiable
+H2N5 / Larus fuscus	5	0.3197	0	1				100.0				unclassifiable
+H2N5 / Larus marinus	5	0.3197	0	1				100.0				unclassifiable
+H2N7 / Anas platyrhynchos	5	0.3197	0	2				100.0				unclassifiable
+H2N7 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H2N8 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
+H2N9 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
+H2N9 / Aves	5	0.3197	0	1				100.0				unclassifiable
+H2N9 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H3N1 / Anas platyrhynchos	5	0.3197	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H3N1 / Arenaria interpres	5	0.3197	0	2				100.0				unclassifiable
+H3N1 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N1 / Sus scrofa	5	0.3197	1	4	100.0	20.655	100.0	100.0	0.0	-48.989	79.345	unclassifiable
+H3N2 / Aix sponsa	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N2 / Anas	5	0.3197	0	3				100.0				unclassifiable
+H3N2 / Anas platyrhynchos	5	0.3197	8	2	100.0	67.559	100.0	100.0	0.0	-65.762	32.441	unclassifiable
+H3N2 / Anas rubripes	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N2 / Anatidae	5	0.3197	3	3	100.0	43.85	100.0	100.0	0.0	-56.15	56.15	unclassifiable
+H3N2 / Arenaria interpres	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H3N2 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N2 / Cairina moschata	5	0.3197	0	1				100.0				unclassifiable
+H3N2 / Canis lupus familiaris	5	0.3197	1	35	100.0	20.655	100.0	22.857	-77.143	-87.934	3.831	unclassifiable
+H3N2 / Felidae	5	0.3197	0	1				100.0				unclassifiable
+H3N2 / Felis catus	5	0.3197	0	1				0.0				unclassifiable
+H3N2 / Homo sapiens	5	0.3197	274	4545	37.591	32.065	43.461	1.65	-35.941	-41.82	-30.399	deficit
+H3N2 / Meleagris gallopavo	5	0.3197	0	1				0.0				unclassifiable
+H3N2 / Neogale vison	5	0.3197	0	2				100.0				unclassifiable
+H3N2 / Spatula discors	5	0.3197	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H3N2 / Sus scrofa	5	0.3197	33	261	84.848	69.08	93.35	74.33	-10.519	-20.713	5.999	indistinguishable
+H3N2 / Sus scrofa scrofa	5	0.3197	0	8				0.0				unclassifiable
+H3N2v / Homo sapiens	5	0.3197	0	1				100.0				unclassifiable
+H3N3 / Aves	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H3N3 / Gallus gallus	5	0.3197	0	2				100.0				unclassifiable
+H3N3 / Numenius arquata	5	0.3197	0	1				100.0				unclassifiable
+H3N3 / Spatula clypeata	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N3 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H3N5 / Anas platyrhynchos	5	0.3197	3	0	100.0	43.85	100.0					unclassifiable
+H3N5 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H3N5 / Spatula clypeata	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H3N6 / Anas acuta	5	0.3197	0	1				100.0				unclassifiable
+H3N6 / Anas platyrhynchos	5	0.3197	4	5	100.0	51.011	100.0	100.0	0.0	-43.448	48.989	unclassifiable
+H3N6 / Anas rubripes	5	0.3197	0	1				100.0				unclassifiable
+H3N6 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H3N6 / Arenaria interpres	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H3N6 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N6 / Polysticta stelleri	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N6 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H3N7 / Anser canagicus	5	0.3197	0	2				100.0				unclassifiable
+H3N7 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H3N8 / Anas	5	0.3197	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H3N8 / Anas acuta	5	0.3197	3	16	100.0	43.85	100.0	100.0	0.0	-19.361	56.15	unclassifiable
+H3N8 / Anas carolinensis	5	0.3197	5	0	100.0	56.552	100.0					unclassifiable
+H3N8 / Anas crecca	5	0.3197	2	7	100.0	34.238	100.0	100.0	0.0	-35.433	65.762	unclassifiable
+H3N8 / Anas platyrhynchos	5	0.3197	25	53	100.0	86.681	100.0	96.226	-3.774	-12.754	9.823	unclassifiable
+H3N8 / Anas rubripes	5	0.3197	2	6	100.0	34.238	100.0	83.333	-16.667	-56.35	50.499	unclassifiable
+H3N8 / Anatidae	5	0.3197	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H3N8 / Anseriformes	5	0.3197	1	8	100.0	20.655	100.0	100.0	0.0	-32.441	79.345	unclassifiable
+H3N8 / Ardenna pacifica	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N8 / Arenaria interpres	5	0.3197	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H3N8 / Aves	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H3N8 / Cairina moschata	5	0.3197	0	1				100.0				unclassifiable
+H3N8 / Calidris alba	5	0.3197	0	1				100.0				unclassifiable
+H3N8 / Calidris canutus	5	0.3197	0	1				100.0				unclassifiable
+H3N8 / Canis lupus familiaris	5	0.3197	0	1				0.0				unclassifiable
+H3N8 / Equus caballus	5	0.3197	5	37	60.0	23.072	88.238	0.0	-60.0	-88.238	-21.893	unclassifiable
+H3N8 / Equus ferus	5	0.3197	0	6				0.0				unclassifiable
+H3N8 / Gallus gallus	5	0.3197	0	34				73.529				unclassifiable
+H3N8 / Mareca americana	5	0.3197	0	1				100.0				unclassifiable
+H3N8 / Mareca penelope	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N8 / Mareca strepera	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H3N8 / Spatula discors	5	0.3197	4	14	100.0	51.011	100.0	100.0	0.0	-21.531	48.989	unclassifiable
+H3N8 / Sus scrofa	5	0.3197	1	0	0.0	0.0	79.345					unclassifiable
+H3N9 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N1 / Anas platyrhynchos	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H4N1 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N1 / Sus scrofa	5	0.3197	0	1				100.0				unclassifiable
+H4N2 / Anas platyrhynchos	5	0.3197	3	1	100.0	43.85	100.0	100.0	0.0	-79.345	56.15	unclassifiable
+H4N2 / Anatidae	5	0.3197	0	2				100.0				unclassifiable
+H4N2 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N2 / Spatula clypeata	5	0.3197	0	1				100.0				unclassifiable
+H4N2 / Spatula discors	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H4N3 / Anas carolinensis	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N3 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H4N3 / Spatula discors	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N4 / Laridae	5	0.3197	0	2				100.0				unclassifiable
+H4N5 / Anas platyrhynchos	5	0.3197	0	2				100.0				unclassifiable
+H4N6 / Anas	5	0.3197	0	2				100.0				unclassifiable
+H4N6 / Anas acuta	5	0.3197	2	6	100.0	34.238	100.0	100.0	0.0	-39.033	65.762	unclassifiable
+H4N6 / Anas carolinensis	5	0.3197	0	7				100.0				unclassifiable
+H4N6 / Anas crecca	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N6 / Anas cyanoptera	5	0.3197	0	1				100.0				unclassifiable
+H4N6 / Anas gracilis	5	0.3197	0	1				100.0				unclassifiable
+H4N6 / Anas platyrhynchos	5	0.3197	19	63	100.0	83.182	100.0	77.778	-22.222	-33.912	-3.38	unclassifiable
+H4N6 / Anas rubripes	5	0.3197	3	4	100.0	43.85	100.0	100.0	0.0	-48.989	56.15	unclassifiable
+H4N6 / Anatidae	5	0.3197	1	9	100.0	20.655	100.0	100.0	0.0	-29.915	79.345	unclassifiable
+H4N6 / Anser canagicus	5	0.3197	0	1				100.0				unclassifiable
+H4N6 / Anseriformes	5	0.3197	0	1				100.0				unclassifiable
+H4N6 / Arenaria interpres	5	0.3197	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H4N6 / Aves	5	0.3197	3	0	100.0	43.85	100.0					unclassifiable
+H4N6 / Aythya americana	5	0.3197	0	1				100.0				unclassifiable
+H4N6 / Branta canadensis	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N6 / Larus glaucescens	5	0.3197	0	1				100.0				unclassifiable
+H4N6 / Mareca americana	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N6 / Spatula clypeata	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N6 / Spatula discors	5	0.3197	2	19	100.0	34.238	100.0	78.947	-21.053	-43.334	45.895	unclassifiable
+H4N6 / Spatula querquedula	5	0.3197	0	1				100.0				unclassifiable
+H4N8 / Anas cyanoptera	5	0.3197	0	1				100.0				unclassifiable
+H4N8 / Anas platyrhynchos	5	0.3197	2	4	100.0	34.238	100.0	100.0	0.0	-48.989	65.762	unclassifiable
+H4N8 / Bucephala albeola	5	0.3197	0	3				100.0				unclassifiable
+H4N8 / Bucephala clangula	5	0.3197	0	2				100.0				unclassifiable
+H4N8 / Calidris minutilla	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H4N8 / Calidris ruficollis	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N8 / Gallus gallus	5	0.3197	0	1				100.0				unclassifiable
+H4N8 / Larus marinus	5	0.3197	0	1				100.0				unclassifiable
+H4N8 / Larus schistisagus	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H4N8 / Spatula discors	5	0.3197	0	7				100.0				unclassifiable
+H4N9 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
+H4N9 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H4N9 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N1 / Accipiter cooperii	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Accipitridae	5	0.3197	0	3				0.0				unclassifiable
+H5N1 / Aechmophorus occidentalis	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Aegypius monachus	5	0.3197	0	43				4.651				unclassifiable
+H5N1 / Aix sponsa	5	0.3197	0	11				18.182				unclassifiable
+H5N1 / Alca torda	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Anarhynchus nivosus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Anas	5	0.3197	1	23	100.0	20.655	100.0	39.13	-60.87	-77.842	20.978	unclassifiable
+H5N1 / Anas acuta	5	0.3197	0	13				7.692				unclassifiable
+H5N1 / Anas carolinensis	5	0.3197	0	4				0.0				unclassifiable
+H5N1 / Anas platyrhynchos	5	0.3197	0	45				33.333				unclassifiable
+H5N1 / Anas rubripes	5	0.3197	0	4				0.0				unclassifiable
+H5N1 / Anas sp.	5	0.3197	0	5				40.0				unclassifiable
+H5N1 / Anatidae	5	0.3197	4	44	25.0	4.559	69.936	25.0	0.0	-46.129	25.027	unclassifiable
+H5N1 / Anser albifrons	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Anser anser	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Anser caerulescens	5	0.3197	0	45				17.778				unclassifiable
+H5N1 / Anser rossii	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Antigone canadensis	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Arctocephalus gazella	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Ardea herodias	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Aves	5	0.3197	0	29				6.897				unclassifiable
+H5N1 / Aythya americana	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Aythya collaris	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Aythya ferina	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Bos taurus	5	0.3197	0	427				0.234				unclassifiable
+H5N1 / Branta canadensis	5	0.3197	0	69				21.739				unclassifiable
+H5N1 / Branta hutchinsii	5	0.3197	0	8				25.0				unclassifiable
+H5N1 / Bubo scandiacus	5	0.3197	0	3				33.333				unclassifiable
+H5N1 / Bubo virginianus	5	0.3197	0	23				8.696				unclassifiable
+H5N1 / Bucephala clangula	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Buteo jamaicensis	5	0.3197	0	35				17.143				unclassifiable
+H5N1 / Buteo lagopus	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Buteo lineatus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Buteo swainsoni	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Cairina moschata	5	0.3197	1	7	100.0	20.655	100.0	14.286	-85.714	-97.432	1.845	unclassifiable
+H5N1 / Calidris alba	5	0.3197	0	6				0.0				unclassifiable
+H5N1 / Capra hircus	5	0.3197	0	5				0.0				unclassifiable
+H5N1 / Cathartes aura	5	0.3197	0	23				13.043				unclassifiable
+H5N1 / Columba livia	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Coragyps atratus	5	0.3197	0	7				14.286				unclassifiable
+H5N1 / Corvus	5	0.3197	0	3				33.333				unclassifiable
+H5N1 / Corvus brachyrhynchos	5	0.3197	0	27				14.815				unclassifiable
+H5N1 / Corvus caurinus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Corvus corax	5	0.3197	0	5				20.0				unclassifiable
+H5N1 / Cyanocitta cristata	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Cygnus atratus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Cygnus columbianus	5	0.3197	0	3				33.333				unclassifiable
+H5N1 / Cygnus cygnus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Cygnus olor	5	0.3197	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H5N1 / Dromaius novaehollandiae	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Falco peregrinus	5	0.3197	1	7	100.0	20.655	100.0	14.286	-85.714	-97.432	1.845	unclassifiable
+H5N1 / Falco rusticolus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Felis catus	5	0.3197	0	14				0.0				unclassifiable
+H5N1 / Gallus gallus	5	0.3197	7	90	14.286	2.568	51.313	7.778	-6.508	-43.746	7.359	unclassifiable
+H5N1 / Gymnogyps californianus	5	0.3197	0	3				0.0				unclassifiable
+H5N1 / Haliaeetus leucocephalus	5	0.3197	0	31				0.0				unclassifiable
+H5N1 / Hirundo rustica	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Homo sapiens	5	0.3197	2	7	100.0	34.238	100.0	0.0	-100.0	-100.0	-25.3	unclassifiable
+H5N1 / Hydroprogne caspia	5	0.3197	0	3				0.0				unclassifiable
+H5N1 / Laridae	5	0.3197	0	3				0.0				unclassifiable
+H5N1 / Larus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Larus argentatus	5	0.3197	0	10				10.0				unclassifiable
+H5N1 / Larus canus	5	0.3197	1	0	0.0	0.0	79.345					unclassifiable
+H5N1 / Larus delawarensis	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Larus hyperboreus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Larus marinus	5	0.3197	0	7				0.0				unclassifiable
+H5N1 / Larus occidentalis	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Leopardus geoffroyi	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Leptailurus serval	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Leucophaeus pipixcan	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Lophodytes cucullatus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Lynx rufus	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Mareca americana	5	0.3197	0	10				0.0				unclassifiable
+H5N1 / Mareca strepera	5	0.3197	0	5				40.0				unclassifiable
+H5N1 / Melanitta americana	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Meleagris gallopavo	5	0.3197	0	49				14.286				unclassifiable
+H5N1 / Mephitidae	5	0.3197	0	2				50.0				unclassifiable
+H5N1 / Mephitis mephitis	5	0.3197	0	7				0.0				unclassifiable
+H5N1 / Mergus merganser	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Mirounga angustirostris	5	0.3197	0	9				0.0				unclassifiable
+H5N1 / Mirounga leonina	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Morus bassanus	5	0.3197	0	8				12.5				unclassifiable
+H5N1 / Mustela lutreola	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Numididae sp.	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Otaria byronia	5	0.3197	0	2				50.0				unclassifiable
+H5N1 / Panthera leo	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Passer domesticus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Pelecanidae	5	0.3197	0	2				50.0				unclassifiable
+H5N1 / Pelecanus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Pelecanus erythrorhynchos	5	0.3197	0	4				25.0				unclassifiable
+H5N1 / Pelecanus occidentalis	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Phalacrocorax auritus	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Phalacrocorax brasilianus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Phoca vitulina	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Pica hudsonia	5	0.3197	0	6				0.0				unclassifiable
+H5N1 / Podiceps auritus	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Podiceps major	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Puma concolor	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Rynchops niger	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Somateria mollissima	5	0.3197	0	5				0.0				unclassifiable
+H5N1 / Spatula clypeata	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Spatula discors	5	0.3197	0	18				5.556				unclassifiable
+H5N1 / Stercorarius maccormicki	5	0.3197	0	2				100.0				unclassifiable
+H5N1 / Sterna hirundinacea	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Sterna hirundo	5	0.3197	0	3				0.0				unclassifiable
+H5N1 / Sterna paradisaea	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Strigidae	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Sula leucogaster	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Sula variegata	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Sus scrofa	5	0.3197	0	4				0.0				unclassifiable
+H5N1 / Thalasseus maximus	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Uria aalge	5	0.3197	0	5				0.0				unclassifiable
+H5N1 / Vulpes vulpes	5	0.3197	0	4				0.0				unclassifiable
+H5N2 / Anas acuta	5	0.3197	0	5				100.0				unclassifiable
+H5N2 / Anas carolinensis	5	0.3197	0	3				100.0				unclassifiable
+H5N2 / Anas platyrhynchos	5	0.3197	7	13	100.0	64.567	100.0	92.308	-7.692	-33.314	28.3	unclassifiable
+H5N2 / Anatidae	5	0.3197	1	15	100.0	20.655	100.0	53.333	-46.667	-69.883	35.634	unclassifiable
+H5N2 / Anser canagicus	5	0.3197	0	1				100.0				unclassifiable
+H5N2 / Arenaria interpres	5	0.3197	0	2				100.0				unclassifiable
+H5N2 / Aves	5	0.3197	7	1	100.0	64.567	100.0	100.0	0.0	-79.345	35.433	unclassifiable
+H5N2 / Cairina moschata	5	0.3197	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H5N2 / Calidris	5	0.3197	0	1				100.0				unclassifiable
+H5N2 / Galliformes	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N2 / Gallus gallus	5	0.3197	8	33	62.5	30.574	86.316	33.333	-29.167	-56.583	7.031	unclassifiable
+H5N2 / Mareca americana	5	0.3197	0	1				100.0				unclassifiable
+H5N2 / Meleagris gallopavo	5	0.3197	0	16				0.0				unclassifiable
+H5N2 / Psittacidae	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N2 / Spatula clypeata	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N3 / Anas	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N3 / Anas platyrhynchos	5	0.3197	0	2				100.0				unclassifiable
+H5N3 / Anatidae	5	0.3197	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H5N3 / Aves	5	0.3197	0	1				100.0				unclassifiable
+H5N4 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N5 / Anas platyrhynchos	5	0.3197	0	3				100.0				unclassifiable
+H5N5 / Anatidae	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H5N5 / Ardea purpurea	5	0.3197	0	1				100.0				unclassifiable
+H5N6 / Accipiter gentilis	5	0.3197	0	1				0.0				unclassifiable
+H5N6 / Anas	5	0.3197	0	9				11.111				unclassifiable
+H5N6 / Anas carolinensis	5	0.3197	0	2				50.0				unclassifiable
+H5N6 / Anas crecca	5	0.3197	0	1				100.0				unclassifiable
+H5N6 / Anas platyrhynchos	5	0.3197	0	5				100.0				unclassifiable
+H5N6 / Anatidae	5	0.3197	0	16				50.0				unclassifiable
+H5N6 / Aves	5	0.3197	0	1				0.0				unclassifiable
+H5N6 / Aythya ferina	5	0.3197	0	1				100.0				unclassifiable
+H5N6 / Butastur indicus	5	0.3197	0	1				0.0				unclassifiable
+H5N6 / Cairina moschata	5	0.3197	0	7				71.429				unclassifiable
+H5N6 / Columbidae	5	0.3197	0	1				100.0				unclassifiable
+H5N6 / Cygnus columbianus	5	0.3197	0	3				33.333				unclassifiable
+H5N6 / Cygnus cygnus	5	0.3197	0	5				0.0				unclassifiable
+H5N6 / Falco peregrinus	5	0.3197	0	1				0.0				unclassifiable
+H5N6 / Gallinula chloropus	5	0.3197	0	1				100.0				unclassifiable
+H5N6 / Gallus gallus	5	0.3197	0	8				62.5				unclassifiable
+H5N6 / Haliaeetus albicilla	5	0.3197	0	1				100.0				unclassifiable
+H5N6 / Mustela lutreola	5	0.3197	0	4				50.0				unclassifiable
+H5N7 / Arenaria interpres	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N7 / Charadriiformes	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N8 / Aix galericulata	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Anas	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Anas crecca	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Anas platyrhynchos	5	0.3197	0	5				100.0				unclassifiable
+H5N8 / Anatidae	5	0.3197	0	17				82.353				unclassifiable
+H5N8 / Anser albifrons	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Cairina moschata	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Cygnus atratus	5	0.3197	0	1				0.0				unclassifiable
+H5N8 / Cygnus columbianus	5	0.3197	0	2				100.0				unclassifiable
+H5N8 / Cygnus olor	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Falco peregrinus	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Fulica atra	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Galliformes	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Gallus gallus	5	0.3197	0	22				59.091				unclassifiable
+H5N8 / Laridae	5	0.3197	0	1				0.0				unclassifiable
+H5N8 / Numididae	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Sibirionetta formosa	5	0.3197	0	5				100.0				unclassifiable
+H5N8 / Spatula clypeata	5	0.3197	0	3				100.0				unclassifiable
+H5N8 / Tachybaptus ruficollis	5	0.3197	0	1				100.0				unclassifiable
+H5N8 / Tadorna ferruginea	5	0.3197	0	1				100.0				unclassifiable
+H5N9 / Anas carolinensis	5	0.3197	0	1				100.0				unclassifiable
+H5N9 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H5N9 / Himantopus melanurus	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Anas acuta	5	0.3197	4	0	100.0	51.011	100.0					unclassifiable
+H6N1 / Anas carolinensis	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Anas platyrhynchos	5	0.3197	6	1	100.0	60.967	100.0	100.0	0.0	-79.345	39.033	unclassifiable
+H6N1 / Anatidae	5	0.3197	3	1	100.0	43.85	100.0	100.0	0.0	-79.345	56.15	unclassifiable
+H6N1 / Anser albifrons	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Anser anser	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Anser fabalis	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Arenaria interpres	5	0.3197	0	6				100.0				unclassifiable
+H6N1 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N1 / Aythya collaris	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H6N1 / Branta canadensis	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Calidris alba	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N1 / Charadriiformes	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Gallus gallus	5	0.3197	0	4				100.0				unclassifiable
+H6N1 / Leucophaeus atricilla	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Mareca americana	5	0.3197	0	1				100.0				unclassifiable
+H6N1 / Mareca strepera	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N1 / Spatula discors	5	0.3197	0	1				100.0				unclassifiable
+H6N2 / Anas	5	0.3197	0	3				100.0				unclassifiable
+H6N2 / Anas acuta	5	0.3197	2	1	100.0	34.238	100.0	100.0	0.0	-79.345	65.762	unclassifiable
+H6N2 / Anas carolinensis	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Anas platyrhynchos	5	0.3197	11	6	100.0	74.117	100.0	100.0	0.0	-39.033	25.883	unclassifiable
+H6N2 / Anatidae	5	0.3197	23	8	82.609	62.862	93.021	100.0	17.391	-16.68	37.138	unclassifiable
+H6N2 / Anser albifrons	5	0.3197	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H6N2 / Anser fabalis	5	0.3197	0	2				100.0				unclassifiable
+H6N2 / Arenaria interpres	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Aves	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Branta leucopsis	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N2 / Fulica	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N2 / Fulica atra	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N2 / Gallus gallus	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Mareca americana	5	0.3197	0	1				100.0				unclassifiable
+H6N2 / Spatula clypeata	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N3 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N3 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N4 / Anas platyrhynchos	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H6N4 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N5 / Anas carolinensis	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N5 / Anas platyrhynchos	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N5 / Anatidae	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H6N5 / Anser albifrons	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N5 / Mareca americana	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H6N6 / Anas	5	0.3197	0	7				100.0				unclassifiable
+H6N6 / Anas carolinensis	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H6N6 / Anas platyrhynchos	5	0.3197	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H6N6 / Anatidae	5	0.3197	10	16	100.0	72.247	100.0	100.0	0.0	-19.361	27.753	unclassifiable
+H6N6 / Cairina moschata	5	0.3197	0	4				50.0				unclassifiable
+H6N6 / Gallus gallus	5	0.3197	0	3				100.0				unclassifiable
+H6N8 / Anas carolinensis	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Anas platyrhynchos	5	0.3197	5	4	100.0	56.552	100.0	100.0	0.0	-48.989	43.448	unclassifiable
+H6N8 / Anatidae	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Anser albifrons	5	0.3197	1	2	100.0	20.655	100.0	100.0	0.0	-65.762	79.345	unclassifiable
+H6N8 / Anser anser	5	0.3197	0	2				100.0				unclassifiable
+H6N8 / Anser fabalis	5	0.3197	0	1				100.0				unclassifiable
+H6N8 / Arenaria interpres	5	0.3197	1	3	100.0	20.655	100.0	100.0	0.0	-56.15	79.345	unclassifiable
+H6N8 / Aves	5	0.3197	4	0	100.0	51.011	100.0					unclassifiable
+H6N8 / Aythya collaris	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Bucephala albeola	5	0.3197	0	1				100.0				unclassifiable
+H6N8 / Cygnus bewickii	5	0.3197	0	1				100.0				unclassifiable
+H6N8 / Haematopus ater	5	0.3197	0	1				100.0				unclassifiable
+H6N8 / Larus dominicanus	5	0.3197	0	1				100.0				unclassifiable
+H6N8 / Leucophaeus atricilla	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Mareca penelope	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H6N8 / Numenius phaeopus	5	0.3197	0	1				100.0				unclassifiable
+H6N8 / Spatula clypeata	5	0.3197	0	1				100.0				unclassifiable
+H6N9 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H7N1 / Anas	5	0.3197	0	1				100.0				unclassifiable
+H7N1 / Anas carolinensis	5	0.3197	0	1				100.0				unclassifiable
+H7N1 / Anas crecca	5	0.3197	0	1				100.0				unclassifiable
+H7N1 / Gallus gallus	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H7N1 / Spatula clypeata	5	0.3197	0	1				100.0				unclassifiable
+H7N1 / Struthio camelus	5	0.3197	0	1				100.0				unclassifiable
+H7N2 / Alectoris chukar	5	0.3197	1	0	0.0	0.0	79.345					unclassifiable
+H7N2 / Anas carolinensis	5	0.3197	0	1				100.0				unclassifiable
+H7N2 / Anatidae	5	0.3197	0	1				100.0				unclassifiable
+H7N2 / Arenaria interpres	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H7N2 / Cairina moschata	5	0.3197	2	0	50.0	9.453	90.547					unclassifiable
+H7N2 / Felidae	5	0.3197	0	1				100.0				unclassifiable
+H7N2 / Gallus gallus	5	0.3197	5	1	60.0	23.072	88.238	100.0	40.0	-44.22	76.928	unclassifiable
+H7N2 / Meleagris gallopavo	5	0.3197	1	0	0.0	0.0	79.345					unclassifiable
+H7N2 / Numididae	5	0.3197	3	0	66.667	20.766	93.851					unclassifiable
+H7N3 / Anas	5	0.3197	0	1				100.0				unclassifiable
+H7N3 / Anas acuta	5	0.3197	0	2				100.0				unclassifiable
+H7N3 / Anas carolinensis	5	0.3197	3	3	100.0	43.85	100.0	100.0	0.0	-56.15	56.15	unclassifiable
+H7N3 / Anas platyrhynchos	5	0.3197	3	7	100.0	43.85	100.0	100.0	0.0	-35.433	56.15	unclassifiable
+H7N3 / Anas rubripes	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H7N3 / Anatidae	5	0.3197	1	9	100.0	20.655	100.0	100.0	0.0	-29.915	79.345	unclassifiable
+H7N3 / Arenaria interpres	5	0.3197	2	8	100.0	34.238	100.0	37.5	-62.5	-86.316	10.602	unclassifiable
+H7N3 / Aves	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H7N3 / Gallus gallus	5	0.3197	1	8	100.0	20.655	100.0	87.5	-12.5	-47.089	67.505	unclassifiable
+H7N3 / Leucophaeus atricilla	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H7N3 / Mareca strepera	5	0.3197	0	1				100.0				unclassifiable
+H7N3 / Meleagris gallopavo	5	0.3197	0	2				100.0				unclassifiable
+H7N3 / Spatula clypeata	5	0.3197	0	2				100.0				unclassifiable
+H7N3 / Spatula discors	5	0.3197	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H7N5 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
+H7N6 / Anas carolinensis	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H7N6 / Anas flavirostris	5	0.3197	0	1				100.0				unclassifiable
+H7N6 / Arenaria interpres	5	0.3197	0	3				100.0				unclassifiable
+H7N6 / Gallus gallus	5	0.3197	0	2				100.0				unclassifiable
+H7N6 / Meleagris gallopavo	5	0.3197	0	1				100.0				unclassifiable
+H7N7 / Anas	5	0.3197	0	1				100.0				unclassifiable
+H7N7 / Anas acuta	5	0.3197	0	1				100.0				unclassifiable
+H7N7 / Anas carolinensis	5	0.3197	0	1				100.0				unclassifiable
+H7N7 / Anas crecca	5	0.3197	0	1				100.0				unclassifiable
+H7N7 / Anas platyrhynchos	5	0.3197	4	5	100.0	51.011	100.0	100.0	0.0	-43.448	48.989	unclassifiable
+H7N7 / Anas superciliosa	5	0.3197	0	1				100.0				unclassifiable
+H7N7 / Anatidae	5	0.3197	2	7	100.0	34.238	100.0	100.0	0.0	-35.433	65.762	unclassifiable
+H7N7 / Anser albifrons	5	0.3197	0	1				100.0				unclassifiable
+H7N7 / Aves	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H7N7 / Spatula discors	5	0.3197	0	3				100.0				unclassifiable
+H7N8 / Meleagris gallopavo	5	0.3197	0	1				100.0				unclassifiable
+H7N9 / Anas cyanoptera	5	0.3197	0	1				100.0				unclassifiable
+H7N9 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
+H7N9 / Anatidae	5	0.3197	0	8				100.0				unclassifiable
+H7N9 / Columbidae	5	0.3197	0	2				50.0				unclassifiable
+H7N9 / Gallus gallus	5	0.3197	0	66				66.667				unclassifiable
+H7N9 / Homo sapiens	5	0.3197	0	13				46.154				unclassifiable
+H7N9 / Numididae	5	0.3197	0	1				100.0				unclassifiable
+H7N9 / Spatula discors	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H8N4 / Anas	5	0.3197	0	1				100.0				unclassifiable
+H8N4 / Anas acuta	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
+H8N4 / Anas crecca	5	0.3197	0	1				100.0				unclassifiable
+H8N4 / Anas platyrhynchos	5	0.3197	2	2	100.0	34.238	100.0	100.0	0.0	-65.762	65.762	unclassifiable
+H8N4 / Anseriformes	5	0.3197	0	1				100.0				unclassifiable
+H8N4 / Arenaria interpres	5	0.3197	0	1				100.0				unclassifiable
+H8N4 / Spatula discors	5	0.3197	0	2				100.0				unclassifiable
+H9N1 / Arenaria interpres	5	0.3197	0	2				100.0				unclassifiable
+H9N1 / Aves	5	0.3197	4	0	100.0	51.011	100.0					unclassifiable
+H9N2 / Anas	5	0.3197	0	1				0.0				unclassifiable
+H9N2 / Anas platyrhynchos	5	0.3197	0	3				100.0				unclassifiable
+H9N2 / Anas sp.	5	0.3197	0	1				0.0				unclassifiable
+H9N2 / Anatidae	5	0.3197	2	21	100.0	34.238	100.0	85.714	-14.286	-34.636	52.131	unclassifiable
+H9N2 / Anser brachyrhynchus	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H9N2 / Arenaria interpres	5	0.3197	3	1	100.0	43.85	100.0	100.0	0.0	-79.345	56.15	unclassifiable
+H9N2 / Aves	5	0.3197	3	2	100.0	43.85	100.0	100.0	0.0	-65.762	56.15	unclassifiable
+H9N2 / Cairina moschata	5	0.3197	0	5				60.0				unclassifiable
+H9N2 / Columba	5	0.3197	0	2				50.0				unclassifiable
+H9N2 / Columbidae	5	0.3197	1	4	100.0	20.655	100.0	100.0	0.0	-48.989	79.345	unclassifiable
+H9N2 / Coturnix	5	0.3197	0	1				0.0				unclassifiable
+H9N2 / Coturnix japonica	5	0.3197	0	1				0.0				unclassifiable
+H9N2 / Eupodotis senegalensis	5	0.3197	0	1				0.0				unclassifiable
+H9N2 / Francolinus pintadeanus	5	0.3197	0	1				100.0				unclassifiable
+H9N2 / Galliformes	5	0.3197	0	2				50.0				unclassifiable
+H9N2 / Gallus gallus	5	0.3197	13	247	84.615	57.765	95.674	62.348	-22.267	-34.94	5.204	unclassifiable
+H9N2 / Homo sapiens	5	0.3197	0	1				100.0				unclassifiable
+H9N2 / Mareca strepera	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H9N2 / Meleagris	5	0.3197	0	1				0.0				unclassifiable
+H9N2 / Meleagris gallopavo	5	0.3197	0	1				0.0				unclassifiable
+H9N2 / Mustela lutreola	5	0.3197	0	3				100.0				unclassifiable
+H9N2 / Nyctereutes procyonoides	5	0.3197	0	1				100.0				unclassifiable
+H9N2 / Phasianidae	5	0.3197	2	2	100.0	34.238	100.0	50.0	-50.0	-90.547	27.257	unclassifiable
+H9N2 / Streptopelia	5	0.3197	0	1				100.0				unclassifiable
+H9N2 / Sus scrofa	5	0.3197	0	1				100.0				unclassifiable
+H9N5 / Arenaria interpres	5	0.3197	4	1	100.0	51.011	100.0	100.0	0.0	-79.345	48.989	unclassifiable
+H9N6 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+H9N9 / Arenaria interpres	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
+H9N9 / Gallus gallus	5	0.3197	0	2				100.0				unclassifiable
+MIXED / Anas platyrhynchos	5	0.3197	2	2	100.0	34.238	100.0	50.0	-50.0	-90.547	27.257	unclassifiable
+MIXED / Anatidae	5	0.3197	0	6				83.333				unclassifiable
+MIXED / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
+MIXED / Canis lupus familiaris	5	0.3197	0	1				100.0				unclassifiable
+MIXED / Gallus gallus	5	0.3197	0	7				85.714				unclassifiable
+MIXED / Homo sapiens	5	0.3197	0	8				12.5				unclassifiable
+MIXED / Larus dominicanus	5	0.3197	0	1				100.0				unclassifiable
+MIXED / Sus scrofa	5	0.3197	0	6				50.0				unclassifiable
+ALL (unstratified)	1	0.9687	1005	11431	5.572	4.316	7.167	2.248	-3.324	-4.939	-2.035	deficit
+H10N1 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
+H10N1 / Arenaria interpres	1	0.9687	0	4				0.0				unclassifiable
+H10N1 / Aves	1	0.9687	0	1				0.0				unclassifiable
+H10N2 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N2 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H10N2 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N2 / Aythya marila	1	0.9687	0	1				0.0				unclassifiable
+H10N2 / Branta bernicla	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N2 / Somateria mollissima	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N3 / Anas platyrhynchos	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
+H10N3 / Anatidae	1	0.9687	1	3	0.0	0.0	79.345	0.0	0.0	-79.345	56.15	unclassifiable
+H10N3 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H10N3 / Bucephala clangula	1	0.9687	0	1				0.0				unclassifiable
+H10N3 / Gallus gallus	1	0.9687	0	1				0.0				unclassifiable
+H10N3 / Spatula clypeata	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H10N4 / Anatidae	1	0.9687	0	2				0.0				unclassifiable
+H10N4 / Arenaria interpres	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N4 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N4 / Calidris canutus	1	0.9687	0	1				0.0				unclassifiable
+H10N5 / Anas carolinensis	1	0.9687	0	1				0.0				unclassifiable
+H10N5 / Arenaria interpres	1	0.9687	0	5				0.0				unclassifiable
+H10N5 / Chroicocephalus ridibundus	1	0.9687	0	1				0.0				unclassifiable
+H10N5 / Larus	1	0.9687	0	1				0.0				unclassifiable
+H10N6 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H10N6 / Gallus gallus	1	0.9687	0	6				0.0				unclassifiable
+H10N6 / Melanitta perspicillata	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Anas castanea	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Anas gracilis	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Anas platyrhynchos	1	0.9687	9	15	0.0	0.0	29.915	0.0	0.0	-29.915	20.388	unclassifiable
+H10N7 / Anas rubripes	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Anser albifrons	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Anseriformes	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Arenaria interpres	1	0.9687	10	19	0.0	0.0	27.753	0.0	0.0	-27.753	16.818	unclassifiable
+H10N7 / Aves	1	0.9687	1	3	0.0	0.0	79.345	0.0	0.0	-79.345	56.15	unclassifiable
+H10N7 / Aythya collaris	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N7 / Calidris alba	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H10N7 / Calidris canutus	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Larus argentatus	1	0.9687	0	1				0.0				unclassifiable
+H10N7 / Mareca strepera	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N7 / Uria aalge	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H10N8 / Anas carolinensis	1	0.9687	0	1				0.0				unclassifiable
+H10N8 / Anatidae	1	0.9687	0	2				0.0				unclassifiable
+H10N8 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H10N8 / Gallus gallus	1	0.9687	0	1				0.0				unclassifiable
+H10N8 / Homo sapiens	1	0.9687	0	1				0.0				unclassifiable
+H10N9 / Anas platyrhynchos	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H10N9 / Arenaria interpres	1	0.9687	0	3				0.0				unclassifiable
+H10N9 / Spatula clypeata	1	0.9687	0	1				0.0				unclassifiable
+H11N1 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
+H11N1 / Arenaria interpres	1	0.9687	0	3				0.0				unclassifiable
+H11N1 / Calidris canutus	1	0.9687	0	1				0.0				unclassifiable
+H11N1 / Leucophaeus atricilla	1	0.9687	0	1				0.0				unclassifiable
+H11N2 / Anas platyrhynchos	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
+H11N2 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H11N2 / Anser canagicus	1	0.9687	0	1				0.0				unclassifiable
+H11N2 / Arenaria interpres	1	0.9687	2	1	0.0	0.0	65.762	0.0	0.0	-65.762	79.345	unclassifiable
+H11N2 / Calidris pusilla	1	0.9687	0	1				0.0				unclassifiable
+H11N2 / Pygoscelis antarcticus	1	0.9687	0	1				0.0				unclassifiable
+H11N2 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H11N3 / Anas	1	0.9687	0	1				0.0				unclassifiable
+H11N3 / Anas crecca	1	0.9687	0	1				0.0				unclassifiable
+H11N3 / Anas platyrhynchos	1	0.9687	0	2				0.0				unclassifiable
+H11N3 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H11N3 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H11N5 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H11N5 / Arenaria interpres	1	0.9687	0	2				0.0				unclassifiable
+H11N6 / Anatidae	1	0.9687	0	2				0.0				unclassifiable
+H11N6 / Larus glaucoides	1	0.9687	0	1				0.0				unclassifiable
+H11N7 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H11N8 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H11N8 / Calidris alba	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H11N9 / Aix galericulata	1	0.9687	0	1				0.0				unclassifiable
+H11N9 / Anas acuta	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H11N9 / Anas carolinensis	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H11N9 / Anas crecca	1	0.9687	0	2				0.0				unclassifiable
+H11N9 / Anas platyrhynchos	1	0.9687	13	12	0.0	0.0	22.81	0.0	0.0	-22.81	24.249	unclassifiable
+H11N9 / Anatidae	1	0.9687	0	3				0.0				unclassifiable
+H11N9 / Arenaria interpres	1	0.9687	1	3	0.0	0.0	79.345	0.0	0.0	-79.345	56.15	unclassifiable
+H11N9 / Aves	1	0.9687	0	2				0.0				unclassifiable
+H11N9 / Spatula discors	1	0.9687	0	2				0.0				unclassifiable
+H11N9 / Threskiornithidae	1	0.9687	0	1				0.0				unclassifiable
+H11N9 / Uria lomvia	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H12N2 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H12N2 / Arenaria interpres	1	0.9687	0	3				0.0				unclassifiable
+H12N4 / Arenaria interpres	1	0.9687	2	1	0.0	0.0	65.762	0.0	0.0	-65.762	79.345	unclassifiable
+H12N4 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H12N5 / Anas	1	0.9687	0	1				0.0				unclassifiable
+H12N5 / Anas platyrhynchos	1	0.9687	5	3	0.0	0.0	43.448	0.0	0.0	-43.448	56.15	unclassifiable
+H12N5 / Anatidae	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H12N5 / Arenaria interpres	1	0.9687	4	3	0.0	0.0	48.989	0.0	0.0	-48.989	56.15	unclassifiable
+H12N5 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H12N5 / Bucephala clangula	1	0.9687	0	1				0.0				unclassifiable
+H12N5 / Calidris canutus	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H12N5 / Charadriiformes	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H12N6 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H12N6 / Anatidae	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H12N7 / Arenaria interpres	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H13N2 / Charadriiformes	1	0.9687	0	1				0.0				unclassifiable
+H13N6 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H13N6 / Chroicocephalus ridibundus	1	0.9687	0	18				0.0				unclassifiable
+H13N6 / Larus delawarensis	1	0.9687	0	1				0.0				unclassifiable
+H13N6 / Larus glaucescens	1	0.9687	0	3				0.0				unclassifiable
+H13N6 / Larus hyperboreus	1	0.9687	0	1				0.0				unclassifiable
+H13N6 / Larus michahellis	1	0.9687	0	1				0.0				unclassifiable
+H13N6 / Leucophaeus atricilla	1	0.9687	0	2				0.0				unclassifiable
+H13N6 / Lophodytes cucullatus	1	0.9687	0	1				0.0				unclassifiable
+H13N8 / Anas flavirostris	1	0.9687	0	1				0.0				unclassifiable
+H13N8 / Chroicocephalus ridibundus	1	0.9687	4	6	0.0	0.0	48.989	0.0	0.0	-48.989	39.033	unclassifiable
+H13N8 / Larus delawarensis	1	0.9687	0	2				0.0				unclassifiable
+H13N8 / Larus glaucescens	1	0.9687	0	1				0.0				unclassifiable
+H13N9 / Arenaria interpres	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H13N9 / Leucophaeus pipixcan	1	0.9687	0	2				0.0				unclassifiable
+H13N9 / Thalasseus elegans	1	0.9687	0	1				0.0				unclassifiable
+H14N3 / Spatula discors	1	0.9687	0	2				0.0				unclassifiable
+H14N6 / Clangula hyemalis	1	0.9687	0	1				0.0				unclassifiable
+H14N7 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H15N5 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
+H15N9 / Ardenna pacifica	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H16N3 / Chroicocephalus ridibundus	1	0.9687	3	5	0.0	0.0	56.15	0.0	0.0	-56.15	43.448	unclassifiable
+H16N3 / Larus argentatus	1	0.9687	0	2				0.0				unclassifiable
+H16N3 / Larus canus	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H16N3 / Larus glaucescens	1	0.9687	0	12				0.0				unclassifiable
+H16N3 / Larus marinus	1	0.9687	0	1				0.0				unclassifiable
+H16N3 / Larus smithsonianus	1	0.9687	0	1				0.0				unclassifiable
+H16N3 / Leucophaeus pipixcan	1	0.9687	0	1				0.0				unclassifiable
+H17N10 / Sturnira lilium	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Anas cyanoptera	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Anas platyrhynchos	1	0.9687	8	21	0.0	0.0	32.441	0.0	0.0	-32.441	15.464	unclassifiable
+H1N1 / Anas rubripes	1	0.9687	0	5				0.0				unclassifiable
+H1N1 / Anatidae	1	0.9687	0	3				0.0				unclassifiable
+H1N1 / Anser albifrons	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Anser fabalis	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Arenaria interpres	1	0.9687	0	4				0.0				unclassifiable
+H1N1 / Aves	1	0.9687	2	3	0.0	0.0	65.762	0.0	0.0	-65.762	56.15	unclassifiable
+H1N1 / Calidris canutus	1	0.9687	1	0	100.0	20.655	100.0					unclassifiable
+H1N1 / Emberiza spodocephala	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Felis catus	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Homo sapiens	1	0.9687	111	3072	8.108	4.324	14.695	0.684	-7.425	-14.015	-3.624	deficit
+H1N1 / Meleagris gallopavo	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Mustela lutreola	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Podiceps grisegena	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Spatula discors	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N1 / Sus scrofa	1	0.9687	63	325	0.0	0.0	5.747	17.846	17.846	10.967	22.377	excess
+H1N1 / Sus scrofa scrofa	1	0.9687	0	1				0.0				unclassifiable
+H1N1 / Zalophus californianus	1	0.9687	0	1				0.0				unclassifiable
+H1N2 / Anatidae	1	0.9687	0	3				0.0				unclassifiable
+H1N2 / Anseriformes	1	0.9687	0	1				0.0				unclassifiable
+H1N2 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N2 / Cairina moschata	1	0.9687	0	1				0.0				unclassifiable
+H1N2 / Columba livia	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N2 / Gallus gallus	1	0.9687	0	1				0.0				unclassifiable
+H1N2 / Homo sapiens	1	0.9687	2	2	0.0	0.0	65.762	50.0	50.0	-27.257	90.547	unclassifiable
+H1N2 / Meleagris gallopavo	1	0.9687	0	2				100.0				unclassifiable
+H1N2 / Sus scrofa	1	0.9687	7	276	14.286	2.568	51.313	26.449	12.164	-25.18	25.108	unclassifiable
+H1N2v / Homo sapiens	1	0.9687	0	1				100.0				unclassifiable
+H1N3 / Anas platyrhynchos	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
+H1N3 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H1N3 / Arenaria interpres	1	0.9687	0	2				0.0				unclassifiable
+H1N3 / Larus delawarensis	1	0.9687	0	1				0.0				unclassifiable
+H1N3 / Spatula clypeata	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N3 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H1N4 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H1N4 / Arenaria interpres	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N6 / Uria aalge	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N6 / Uria lomvia	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N7 / Arenaria interpres	1	0.9687	0	2				0.0				unclassifiable
+H1N8 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H1N8 / Anser	1	0.9687	0	1				0.0				unclassifiable
+H1N8 / Arenaria interpres	1	0.9687	0	2				0.0				unclassifiable
+H1N9 / Arenaria interpres	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N9 / Aves	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H1N9 / Gallus gallus	1	0.9687	0	1				0.0				unclassifiable
+H1N9 / Leucophaeus atricilla	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H1N9 / Uria lomvia	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H2N1 / Anas platyrhynchos	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H2N2 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H2N2 / Anser albifrons	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H2N2 / Cairina moschata	1	0.9687	0	2				0.0				unclassifiable
+H2N2 / Calidris fuscicollis	1	0.9687	0	1				0.0				unclassifiable
+H2N2 / Gallus gallus	1	0.9687	1	3	0.0	0.0	79.345	0.0	0.0	-79.345	56.15	unclassifiable
+H2N2 / Homo sapiens	1	0.9687	4	0	100.0	51.011	100.0					unclassifiable
+H2N2 / Numididae	1	0.9687	2	5	0.0	0.0	65.762	0.0	0.0	-65.762	43.448	unclassifiable
+H2N2 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H2N3 / Anas acuta	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H2N3 / Anas platyrhynchos	1	0.9687	5	8	0.0	0.0	43.448	0.0	0.0	-43.448	32.441	unclassifiable
+H2N3 / Anatidae	1	0.9687	2	1	0.0	0.0	65.762	0.0	0.0	-65.762	79.345	unclassifiable
+H2N3 / Aythya fuligula	1	0.9687	0	1				0.0				unclassifiable
+H2N3 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H2N4 / Anas platyrhynchos	1	0.9687	0	3				0.0				unclassifiable
+H2N5 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H2N5 / Calidris alba	1	0.9687	0	1				0.0				unclassifiable
+H2N5 / Calidris fuscicollis	1	0.9687	0	1				0.0				unclassifiable
+H2N5 / Larus argentatus	1	0.9687	0	1				0.0				unclassifiable
+H2N5 / Larus fuscus	1	0.9687	0	1				0.0				unclassifiable
+H2N5 / Larus marinus	1	0.9687	0	1				0.0				unclassifiable
+H2N7 / Anas platyrhynchos	1	0.9687	0	2				0.0				unclassifiable
+H2N7 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H2N8 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
+H2N9 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
+H2N9 / Aves	1	0.9687	0	1				0.0				unclassifiable
+H2N9 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H3N1 / Anas platyrhynchos	1	0.9687	2	1	0.0	0.0	65.762	0.0	0.0	-65.762	79.345	unclassifiable
+H3N1 / Arenaria interpres	1	0.9687	0	2				0.0				unclassifiable
+H3N1 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N1 / Sus scrofa	1	0.9687	1	4	0.0	0.0	79.345	100.0	100.0	6.75	100.0	unclassifiable
+H3N2 / Aix sponsa	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N2 / Anas	1	0.9687	0	3				0.0				unclassifiable
+H3N2 / Anas platyrhynchos	1	0.9687	8	2	0.0	0.0	32.441	0.0	0.0	-32.441	65.762	unclassifiable
+H3N2 / Anas rubripes	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N2 / Anatidae	1	0.9687	3	3	0.0	0.0	56.15	0.0	0.0	-56.15	56.15	unclassifiable
+H3N2 / Arenaria interpres	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H3N2 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N2 / Cairina moschata	1	0.9687	0	1				0.0				unclassifiable
+H3N2 / Canis lupus familiaris	1	0.9687	1	35	0.0	0.0	79.345	0.0	0.0	-79.345	9.89	unclassifiable
+H3N2 / Felidae	1	0.9687	0	1				0.0				unclassifiable
+H3N2 / Felis catus	1	0.9687	0	1				0.0				unclassifiable
+H3N2 / Homo sapiens	1	0.9687	274	4545	11.314	8.086	15.612	0.682	-10.632	-14.934	-7.391	deficit
+H3N2 / Meleagris gallopavo	1	0.9687	0	1				0.0				unclassifiable
+H3N2 / Neogale vison	1	0.9687	0	2				0.0				unclassifiable
+H3N2 / Spatula discors	1	0.9687	2	2	0.0	0.0	65.762	0.0	0.0	-65.762	65.762	unclassifiable
+H3N2 / Sus scrofa	1	0.9687	33	261	18.182	8.611	34.388	22.989	4.807	-12.065	15.833	indistinguishable
+H3N2 / Sus scrofa scrofa	1	0.9687	0	8				0.0				unclassifiable
+H3N2v / Homo sapiens	1	0.9687	0	1				100.0				unclassifiable
+H3N3 / Aves	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H3N3 / Gallus gallus	1	0.9687	0	2				0.0				unclassifiable
+H3N3 / Numenius arquata	1	0.9687	0	1				0.0				unclassifiable
+H3N3 / Spatula clypeata	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N3 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H3N5 / Anas platyrhynchos	1	0.9687	3	0	0.0	0.0	56.15					unclassifiable
+H3N5 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H3N5 / Spatula clypeata	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H3N6 / Anas acuta	1	0.9687	0	1				0.0				unclassifiable
+H3N6 / Anas platyrhynchos	1	0.9687	4	5	0.0	0.0	48.989	0.0	0.0	-48.989	43.448	unclassifiable
+H3N6 / Anas rubripes	1	0.9687	0	1				0.0				unclassifiable
+H3N6 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H3N6 / Arenaria interpres	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H3N6 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N6 / Polysticta stelleri	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N6 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H3N7 / Anser canagicus	1	0.9687	0	2				0.0				unclassifiable
+H3N7 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H3N8 / Anas	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
+H3N8 / Anas acuta	1	0.9687	3	16	0.0	0.0	56.15	0.0	0.0	-56.15	19.361	unclassifiable
+H3N8 / Anas carolinensis	1	0.9687	5	0	0.0	0.0	43.448					unclassifiable
+H3N8 / Anas crecca	1	0.9687	2	7	0.0	0.0	65.762	0.0	0.0	-65.762	35.433	unclassifiable
+H3N8 / Anas platyrhynchos	1	0.9687	25	53	0.0	0.0	13.319	0.0	0.0	-13.319	6.758	unclassifiable
+H3N8 / Anas rubripes	1	0.9687	2	6	0.0	0.0	65.762	0.0	0.0	-65.762	39.033	unclassifiable
+H3N8 / Anatidae	1	0.9687	2	1	0.0	0.0	65.762	0.0	0.0	-65.762	79.345	unclassifiable
+H3N8 / Anseriformes	1	0.9687	1	8	100.0	20.655	100.0	0.0	-100.0	-100.0	-14.279	unclassifiable
+H3N8 / Ardenna pacifica	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N8 / Arenaria interpres	1	0.9687	1	3	0.0	0.0	79.345	0.0	0.0	-79.345	56.15	unclassifiable
+H3N8 / Aves	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H3N8 / Cairina moschata	1	0.9687	0	1				0.0				unclassifiable
+H3N8 / Calidris alba	1	0.9687	0	1				0.0				unclassifiable
+H3N8 / Calidris canutus	1	0.9687	0	1				0.0				unclassifiable
+H3N8 / Canis lupus familiaris	1	0.9687	0	1				0.0				unclassifiable
+H3N8 / Equus caballus	1	0.9687	5	37	0.0	0.0	43.448	0.0	0.0	-43.448	9.406	unclassifiable
+H3N8 / Equus ferus	1	0.9687	0	6				0.0				unclassifiable
+H3N8 / Gallus gallus	1	0.9687	0	34				0.0				unclassifiable
+H3N8 / Mareca americana	1	0.9687	0	1				0.0				unclassifiable
+H3N8 / Mareca penelope	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N8 / Mareca strepera	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N8 / Spatula discors	1	0.9687	4	14	0.0	0.0	48.989	0.0	0.0	-48.989	21.531	unclassifiable
+H3N8 / Sus scrofa	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H3N9 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N1 / Anas platyrhynchos	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H4N1 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N1 / Sus scrofa	1	0.9687	0	1				0.0				unclassifiable
+H4N2 / Anas platyrhynchos	1	0.9687	3	1	0.0	0.0	56.15	0.0	0.0	-56.15	79.345	unclassifiable
+H4N2 / Anatidae	1	0.9687	0	2				0.0				unclassifiable
+H4N2 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N2 / Spatula clypeata	1	0.9687	0	1				0.0				unclassifiable
+H4N2 / Spatula discors	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H4N3 / Anas carolinensis	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N3 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H4N3 / Spatula discors	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N4 / Laridae	1	0.9687	0	2				0.0				unclassifiable
+H4N5 / Anas platyrhynchos	1	0.9687	0	2				0.0				unclassifiable
+H4N6 / Anas	1	0.9687	0	2				0.0				unclassifiable
+H4N6 / Anas acuta	1	0.9687	2	6	0.0	0.0	65.762	0.0	0.0	-65.762	39.033	unclassifiable
+H4N6 / Anas carolinensis	1	0.9687	0	7				0.0				unclassifiable
+H4N6 / Anas crecca	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N6 / Anas cyanoptera	1	0.9687	0	1				0.0				unclassifiable
+H4N6 / Anas gracilis	1	0.9687	0	1				0.0				unclassifiable
+H4N6 / Anas platyrhynchos	1	0.9687	19	63	0.0	0.0	16.818	0.0	0.0	-16.818	5.747	unclassifiable
+H4N6 / Anas rubripes	1	0.9687	3	4	0.0	0.0	56.15	0.0	0.0	-56.15	48.989	unclassifiable
+H4N6 / Anatidae	1	0.9687	1	9	0.0	0.0	79.345	0.0	0.0	-79.345	29.915	unclassifiable
+H4N6 / Anser canagicus	1	0.9687	0	1				0.0				unclassifiable
+H4N6 / Anseriformes	1	0.9687	0	1				0.0				unclassifiable
+H4N6 / Arenaria interpres	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
+H4N6 / Aves	1	0.9687	3	0	0.0	0.0	56.15					unclassifiable
+H4N6 / Aythya americana	1	0.9687	0	1				0.0				unclassifiable
+H4N6 / Branta canadensis	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N6 / Larus glaucescens	1	0.9687	0	1				0.0				unclassifiable
+H4N6 / Mareca americana	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N6 / Spatula clypeata	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N6 / Spatula discors	1	0.9687	2	19	0.0	0.0	65.762	0.0	0.0	-65.762	16.818	unclassifiable
+H4N6 / Spatula querquedula	1	0.9687	0	1				0.0				unclassifiable
+H4N8 / Anas cyanoptera	1	0.9687	0	1				0.0				unclassifiable
+H4N8 / Anas platyrhynchos	1	0.9687	2	4	0.0	0.0	65.762	0.0	0.0	-65.762	48.989	unclassifiable
+H4N8 / Bucephala albeola	1	0.9687	0	3				0.0				unclassifiable
+H4N8 / Bucephala clangula	1	0.9687	0	2				0.0				unclassifiable
+H4N8 / Calidris minutilla	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H4N8 / Calidris ruficollis	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N8 / Gallus gallus	1	0.9687	0	1				0.0				unclassifiable
+H4N8 / Larus marinus	1	0.9687	0	1				0.0				unclassifiable
+H4N8 / Larus schistisagus	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H4N8 / Spatula discors	1	0.9687	0	7				0.0				unclassifiable
+H4N9 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
+H4N9 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H4N9 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N1 / Accipiter cooperii	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Accipitridae	1	0.9687	0	3				0.0				unclassifiable
+H5N1 / Aechmophorus occidentalis	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Aegypius monachus	1	0.9687	0	43				0.0				unclassifiable
+H5N1 / Aix sponsa	1	0.9687	0	11				0.0				unclassifiable
+H5N1 / Alca torda	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Anarhynchus nivosus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Anas	1	0.9687	1	23	0.0	0.0	79.345	0.0	0.0	-79.345	14.312	unclassifiable
+H5N1 / Anas acuta	1	0.9687	0	13				0.0				unclassifiable
+H5N1 / Anas carolinensis	1	0.9687	0	4				0.0				unclassifiable
+H5N1 / Anas platyrhynchos	1	0.9687	0	45				0.0				unclassifiable
+H5N1 / Anas rubripes	1	0.9687	0	4				0.0				unclassifiable
+H5N1 / Anas sp.	1	0.9687	0	5				0.0				unclassifiable
+H5N1 / Anatidae	1	0.9687	4	44	0.0	0.0	48.989	0.0	0.0	-48.989	8.03	unclassifiable
+H5N1 / Anser albifrons	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Anser anser	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Anser caerulescens	1	0.9687	0	45				0.0				unclassifiable
+H5N1 / Anser rossii	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Antigone canadensis	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Arctocephalus gazella	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Ardea herodias	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Aves	1	0.9687	0	29				0.0				unclassifiable
+H5N1 / Aythya americana	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Aythya collaris	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Aythya ferina	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Bos taurus	1	0.9687	0	427				0.0				unclassifiable
+H5N1 / Branta canadensis	1	0.9687	0	69				0.0				unclassifiable
+H5N1 / Branta hutchinsii	1	0.9687	0	8				0.0				unclassifiable
+H5N1 / Bubo scandiacus	1	0.9687	0	3				0.0				unclassifiable
+H5N1 / Bubo virginianus	1	0.9687	0	23				0.0				unclassifiable
+H5N1 / Bucephala clangula	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Buteo jamaicensis	1	0.9687	0	35				0.0				unclassifiable
+H5N1 / Buteo lagopus	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Buteo lineatus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Buteo swainsoni	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Cairina moschata	1	0.9687	1	7	0.0	0.0	79.345	0.0	0.0	-79.345	35.433	unclassifiable
+H5N1 / Calidris alba	1	0.9687	0	6				0.0				unclassifiable
+H5N1 / Capra hircus	1	0.9687	0	5				0.0				unclassifiable
+H5N1 / Cathartes aura	1	0.9687	0	23				0.0				unclassifiable
+H5N1 / Columba livia	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Coragyps atratus	1	0.9687	0	7				0.0				unclassifiable
+H5N1 / Corvus	1	0.9687	0	3				0.0				unclassifiable
+H5N1 / Corvus brachyrhynchos	1	0.9687	0	27				0.0				unclassifiable
+H5N1 / Corvus caurinus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Corvus corax	1	0.9687	0	5				0.0				unclassifiable
+H5N1 / Cyanocitta cristata	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Cygnus atratus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Cygnus columbianus	1	0.9687	0	3				0.0				unclassifiable
+H5N1 / Cygnus cygnus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Cygnus olor	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H5N1 / Dromaius novaehollandiae	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Falco peregrinus	1	0.9687	1	7	0.0	0.0	79.345	0.0	0.0	-79.345	35.433	unclassifiable
+H5N1 / Falco rusticolus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Felis catus	1	0.9687	0	14				0.0				unclassifiable
+H5N1 / Gallus gallus	1	0.9687	7	90	0.0	0.0	35.433	0.0	0.0	-35.433	4.094	unclassifiable
+H5N1 / Gymnogyps californianus	1	0.9687	0	3				0.0				unclassifiable
+H5N1 / Haliaeetus leucocephalus	1	0.9687	0	31				0.0				unclassifiable
+H5N1 / Hirundo rustica	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Homo sapiens	1	0.9687	2	7	0.0	0.0	65.762	0.0	0.0	-65.762	35.433	unclassifiable
+H5N1 / Hydroprogne caspia	1	0.9687	0	3				0.0				unclassifiable
+H5N1 / Laridae	1	0.9687	0	3				0.0				unclassifiable
+H5N1 / Larus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Larus argentatus	1	0.9687	0	10				0.0				unclassifiable
+H5N1 / Larus canus	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N1 / Larus delawarensis	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Larus hyperboreus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Larus marinus	1	0.9687	0	7				0.0				unclassifiable
+H5N1 / Larus occidentalis	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Leopardus geoffroyi	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Leptailurus serval	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Leucophaeus pipixcan	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Lophodytes cucullatus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Lynx rufus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Mareca americana	1	0.9687	0	10				0.0				unclassifiable
+H5N1 / Mareca strepera	1	0.9687	0	5				0.0				unclassifiable
+H5N1 / Melanitta americana	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Meleagris gallopavo	1	0.9687	0	49				0.0				unclassifiable
+H5N1 / Mephitidae	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Mephitis mephitis	1	0.9687	0	7				0.0				unclassifiable
+H5N1 / Mergus merganser	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Mirounga angustirostris	1	0.9687	0	9				0.0				unclassifiable
+H5N1 / Mirounga leonina	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Morus bassanus	1	0.9687	0	8				0.0				unclassifiable
+H5N1 / Mustela lutreola	1	0.9687	0	1				100.0				unclassifiable
+H5N1 / Numididae sp.	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Otaria byronia	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Panthera leo	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Passer domesticus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Pelecanidae	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Pelecanus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Pelecanus erythrorhynchos	1	0.9687	0	4				0.0				unclassifiable
+H5N1 / Pelecanus occidentalis	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Phalacrocorax auritus	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Phalacrocorax brasilianus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Phoca vitulina	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Pica hudsonia	1	0.9687	0	6				0.0				unclassifiable
+H5N1 / Podiceps auritus	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Podiceps major	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Puma concolor	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Rynchops niger	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Somateria mollissima	1	0.9687	0	5				0.0				unclassifiable
+H5N1 / Spatula clypeata	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Spatula discors	1	0.9687	0	18				0.0				unclassifiable
+H5N1 / Stercorarius maccormicki	1	0.9687	0	2				0.0				unclassifiable
+H5N1 / Sterna hirundinacea	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Sterna hirundo	1	0.9687	0	3				0.0				unclassifiable
+H5N1 / Sterna paradisaea	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Strigidae	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Sula leucogaster	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Sula variegata	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Sus scrofa	1	0.9687	0	4				0.0				unclassifiable
+H5N1 / Thalasseus maximus	1	0.9687	0	1				0.0				unclassifiable
+H5N1 / Uria aalge	1	0.9687	0	5				0.0				unclassifiable
+H5N1 / Vulpes vulpes	1	0.9687	0	4				0.0				unclassifiable
+H5N2 / Anas acuta	1	0.9687	0	5				0.0				unclassifiable
+H5N2 / Anas carolinensis	1	0.9687	0	3				0.0				unclassifiable
+H5N2 / Anas platyrhynchos	1	0.9687	7	13	0.0	0.0	35.433	0.0	0.0	-35.433	22.81	unclassifiable
+H5N2 / Anatidae	1	0.9687	1	15	0.0	0.0	79.345	0.0	0.0	-79.345	20.388	unclassifiable
+H5N2 / Anser canagicus	1	0.9687	0	1				0.0				unclassifiable
+H5N2 / Arenaria interpres	1	0.9687	0	2				0.0				unclassifiable
+H5N2 / Aves	1	0.9687	7	1	0.0	0.0	35.433	0.0	0.0	-35.433	79.345	unclassifiable
+H5N2 / Cairina moschata	1	0.9687	1	3	0.0	0.0	79.345	0.0	0.0	-79.345	56.15	unclassifiable
+H5N2 / Calidris	1	0.9687	0	1				0.0				unclassifiable
+H5N2 / Galliformes	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N2 / Gallus gallus	1	0.9687	8	33	0.0	0.0	32.441	0.0	0.0	-32.441	10.427	unclassifiable
+H5N2 / Mareca americana	1	0.9687	0	1				0.0				unclassifiable
+H5N2 / Meleagris gallopavo	1	0.9687	0	16				0.0				unclassifiable
+H5N2 / Psittacidae	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N2 / Spatula clypeata	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N3 / Anas	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N3 / Anas platyrhynchos	1	0.9687	0	2				0.0				unclassifiable
+H5N3 / Anatidae	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
+H5N3 / Aves	1	0.9687	0	1				0.0				unclassifiable
+H5N4 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N5 / Anas platyrhynchos	1	0.9687	0	3				0.0				unclassifiable
+H5N5 / Anatidae	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H5N5 / Ardea purpurea	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Accipiter gentilis	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Anas	1	0.9687	0	9				0.0				unclassifiable
+H5N6 / Anas carolinensis	1	0.9687	0	2				0.0				unclassifiable
+H5N6 / Anas crecca	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Anas platyrhynchos	1	0.9687	0	5				0.0				unclassifiable
+H5N6 / Anatidae	1	0.9687	0	16				0.0				unclassifiable
+H5N6 / Aves	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Aythya ferina	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Butastur indicus	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Cairina moschata	1	0.9687	0	7				0.0				unclassifiable
+H5N6 / Columbidae	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Cygnus columbianus	1	0.9687	0	3				0.0				unclassifiable
+H5N6 / Cygnus cygnus	1	0.9687	0	5				0.0				unclassifiable
+H5N6 / Falco peregrinus	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Gallinula chloropus	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Gallus gallus	1	0.9687	0	8				0.0				unclassifiable
+H5N6 / Haliaeetus albicilla	1	0.9687	0	1				0.0				unclassifiable
+H5N6 / Mustela lutreola	1	0.9687	0	4				0.0				unclassifiable
+H5N7 / Arenaria interpres	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N7 / Charadriiformes	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N8 / Aix galericulata	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Anas	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Anas crecca	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Anas platyrhynchos	1	0.9687	0	5				0.0				unclassifiable
+H5N8 / Anatidae	1	0.9687	0	17				0.0				unclassifiable
+H5N8 / Anser albifrons	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Cairina moschata	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Cygnus atratus	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Cygnus columbianus	1	0.9687	0	2				0.0				unclassifiable
+H5N8 / Cygnus olor	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Falco peregrinus	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Fulica atra	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Galliformes	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Gallus gallus	1	0.9687	0	22				0.0				unclassifiable
+H5N8 / Laridae	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Numididae	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Sibirionetta formosa	1	0.9687	0	5				0.0				unclassifiable
+H5N8 / Spatula clypeata	1	0.9687	0	3				0.0				unclassifiable
+H5N8 / Tachybaptus ruficollis	1	0.9687	0	1				0.0				unclassifiable
+H5N8 / Tadorna ferruginea	1	0.9687	0	1				0.0				unclassifiable
+H5N9 / Anas carolinensis	1	0.9687	0	1				0.0				unclassifiable
+H5N9 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H5N9 / Himantopus melanurus	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Anas acuta	1	0.9687	4	0	0.0	0.0	48.989					unclassifiable
+H6N1 / Anas carolinensis	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Anas platyrhynchos	1	0.9687	6	1	0.0	0.0	39.033	0.0	0.0	-39.033	79.345	unclassifiable
+H6N1 / Anatidae	1	0.9687	3	1	0.0	0.0	56.15	0.0	0.0	-56.15	79.345	unclassifiable
+H6N1 / Anser albifrons	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Anser anser	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Anser fabalis	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Arenaria interpres	1	0.9687	0	6				0.0				unclassifiable
+H6N1 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N1 / Aythya collaris	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H6N1 / Branta canadensis	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Calidris alba	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N1 / Charadriiformes	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Gallus gallus	1	0.9687	0	4				0.0				unclassifiable
+H6N1 / Leucophaeus atricilla	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Mareca americana	1	0.9687	0	1				0.0				unclassifiable
+H6N1 / Mareca strepera	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N1 / Spatula discors	1	0.9687	0	1				0.0				unclassifiable
+H6N2 / Anas	1	0.9687	0	3				0.0				unclassifiable
+H6N2 / Anas acuta	1	0.9687	2	1	50.0	9.453	90.547	0.0	-50.0	-90.547	39.105	unclassifiable
+H6N2 / Anas carolinensis	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Anas platyrhynchos	1	0.9687	11	6	0.0	0.0	25.883	0.0	0.0	-25.883	39.033	unclassifiable
+H6N2 / Anatidae	1	0.9687	23	8	0.0	0.0	14.312	0.0	0.0	-14.312	32.441	unclassifiable
+H6N2 / Anser albifrons	1	0.9687	2	2	0.0	0.0	65.762	0.0	0.0	-65.762	65.762	unclassifiable
+H6N2 / Anser fabalis	1	0.9687	0	2				0.0				unclassifiable
+H6N2 / Arenaria interpres	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Aves	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Branta leucopsis	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N2 / Fulica	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N2 / Fulica atra	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N2 / Gallus gallus	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H6N2 / Mareca americana	1	0.9687	0	1				0.0				unclassifiable
+H6N2 / Spatula clypeata	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N3 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N3 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N4 / Anas platyrhynchos	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H6N4 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N5 / Anas carolinensis	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H6N5 / Anas platyrhynchos	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N5 / Anatidae	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H6N5 / Anser albifrons	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N5 / Mareca americana	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H6N6 / Anas	1	0.9687	0	7				0.0				unclassifiable
+H6N6 / Anas carolinensis	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H6N6 / Anas platyrhynchos	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
+H6N6 / Anatidae	1	0.9687	10	16	0.0	0.0	27.753	0.0	0.0	-27.753	19.361	unclassifiable
+H6N6 / Cairina moschata	1	0.9687	0	4				0.0				unclassifiable
+H6N6 / Gallus gallus	1	0.9687	0	3				0.0				unclassifiable
+H6N8 / Anas carolinensis	1	0.9687	1	0	100.0	20.655	100.0					unclassifiable
+H6N8 / Anas platyrhynchos	1	0.9687	5	4	0.0	0.0	43.448	0.0	0.0	-43.448	48.989	unclassifiable
+H6N8 / Anatidae	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N8 / Anser albifrons	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
+H6N8 / Anser anser	1	0.9687	0	2				0.0				unclassifiable
+H6N8 / Anser fabalis	1	0.9687	0	1				0.0				unclassifiable
+H6N8 / Arenaria interpres	1	0.9687	1	3	0.0	0.0	79.345	0.0	0.0	-79.345	56.15	unclassifiable
+H6N8 / Aves	1	0.9687	4	0	0.0	0.0	48.989					unclassifiable
+H6N8 / Aythya collaris	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N8 / Bucephala albeola	1	0.9687	0	1				0.0				unclassifiable
+H6N8 / Cygnus bewickii	1	0.9687	0	1				0.0				unclassifiable
+H6N8 / Haematopus ater	1	0.9687	0	1				0.0				unclassifiable
+H6N8 / Larus dominicanus	1	0.9687	0	1				0.0				unclassifiable
+H6N8 / Leucophaeus atricilla	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H6N8 / Mareca penelope	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H6N8 / Numenius phaeopus	1	0.9687	0	1				0.0				unclassifiable
+H6N8 / Spatula clypeata	1	0.9687	0	1				0.0				unclassifiable
+H6N9 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H7N1 / Anas	1	0.9687	0	1				0.0				unclassifiable
+H7N1 / Anas carolinensis	1	0.9687	0	1				0.0				unclassifiable
+H7N1 / Anas crecca	1	0.9687	0	1				0.0				unclassifiable
+H7N1 / Gallus gallus	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H7N1 / Spatula clypeata	1	0.9687	0	1				0.0				unclassifiable
+H7N1 / Struthio camelus	1	0.9687	0	1				0.0				unclassifiable
+H7N2 / Alectoris chukar	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H7N2 / Anas carolinensis	1	0.9687	0	1				0.0				unclassifiable
+H7N2 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
+H7N2 / Arenaria interpres	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H7N2 / Cairina moschata	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H7N2 / Felidae	1	0.9687	0	1				0.0				unclassifiable
+H7N2 / Gallus gallus	1	0.9687	5	1	0.0	0.0	43.448	0.0	0.0	-43.448	79.345	unclassifiable
+H7N2 / Meleagris gallopavo	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H7N2 / Numididae	1	0.9687	3	0	0.0	0.0	56.15					unclassifiable
+H7N3 / Anas	1	0.9687	0	1				0.0				unclassifiable
+H7N3 / Anas acuta	1	0.9687	0	2				0.0				unclassifiable
+H7N3 / Anas carolinensis	1	0.9687	3	3	0.0	0.0	56.15	0.0	0.0	-56.15	56.15	unclassifiable
+H7N3 / Anas platyrhynchos	1	0.9687	3	7	0.0	0.0	56.15	0.0	0.0	-56.15	35.433	unclassifiable
+H7N3 / Anas rubripes	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H7N3 / Anatidae	1	0.9687	1	9	0.0	0.0	79.345	0.0	0.0	-79.345	29.915	unclassifiable
+H7N3 / Arenaria interpres	1	0.9687	2	8	0.0	0.0	65.762	0.0	0.0	-65.762	32.441	unclassifiable
+H7N3 / Aves	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H7N3 / Gallus gallus	1	0.9687	1	8	0.0	0.0	79.345	0.0	0.0	-79.345	32.441	unclassifiable
+H7N3 / Leucophaeus atricilla	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H7N3 / Mareca strepera	1	0.9687	0	1				0.0				unclassifiable
+H7N3 / Meleagris gallopavo	1	0.9687	0	2				0.0				unclassifiable
+H7N3 / Spatula clypeata	1	0.9687	0	2				0.0				unclassifiable
+H7N3 / Spatula discors	1	0.9687	2	2	0.0	0.0	65.762	0.0	0.0	-65.762	65.762	unclassifiable
+H7N5 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
+H7N6 / Anas carolinensis	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H7N6 / Anas flavirostris	1	0.9687	0	1				0.0				unclassifiable
+H7N6 / Arenaria interpres	1	0.9687	0	3				0.0				unclassifiable
+H7N6 / Gallus gallus	1	0.9687	0	2				0.0				unclassifiable
+H7N6 / Meleagris gallopavo	1	0.9687	0	1				0.0				unclassifiable
+H7N7 / Anas	1	0.9687	0	1				0.0				unclassifiable
+H7N7 / Anas acuta	1	0.9687	0	1				0.0				unclassifiable
+H7N7 / Anas carolinensis	1	0.9687	0	1				0.0				unclassifiable
+H7N7 / Anas crecca	1	0.9687	0	1				0.0				unclassifiable
+H7N7 / Anas platyrhynchos	1	0.9687	4	5	0.0	0.0	48.989	0.0	0.0	-48.989	43.448	unclassifiable
+H7N7 / Anas superciliosa	1	0.9687	0	1				0.0				unclassifiable
+H7N7 / Anatidae	1	0.9687	2	7	0.0	0.0	65.762	0.0	0.0	-65.762	35.433	unclassifiable
+H7N7 / Anser albifrons	1	0.9687	0	1				0.0				unclassifiable
+H7N7 / Aves	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H7N7 / Spatula discors	1	0.9687	0	3				0.0				unclassifiable
+H7N8 / Meleagris gallopavo	1	0.9687	0	1				0.0				unclassifiable
+H7N9 / Anas cyanoptera	1	0.9687	0	1				0.0				unclassifiable
+H7N9 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
+H7N9 / Anatidae	1	0.9687	0	8				0.0				unclassifiable
+H7N9 / Columbidae	1	0.9687	0	2				0.0				unclassifiable
+H7N9 / Gallus gallus	1	0.9687	0	66				0.0				unclassifiable
+H7N9 / Homo sapiens	1	0.9687	0	13				0.0				unclassifiable
+H7N9 / Numididae	1	0.9687	0	1				0.0				unclassifiable
+H7N9 / Spatula discors	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H8N4 / Anas	1	0.9687	0	1				0.0				unclassifiable
+H8N4 / Anas acuta	1	0.9687	1	1	0.0	0.0	79.345	0.0	0.0	-79.345	79.345	unclassifiable
+H8N4 / Anas crecca	1	0.9687	0	1				0.0				unclassifiable
+H8N4 / Anas platyrhynchos	1	0.9687	2	2	0.0	0.0	65.762	0.0	0.0	-65.762	65.762	unclassifiable
+H8N4 / Anseriformes	1	0.9687	0	1				0.0				unclassifiable
+H8N4 / Arenaria interpres	1	0.9687	0	1				0.0				unclassifiable
+H8N4 / Spatula discors	1	0.9687	0	2				0.0				unclassifiable
+H9N1 / Arenaria interpres	1	0.9687	0	2				0.0				unclassifiable
+H9N1 / Aves	1	0.9687	4	0	0.0	0.0	48.989					unclassifiable
+H9N2 / Anas	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Anas platyrhynchos	1	0.9687	0	3				0.0				unclassifiable
+H9N2 / Anas sp.	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Anatidae	1	0.9687	2	21	0.0	0.0	65.762	0.0	0.0	-65.762	15.464	unclassifiable
+H9N2 / Anser brachyrhynchus	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H9N2 / Arenaria interpres	1	0.9687	3	1	0.0	0.0	56.15	0.0	0.0	-56.15	79.345	unclassifiable
+H9N2 / Aves	1	0.9687	3	2	0.0	0.0	56.15	0.0	0.0	-56.15	65.762	unclassifiable
+H9N2 / Cairina moschata	1	0.9687	0	5				0.0				unclassifiable
+H9N2 / Columba	1	0.9687	0	2				0.0				unclassifiable
+H9N2 / Columbidae	1	0.9687	1	4	0.0	0.0	79.345	0.0	0.0	-79.345	48.989	unclassifiable
+H9N2 / Coturnix	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Coturnix japonica	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Eupodotis senegalensis	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Francolinus pintadeanus	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Galliformes	1	0.9687	0	2				0.0				unclassifiable
+H9N2 / Gallus gallus	1	0.9687	13	247	0.0	0.0	22.81	0.0	0.0	-22.81	1.531	unclassifiable
+H9N2 / Homo sapiens	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Mareca strepera	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H9N2 / Meleagris	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Meleagris gallopavo	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Mustela lutreola	1	0.9687	0	3				0.0				unclassifiable
+H9N2 / Nyctereutes procyonoides	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Phasianidae	1	0.9687	2	2	0.0	0.0	65.762	0.0	0.0	-65.762	65.762	unclassifiable
+H9N2 / Streptopelia	1	0.9687	0	1				0.0				unclassifiable
+H9N2 / Sus scrofa	1	0.9687	0	1				0.0				unclassifiable
+H9N5 / Arenaria interpres	1	0.9687	4	1	0.0	0.0	48.989	0.0	0.0	-48.989	79.345	unclassifiable
+H9N6 / Aves	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
+H9N9 / Arenaria interpres	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
+H9N9 / Gallus gallus	1	0.9687	0	2				0.0				unclassifiable
+MIXED / Anas platyrhynchos	1	0.9687	2	2	0.0	0.0	65.762	0.0	0.0	-65.762	65.762	unclassifiable
+MIXED / Anatidae	1	0.9687	0	6				0.0				unclassifiable
+MIXED / Aves	1	0.9687	1	0	100.0	20.655	100.0					unclassifiable
+MIXED / Canis lupus familiaris	1	0.9687	0	1				0.0				unclassifiable
+MIXED / Gallus gallus	1	0.9687	0	7				0.0				unclassifiable
+MIXED / Homo sapiens	1	0.9687	0	8				12.5				unclassifiable
+MIXED / Larus dominicanus	1	0.9687	0	1				0.0				unclassifiable
+MIXED / Sus scrofa	1	0.9687	0	6				50.0				unclassifiable

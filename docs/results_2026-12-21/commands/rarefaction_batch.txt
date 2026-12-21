@@ -1,0 +1,51 @@
+RAREFACTION BATCH — commands to run the 15 draws unattended
+============================================================
+
+Draws are already generated (manifest and members files exist in
+data/results/rarefaction/). One draw (w2020_s1) is finished; the runner skips
+finished draws, so it is safe to start from here.
+
+Expected time: about 4 min per draw x 14 remaining = roughly 1 hour. Each draw
+uses -j 6 workers, so the machine will be busy for that hour.
+
+1. LAUNCH, DETACHED (paste this one line; it returns immediately)
+------------------------------------------------------------------
+cd /home/jpereira/reassortment_detector && setsid nohup bash -c 'bash data/results/rarefaction/run_all.sh && .venv/bin/python scripts/rarefy_windows.py collect --outdir data/results/rarefaction; echo "exit $?" > data/results/rarefaction/BATCH_DONE' > data/results/rarefaction/batch.log 2>&1 < /dev/null &
+
+It survives closing the terminal or this session. When it finishes it runs the
+collect step and writes data/results/rarefaction/BATCH_DONE containing the exit
+status ("exit 0" means every draw and the collect step succeeded).
+
+2. CHECK PROGRESS (any time, optional)
+--------------------------------------
+cd /home/jpereira/reassortment_detector
+ls data/results/rarefaction/runs/*/relative_metrics.tsv | wc -l     # finished draws, out of 15
+tail -3 data/results/rarefaction/batch.log                          # which draw is running
+cat data/results/rarefaction/BATCH_DONE 2>/dev/null || echo "still running"
+
+3. READ THE RESULT (once BATCH_DONE says "exit 0")
+--------------------------------------------------
+cat data/results/rarefaction/batch.log | tail -30
+# Per-draw table:  data/results/rarefaction/rarefaction_by_draw.tsv
+# Per-window table: data/results/rarefaction/rarefaction_summary.tsv
+
+4. IF IT STOPS EARLY
+--------------------
+The runner uses "set -e", so one failed draw stops the batch. Per-draw logs are
+data/results/rarefaction/runs/<name>.log (pipeline) and <name>.rel.log
+(relative metrics). Fix the cause, then re-run the launch line in step 1:
+finished draws are skipped, so nothing is repeated.
+
+5. TO STOP IT
+-------------
+pkill -f rarefaction/run_all.sh; pkill -f "reassortment_detector.cli"
+
+6. OPTIONAL: SAME TEST HOLDING SUBTYPE FIXED (run only after the batch above)
+-----------------------------------------------------------------------------
+cd /home/jpereira/reassortment_detector
+.venv/bin/python scripts/rarefy_windows.py make \
+  --metadata data/subsets/members_10pct.tsv \
+  --outdir data/results/rarefaction_H3 \
+  --trees-dir data/raw/trees --config config/default_config.yaml \
+  --python .venv/bin/python --ha H3
+setsid nohup bash -c 'bash data/results/rarefaction_H3/run_all.sh && .venv/bin/python scripts/rarefy_windows.py collect --outdir data/results/rarefaction_H3 --reference-dir data/results; echo "exit $?" > data/results/rarefaction_H3/BATCH_DONE' > data/results/rarefaction_H3/batch.log 2>&1 < /dev/null &

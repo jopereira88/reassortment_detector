@@ -1,0 +1,16 @@
+name	window	window_start	seed	n	ha	members
+w2000_s1	2000-2004	2000	1	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2000_s1.tsv
+w2000_s2	2000-2004	2000	2	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2000_s2.tsv
+w2000_s3	2000-2004	2000	3	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2000_s3.tsv
+w2005_s1	2005-2009	2005	1	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2005_s1.tsv
+w2005_s2	2005-2009	2005	2	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2005_s2.tsv
+w2005_s3	2005-2009	2005	3	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2005_s3.tsv
+w2010_s1	2010-2014	2010	1	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2010_s1.tsv
+w2010_s2	2010-2014	2010	2	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2010_s2.tsv
+w2010_s3	2010-2014	2010	3	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2010_s3.tsv
+w2015_s1	2015-2019	2015	1	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2015_s1.tsv
+w2015_s2	2015-2019	2015	2	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2015_s2.tsv
+w2015_s3	2015-2019	2015	3	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2015_s3.tsv
+w2020_s1	2020-2024	2020	1	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2020_s1.tsv
+w2020_s2	2020-2024	2020	2	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2020_s2.tsv
+w2020_s3	2020-2024	2020	3	240		/home/jpereira/reassortment_detector/data/results/rarefaction/members/w2020_s3.tsv
