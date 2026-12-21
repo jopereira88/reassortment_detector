@@ -636,6 +636,14 @@ it raises the human floors sharply (H3N2/human 0.0% to 11.3%, H1N1/human 1.8% to
 than most of the excesses being measured, which is itself a reason to fix the
 axis before calibrating anything on it.
 
+**Regenerated on a corrected baseline (2026-12-21).** The pairwise table these
+figures were first computed on predated the mixed-subtype commit and was stale:
+rerunning on current code moved `conflict_set_size` by up to 1,712 and the calls
+from 9,903/1,953/580 to 9,908/1,948/580. Regenerating the floor on the fresh
+table changed no verdict, and no estimable stratum's excess moved by more than
+0.3 pp, so the findings above stand. The stale run is kept as
+`out_allyears_stale_pre7d06c4a`.
+
 Tables in `data/results/stratum_floor.tsv` and `stratum_floor_mrca.tsv`, both
 gitignored and machine-local; they regenerate from `out_allyears/` and
 `depth_cmp_full.tsv` with the commands in `data/results/_commands/`.
