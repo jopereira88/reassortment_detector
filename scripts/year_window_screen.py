@@ -64,10 +64,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--depth-column names a topological measure.",
     )
     parser.add_argument("--depth-column", type=str, default="patristic_divergence")
+    parser.add_argument(
+        "--breadth-column",
+        type=str,
+        default="conflict_set_size",
+        help="Breadth axis to threshold on. Use relative_breadth, from\n"
+        "scripts/relative_metrics.py, for a density-relative cut.",
+    )
     parser.add_argument("--support", type=float, default=95.0)
     parser.add_argument(
         "--breadth",
-        type=int,
+        type=float,
         default=5,
         help="Maximum conflict_set_size counted as a call (default: 5).",
     )
@@ -172,10 +179,11 @@ def load_subtypes(path: Path) -> pd.DataFrame:
 def load_called_assemblies(
     pairwise: Path,
     support: float,
-    breadth: int,
+    breadth: float,
     depth: float,
     depth_column: str,
     depth_table: Path | None,
+    breadth_column: str = "conflict_set_size",
 ) -> tuple[set[str], int]:
     """Return the assemblies a given threshold calls, and the conflict count.
 
@@ -185,14 +193,17 @@ def load_called_assemblies(
         ``pairwise_metrics.tsv``.
     support : float
         UFBoot support threshold.
-    breadth : int
-        Maximum ``conflict_set_size``.
+    breadth : float
+        Maximum value of ``breadth_column``.
     depth : float
         Minimum depth.
     depth_column : str
         Depth axis.
     depth_table : Path | None
-        Table carrying the axis, when it is topological.
+        Table carrying the axis, when it is not in the pairwise table.
+    breadth_column : str, optional
+        Breadth axis, read from ``depth_table`` when absent from the pairwise
+        table.
 
     Returns
     -------
@@ -211,27 +222,24 @@ def load_called_assemblies(
         frame[col] = pd.to_numeric(frame[col], errors="coerce")
     conflicts = frame[frame["ufboot_support"] >= support - 1e-9].copy()
 
-    if depth_column not in conflicts.columns:
+    wanted = [c for c in (depth_column, breadth_column) if c not in conflicts.columns]
+    if wanted:
         if depth_table is None:
             raise SystemExit(
-                f"--depth-column {depth_column!r} is not in {pairwise}; pass "
-                "--depth-table from scripts/compare_depth_measures.py"
+                f"{wanted} not in {pairwise}; pass --depth-table from "
+                "scripts/relative_metrics.py or compare_depth_measures.py"
             )
-        depth_frame = pd.read_csv(depth_table, sep="\t", keep_default_na=False)
-        if depth_column not in depth_frame.columns:
-            raise SystemExit(
-                f"--depth-column {depth_column!r} is not in {depth_table}"
-            )
-        depth_frame[depth_column] = pd.to_numeric(
-            depth_frame[depth_column], errors="coerce"
-        )
+        extra = pd.read_csv(depth_table, sep="\t", keep_default_na=False)
+        missing = [c for c in wanted if c not in extra.columns]
+        if missing:
+            raise SystemExit(f"{missing} not in {depth_table}")
+        for col in wanted:
+            extra[col] = pd.to_numeric(extra[col], errors="coerce")
         keys = ["assembly_id", "segment_i", "segment_j"]
-        conflicts = conflicts.merge(
-            depth_frame[keys + [depth_column]], on=keys, how="inner"
-        )
+        conflicts = conflicts.merge(extra[keys + wanted], on=keys, how="inner")
 
     kept = conflicts[
-        (conflicts["conflict_set_size"] <= breadth)
+        (conflicts[breadth_column] <= breadth)
         & (conflicts[depth_column] >= depth - 1e-12)
     ]
     return set(kept["assembly_id"]), len(conflicts)
@@ -355,13 +363,15 @@ def main() -> int:
         args.depth,
         args.depth_column,
         args.depth_table,
+        args.breadth_column,
     )
 
     outside_old = int((assemblies["year"] < span_lo).sum())
     outside_new = int((assemblies["year"] > span_hi).sum())
     print(
         f"{n_conflicts:,} conflicts at UFBoot >= {args.support:g}; "
-        f"call = breadth <= {args.breadth} and {args.depth_column} >= {args.depth:g}, "
+        f"call = {args.breadth_column} <= {args.breadth:g} and "
+        f"{args.depth_column} >= {args.depth:g}, "
         f"which calls {len(called):,} assemblies overall"
     )
     print(
