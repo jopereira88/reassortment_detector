@@ -581,6 +581,9 @@ genomes are called.
 
 ### 10.3 Result: one stratum clears its floor (measured 2026-12-21)
 
+*Read this section with the reframe in the next one: the floor is a blank
+measured across a pandemic year, so its excess is not a threshold-setting device.*
+
 Step 1 is done as a measurement. `scripts/stratum_floor.py` estimates every
 genotype-by-host stratum's pre-2009 blank, the post-2009 rate beside it, and the
 excess of one over the other, each rate with a Wilson score interval and each
@@ -650,6 +653,168 @@ gitignored and machine-local; they regenerate from `out_allyears/` and
 
 ---
 
+### 10.4 Year windows, density, and rarefaction (2026-12-21)
+
+**The reframe that redirected the day.** The floor calibration in the previous
+section is a weaker instrument than it first looked, and the result should be read
+that way. A pre/post-2009 split uses a pandemic year as its divider: pdm09 was
+itself a quadruple reassortant and post-2009 swine H1N1 is largely its
+reintroductions, so an excess measured across that line partly measures the
+pandemic with the pandemic. The stratification finding survives (unstratified, the
+comparison inverts) but the floor is not a threshold-setting device. The working
+objective is a **simple, fast screen, to be validated against other methods**,
+balancing workload against missed lineages: flagging every historical reassortant
+is too expensive, and leaving relevant reassortant lineages unidentified is a
+mistake. That makes the useful axes workload and recall, not excess over a blank.
+
+**Workload at each cut** (fresh baseline, 12,436 assemblies in the subset, about
+124,000 in the full data):
+
+| cut | flagged | share | est. full data |
+| :--- | ---: | ---: | ---: |
+| support only | 10,641 | 85.6% | ~106,000 |
+| breadth <=10, depth >=0.1 | 3,865 | 31.1% | ~39,000 |
+| breadth <=5, depth >=0.5 | 2,773 | 22.3% | ~28,000 |
+| breadth <=2, depth >=2.0 | 2,077 | 16.7% | ~21,000 |
+| breadth <=1, depth >=5.0 | 1,316 | 10.6% | ~13,000 |
+
+Support alone is no screen at all. The recall axis does not exist yet: the
+validation panel is not in the subset, so none of these cuts can be said to keep or
+lose the known pandemic reassortants. That is the first item for tomorrow.
+
+**Year-window screen.** `scripts/year_window_screen.py` reports call rate per
+HA subtype over six five-year windows from 1995 to 2024, stratified by HA subtype
+alone (29 of 114 subtype-window cells reach n >= 30, against 4 of 658
+genotype-by-host strata). Its first result was about the screen, not the biology:
+call rate fell across nearly every subtype in recent windows (overall 55.1% in
+2010-2014 against 9.5% in 2020-2024). The cause is that both screening axes move
+with sampling density in the direction that suppresses calls:
+
+| window | n assemblies | median breadth | median patristic depth |
+| :--- | ---: | ---: | ---: |
+| 1995-1999 | 75 | 6 | 0.120 |
+| 2005-2009 | 1,020 | 4 | 0.888 |
+| 2015-2019 | 3,215 | 43 | 0.054 |
+| 2020-2024 | 4,704 | 81 | 0.040 |
+
+Breadth rises because a conflicting split in a densely sampled clade implicates
+more assemblies. The trees are over 8,604 cluster-representative tips and
+`conflict_set_size` counts assemblies, so breadth grows with how many assemblies
+were sequenced per cluster. Depth falls because dense sampling of a clonal
+population shrinks neighbour distances. An absolute cut therefore under-calls
+recent, densely sampled populations, which a screen most needs to flag.
+
+**Density-relative cuts.** Two corrections, both implemented and tested:
+
+- *Depth* in units of local diversity (`core/density.py`):
+  `relative_depth = patristic_divergence / local_diversity`, the latter being the
+  height of the smallest clade around the assembly holding ten tips. Normalising
+  by tree size does not work, because the tree is the same in every window; the
+  scale that moves is local.
+- *Breadth* as a share of the clade it was carved from. A local neighbourhood was
+  tried as the denominator first and failed, saturating at its cap from the first
+  quartile up, because the conflict set is counted over the whole tree while a
+  neighbourhood is not. The splits stage now emits `conflict_split_size`, the
+  smaller of the two half-splits containing the conflict, taken from the same
+  event that supplies the support. `relative_breadth` then has a median of 0.305
+  and never reaches its clamp. The change is purely additive: a clean worktree at
+  the prior commit reproduces every existing column byte for byte.
+
+At cuts quantile-matched to the absolute pair (relative breadth <= 0.1932,
+relative depth >= 7.7622), overall rates run 29.3, 38.7, 40.4, 48.3, 32.7 and
+24.6% across the six windows, against 34.7, 39.9, 43.4, 55.1, 25.4 and 9.5%
+absolute. H5 in 2020-2024, the panzootic, moves from 8.4% to 42.3%. Workload
+rises from 2,773 to 3,612 assemblies. Quantile matching keeps the two screens at
+the same stringency, but it is a comparison device and not a principled choice of
+cut.
+
+**A stale baseline, found and corrected.** The fidelity check on the splits change
+failed, and the cause was not the change: the stored `out_allyears` run dated from
+2026-12-16, before the mixed-subtype commit that altered metadata handling and so
+moved every pairwise metric (`conflict_set_size` by up to 1,712; calls from
+9,903 / 1,953 / 580 to 9,908 / 1,948 / 580). The stale run is kept as
+`out_allyears_stale_pre7d06c4a` and `out_allyears` is now the fresh one. The floor
+calibration was regenerated on it and no verdict changed; no estimable stratum's
+excess moved by more than 0.3 pp. Lesson for the record: a baseline copied out of a
+scratchpad needs its commit stated beside it.
+
+**Rarefaction: the recent decline was mostly density.** Each of five windows
+(2000-2004 to 2020-2024) was sampled down to 240 assemblies, three seeds each, and
+the full pipeline rerun on every draw (`scripts/rarefy_windows.py`; density enters
+through the assemblies analysed, so rarefying finished tables would move nothing).
+Call rate at matched n, mean [min-max]:
+
+| window | absolute cut | relative cuts | unrarefied (abs / rel) |
+| :--- | :--- | :--- | :--- |
+| 2000-2004 | 43.1 [42.9-43.3] | 28.2 [26.7-30.0] | 39.9 / 38.7 |
+| 2005-2009 | 46.7 [43.8-50.0] | 32.6 [29.6-34.6] | 43.4 / 40.4 |
+| 2010-2014 | 63.9 [63.3-64.6] | 43.3 [41.7-46.7] | 55.1 / 48.3 |
+| 2015-2019 | 38.6 [35.0-40.8] | 31.7 [27.5-36.2] | 25.4 / 32.7 |
+| 2020-2024 | 33.9 [31.7-35.8] | 33.3 [31.2-36.7] | 9.5 / 24.6 |
+
+- The density signature disappears: median conflict breadth is 2-4 in every window
+  at matched n, against 4 rising to 81 unrarefied.
+- 2020-2024 recovers from 9.5% to 33.9% under the absolute cut, and under the
+  relative cuts 2015-2019 and 2020-2024 are flat at about 32-33% with overlapping
+  seed ranges. The collapse was density, not clonality.
+- Median patristic depth still falls at matched n, from 1.56 in 2010-2014 to 0.22
+  in 2020-2024: recent genomes sit closer together, which is not density. The
+  relative-depth cut compensates for it, which is a reason to keep it.
+- 2010-2014 is a real peak under both cuts, in the pandemic aftermath. Matched n
+  does not explain it away, and whether it is reassortment or subtype composition is
+  open.
+
+Limits: absolute rates at n = 240 are not comparable with the full run, since a
+few hundred assemblies carry fewer splits, so only the comparison across windows at
+the same n means anything. The relative cuts were set against the full-data
+distribution, not the rarefied one, so their level at n = 240 is uncalibrated even
+though the pattern across windows is informative. Windows differ in HA mix and
+matched n does not hold subtype fixed, which the H3-only run addresses. Three seeds
+give a crude range. `relative_depth`'s denominator comes from the full centroid
+tree, so rarefaction does not move it; only the numerator responds.
+
+**What is established and what is not.** Established: stratification is mandatory;
+absolute breadth and depth cuts drift with sampling density; relative cuts remove
+most of that drift; the recent decline in call rate was mostly density. Not
+established: that any cut keeps the known reassortants (no recall measurement),
+the false-positive rate of the screening metrics (no permutation control), or any
+choice of cut that is more than a matched-stringency comparison.
+
+### 10.5 Plan for 2026-12-22
+
+An H3-only rarefaction (n = 110 per draw, five windows, three seeds) is running
+detached, started the evening of 2026-12-21. It holds subtype fixed, which is the
+main confound the first rarefaction leaves open. Its results are in
+`data/results/rarefaction_H3/`: `BATCH_DONE` reads `exit 0` on success and the
+table is at the foot of `batch.log`. Resume with the launch line in
+`data/results/_commands/rarefaction_batch.txt` if it stopped early.
+
+In order:
+
+1. **Read the H3 rarefaction** and record it here beside the all-subtype result.
+   The question is whether the flat 2015-2024 profile and the 2010-2014 peak
+   survive with subtype held fixed. If the peak vanishes, it was composition.
+2. **Force-include the validation panel** (225 mixed-subtype and 7 RefSeq
+   reassortants, lost to sampling) and rerun. This is the recall instrument and the
+   reason the cut cannot yet be chosen: every threshold decision is uninformed
+   without it. A cut that loses the known pandemic reassortants is disqualified
+   whatever its workload.
+3. **Choose the cut by recall against workload** on that panel, replacing the
+   quantile matching used so far.
+4. **Permutation control** for the false-positive rate of the screening metrics,
+   which also covers the roughly 30% of the data the pre-2009 floor cannot reach
+   (427 strata have no pre-2009 genome at all).
+5. **Investigate the 2010-2014 peak**: stratify by HA subtype and host to separate
+   pandemic-aftermath reassortment from composition.
+6. **Sensitivity of the relative metrics** to the neighbourhood size (ten tips) and
+   to computing local diversity on the full centroid tree rather than the analysed
+   set.
+
+Not planned: further work on the per-stratum floor. It is recorded, regenerated on
+the corrected baseline, and no longer a gate for anything.
+
+---
+
 ## Appendix — reproducing the figures in §0
 
 The 10% subset is an assembly-level sample (every sampled assembly keeps all of
@@ -670,3 +835,17 @@ figures can be regenerated rather than trusted.
   than a requirement, since 5a no longer corrupts the partition.
 - `scripts/compare_calls.py` — per-assembly diff of two `reassortment_calls.tsv`
   files, reporting status transitions rather than totals alone, as §8 requires.
+
+*Added (2026-12-21):*
+
+- `scripts/stratum_floor.py` — per-stratum floor with Wilson and Newcombe
+  intervals and the n >= 30 gate; `scripts/_intervals.py` holds the estimators.
+- `scripts/year_window_screen.py` — call rate by HA subtype over five-year windows,
+  on absolute or density-relative cuts.
+- `scripts/relative_metrics.py` — local diversity, `relative_depth` and
+  `relative_breadth` per conflict; needs a pairwise table carrying
+  `conflict_split_size`.
+- `scripts/rarefy_windows.py` — matched-n draws per window (`make`) and the
+  per-window tabulation (`collect`).
+- Exact invocations are in `data/results/_commands/`, which is machine-local
+  because `data/results/` is gitignored.
