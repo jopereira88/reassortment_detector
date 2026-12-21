@@ -25,9 +25,13 @@ local diversity
     avian population.
 local density
     The number of tips within a fixed diversity radius of the assembly — how
-    many near-identical relatives were sequenced. Divide a conflict's breadth
-    by it and the result is the share of the local neighbourhood implicated,
-    rather than a raw count that grows with sampling effort.
+    many near-identical relatives were sequenced. Reported as a descriptor of
+    sampling effort; it is *not* the denominator for breadth. That was tried
+    and failed, because ``conflict_set_size`` is counted over the whole tree
+    while a neighbourhood is not, so the share saturated at its cap from the
+    first quartile up. Breadth is normalised instead by ``conflict_split_size``
+    from the splits stage, the containing half-split, which is counted on the
+    same footing as the conflict set itself.
 
 Node ids follow :func:`reassortment_detector.core.depth.build_tree_index`:
 preorder position in the same traversal, so a :class:`ScaleIndex` and a
@@ -220,23 +224,34 @@ def relative_depth(divergence: float, diversity: float, floor: float) -> float:
     return float(divergence / max(diversity, floor))
 
 
-def relative_breadth(conflict_set_size: int, density: int) -> float:
-    """Express a conflict's breadth as a share of the local neighbourhood.
+def relative_breadth(conflict_set_size: int, conflict_split_size: int) -> float:
+    """Express a conflict's breadth as a share of the clade it was carved from.
+
+    The denominator is ``conflict_split_size`` from the splits stage: the
+    smaller of the two half-splits containing the minimal conflict set. A local
+    neighbourhood cannot serve here, because ``conflict_set_size`` is counted
+    over the whole tree while a neighbourhood is not, so the share saturated at
+    the cap from the first quartile up. The containing half-split is the right
+    scale: it grows with sampling density exactly as the conflict set does, so
+    the ratio holds still between a sparsely and a densely sequenced era.
 
     Parameters
     ----------
     conflict_set_size : int
         Assemblies the minimal conflict set implicates.
-    density : int
-        Local density from :func:`local_density`.
+    conflict_split_size : int
+        Assemblies in the containing half-split, from
+        :class:`reassortment_detector.core.splits.PairwiseSplitConflict`.
 
     Returns
     -------
     float
-        The share, capped at ``1.0`` because a conflict may implicate
-        assemblies beyond the radius, which would otherwise read as more than
-        the whole neighbourhood. ``nan`` if the density is zero.
+        The share, in ``(0, 1]``. The minimal conflict set is a subset of both
+        containing half-splits, so the ratio cannot exceed 1 and the clamp
+        below should never bind; it guards against a denominator taken from a
+        different event rather than correcting an expected overflow. ``nan`` if
+        the denominator is absent or zero.
     """
-    if density <= 0:
+    if conflict_split_size <= 0:
         return float("nan")
-    return float(min(1.0, conflict_set_size / density))
+    return float(min(1.0, conflict_set_size / conflict_split_size))

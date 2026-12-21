@@ -104,12 +104,31 @@ def test_relative_depth_is_nan_when_an_input_is_not_finite() -> None:
     assert math.isnan(relative_depth(0.5, float("nan"), floor=0.01))
 
 
-def test_relative_breadth_is_a_capped_share() -> None:
+def test_relative_breadth_is_the_share_of_the_containing_split() -> None:
+    # 5 assemblies out of the 20 in the clade the conflict was carved from.
     assert relative_breadth(5, 20) == pytest.approx(0.25)
-    # A conflict may implicate assemblies outside the radius; the share cannot
-    # exceed the whole neighbourhood.
-    assert relative_breadth(50, 20) == pytest.approx(1.0)
+    # A whole half-split in conflict reads as 1.0, the maximum the construction
+    # allows, since the conflict set is a subset of its containing split.
+    assert relative_breadth(20, 20) == pytest.approx(1.0)
     assert math.isnan(relative_breadth(5, 0))
+
+
+def test_relative_breadth_holds_still_as_a_clade_is_sequenced_more_densely() -> None:
+    """The reason breadth needed a split-based denominator rather than a local one.
+
+    The same conflict -- a quarter of the containing clade displaced -- read at
+    two sampling densities. The raw count quadruples while the share does not
+    move, which is what stops a fixed cut from drifting between eras.
+    """
+    sparse_count, sparse_split = 5, 20
+    dense_count, dense_split = 20, 80
+    assert dense_count == 4 * sparse_count
+    assert relative_breadth(sparse_count, sparse_split) == pytest.approx(
+        relative_breadth(dense_count, dense_split)
+    )
+    # A cut at breadth <= 5 keeps the sparse conflict and discards the dense
+    # one; a cut at share <= 0.25 keeps both. That difference is the bug.
+    assert sparse_count <= 5 < dense_count
 
 
 def test_the_relative_metrics_agree_where_the_absolute_ones_disagree() -> None:

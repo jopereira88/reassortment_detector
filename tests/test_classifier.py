@@ -71,6 +71,7 @@ def _make_split_conflict(
         split_freq_i=ufboot,
         split_freq_j=ufboot,
         conflict_set_size=1,
+        conflict_split_size=4,
         incompatible_pair_count=2,
         is_supported_conflict=(ufboot >= profile_min),
         is_candidate_conflict=(ufboot >= 70.0),

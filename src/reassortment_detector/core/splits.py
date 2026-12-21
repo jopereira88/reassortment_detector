@@ -48,6 +48,15 @@ class PairwiseSplitConflict:
     conflict_set_size : int
         Cardinality of the minimum taxon set resolving the split incompatibility
         (``1`` indicates a single-assembly jump; ``>1`` indicates a clade jump).
+    conflict_split_size : int
+        Assemblies in the smaller of the two half-splits containing that taxon
+        set, taken from the same incompatible event that supplied
+        ``ufboot_support``. This is the denominator ``conflict_set_size`` needs:
+        the raw cardinality grows with how densely a clade was sequenced, so a
+        fixed cut on it drifts between eras, whereas the share
+        ``conflict_set_size / conflict_split_size`` does not, both numerator and
+        denominator growing together. See
+        :mod:`reassortment_detector.core.density`.
     incompatible_pair_count : int
         Number of distinct supported incompatible split pairs attributed to
         this assembly between ``segment_i`` and ``segment_j``.
@@ -65,6 +74,7 @@ class PairwiseSplitConflict:
     split_freq_i: float
     split_freq_j: float
     conflict_set_size: int
+    conflict_split_size: int
     incompatible_pair_count: int
     is_supported_conflict: bool
     is_candidate_conflict: bool
@@ -521,7 +531,12 @@ def evaluate_segment_pair_splits(
         weight_cache[mask] = total
         return total
 
-    incompatible_events: list[tuple[list[int], float, float, float]] = []
+    # The two parent split masks ride along with each event so the selected
+    # quadrant's containing half-splits can be recovered without re-deriving
+    # which pair produced it.
+    incompatible_events: list[
+        tuple[list[int], float, float, float, int, int]
+    ] = []
 
     # Pre-filter with word-level bit operations, then resolve the surviving
     # partners exactly. Enumerating every pair in Python costs |splits_i| x
@@ -543,7 +558,7 @@ def evaluate_segment_pair_splits(
             if not min_quads:
                 continue
             incompatible_events.append(
-                (min_quads, min(freq_i, freq_j), freq_i, freq_j)
+                (min_quads, min(freq_i, freq_j), freq_i, freq_j, split_i, split_j)
             )
 
     # Greedy minimum hitting-set attribution: iteratively select the quadrant
@@ -568,7 +583,25 @@ def evaluate_segment_pair_splits(
         quad_size = weighted_count(best_quad)
 
         best_ev = max(covered_events, key=lambda e: incompatible_events[e][1])
-        _, bottleneck_support, freq_i, freq_j = incompatible_events[best_ev]
+        _, bottleneck_support, freq_i, freq_j, ev_split_i, ev_split_j = (
+            incompatible_events[best_ev]
+        )
+        # The quadrant lies inside one half of each parent split; whichever
+        # half contains it is the clade the conflict was carved out of. The
+        # smaller of the two is the tighter containing clade, and it is taken
+        # from best_ev so the denominator matches the support and frequencies
+        # reported beside it rather than coming from a different event.
+        half_i = (
+            ev_split_i
+            if best_quad & ev_split_i == best_quad
+            else full_mask ^ ev_split_i
+        )
+        half_j = (
+            ev_split_j
+            if best_quad & ev_split_j == best_quad
+            else full_mask ^ ev_split_j
+        )
+        split_size = min(weighted_count(half_i), weighted_count(half_j))
 
         for class_idx in _iter_set_bits(best_quad):
             prev = best_by_class.get(class_idx)
@@ -579,6 +612,7 @@ def evaluate_segment_pair_splits(
                     freq_j,
                     quad_size,
                     len(covered_events),
+                    split_size,
                 ]
             else:
                 prev[4] = int(prev[4]) + len(covered_events)
@@ -590,6 +624,7 @@ def evaluate_segment_pair_splits(
                     prev[1] = freq_i
                     prev[2] = freq_j
                     prev[3] = quad_size
+                    prev[5] = split_size
 
         unresolved.difference_update(covered_events)
 
@@ -607,7 +642,7 @@ def evaluate_segment_pair_splits(
 
     results: list[PairwiseSplitConflict] = []
     for asm_idx, record in sorted(per_assembly, key=lambda item: item[0]):
-        support_val, f_i, f_j, set_size, pair_cnt = record
+        support_val, f_i, f_j, set_size, pair_cnt, split_size = record
         supp = float(support_val)
         results.append(
             PairwiseSplitConflict(
@@ -618,6 +653,7 @@ def evaluate_segment_pair_splits(
                 split_freq_i=float(f_i),
                 split_freq_j=float(f_j),
                 conflict_set_size=int(set_size),
+                conflict_split_size=int(split_size),
                 incompatible_pair_count=int(pair_cnt),
                 is_supported_conflict=(supp >= reassort_thresh - 1e-9),
                 is_candidate_conflict=(supp >= candidate_thresh - 1e-9),
@@ -774,7 +810,7 @@ def _minimum_conflict_quadrants(
 
 def _select_best_quadrant(
     quad_to_events: dict[int, list[int]],
-    incompatible_events: list[tuple[list[int], float, float, float]],
+    incompatible_events: list[tuple[list[int], float, float, float, int, int]],
     weighted_count: Callable[[int], int],
     units: UnitClassIndex,
 ) -> int:

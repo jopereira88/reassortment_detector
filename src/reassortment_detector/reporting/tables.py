@@ -317,6 +317,9 @@ def build_pairwise_dataframe(
                 "conflict_set_size": (
                     conflict.conflict_set_size if conflict is not None else 0
                 ),
+                "conflict_split_size": (
+                    conflict.conflict_split_size if conflict is not None else 0
+                ),
                 "incompatible_pair_count": (
                     conflict.incompatible_pair_count if conflict is not None else 0
                 ),

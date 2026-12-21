@@ -15,12 +15,17 @@ relative_depth
     assembly holding ``--neighbours`` tips — a displacement in units of the
     local neighbourhood's own diversity.
 relative_breadth
-    ``conflict_set_size`` over the number of tips within ``--radius`` of the
-    assembly — the share of the local neighbourhood implicated, rather than a
-    count that grows with how many relatives were sequenced.
+    ``conflict_set_size`` over ``conflict_split_size``, the containing
+    half-split emitted by the splits stage — the share of the clade the
+    conflict was carved from, rather than a count that grows with how many
+    relatives were sequenced. A local neighbourhood was tried as the
+    denominator first and failed: the conflict set is counted over the whole
+    tree while a neighbourhood is not, so the share saturated at its cap.
 
-Both are measured in segment *i*'s tree, the tree in which the assembly's
-placement is being questioned. The output joins on
+Local diversity is measured in segment *i*'s tree, the tree in which the
+assembly's placement is being questioned. Local density is still reported, as a
+descriptor of sampling effort, but no longer feeds breadth. The output joins
+on
 ``(assembly_id, segment_i, segment_j)``, so it feeds
 ``scripts/year_window_screen.py`` through ``--depth-table`` and
 ``--breadth-column``.
@@ -139,7 +144,20 @@ def main() -> int:
     # keep_default_na=False matters: the NA segment would otherwise parse as a
     # missing value.
     frame = pd.read_csv(args.pairwise, sep="\t", keep_default_na=False)
-    for col in ("ufboot_support", "patristic_divergence", "conflict_set_size"):
+    numeric = [
+        "ufboot_support",
+        "patristic_divergence",
+        "conflict_set_size",
+        "conflict_split_size",
+    ]
+    missing = [c for c in numeric if c not in frame.columns]
+    if missing:
+        raise SystemExit(
+            f"{missing} not in {args.pairwise}. conflict_split_size is "
+            "emitted by the splits stage, so a table written before that "
+            "change needs the pipeline rerunning."
+        )
+    for col in numeric:
         frame[col] = pd.to_numeric(frame[col], errors="coerce")
     conflicts = frame[frame["ufboot_support"] >= args.support - 1e-9].copy()
     print(f"{len(conflicts):,} conflicts at UFBoot >= {args.support:g}")
@@ -193,8 +211,10 @@ def main() -> int:
                     ),
                     6,
                 ),
+                "conflict_split_size": row.conflict_split_size,
                 "relative_breadth": round(
-                    relative_breadth(row.conflict_set_size, density), 6
+                    relative_breadth(row.conflict_set_size, row.conflict_split_size),
+                    6,
                 ),
             }
         )
@@ -213,6 +233,7 @@ def main() -> int:
         table[
             [
                 "conflict_set_size",
+                "conflict_split_size",
                 "relative_breadth",
                 "patristic_divergence",
                 "relative_depth",

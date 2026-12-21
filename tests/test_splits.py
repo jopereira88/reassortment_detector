@@ -137,6 +137,11 @@ def test_tiered_ufboot_thresholds_99_95_90(tmp_path: Path) -> None:
     assert len(res_95.confirmed_pairs) == 1
     assert res_95.confirmed_pairs[0].assembly == "REASSORT"
     assert res_95.confirmed_pairs[0].conflict_set_size == 1
+    # REASSORT alone resolves the incompatibility, and the two half-splits
+    # containing it are {A1,A2,REASSORT} in PB2 and {B1,B2,REASSORT} in HA,
+    # three assemblies each. The breadth share is therefore 1/3: one genome
+    # out of the clade it was carved from, not one out of the whole tree.
+    assert res_95.confirmed_pairs[0].conflict_split_size == 3
 
     # 3. Under permissive_90: 96.0% IS confirmed (>=90%)
     cfg_90 = PhylogenyConfig(
