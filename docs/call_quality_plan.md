@@ -541,7 +541,7 @@ in particular are small.
 
 | # | Step | Gate | Why here |
 | :--- | :--- | :--- | :--- |
-| 1 | Per-stratum floor calibration | needs §10.1 | turns the blank into the detection threshold |
+| 1 | Per-stratum floor calibration | needs §10.1 | **measured 2026-12-21, see §10.3** |
 | 2 | Permutation control | none | the only null that binds the screening metrics |
 | 3 | Force-include the validation panel | none | 225 mixed + 7 RefSeq, currently lost to sampling |
 | 4 | Left-edge policy | needs step 1 | too small a prior population must be unclassifiable |
@@ -553,7 +553,8 @@ in particular are small.
 pre-2009 blank, then report a call as excess over that stratum's floor rather
 than as raw incongruence. Open: what to do with a stratum holding too few
 pre-2009 genomes to estimate a blank at all. The honest default is to leave it
-unclassifiable rather than to borrow a neighbouring stratum's floor.
+unclassifiable rather than to borrow a neighbouring stratum's floor. *Measured;
+see §10.3.*
 
 **Permutation control.** Shuffle the assembly-to-tip mapping within a segment and
 rerun. The self-against-self control cannot test the screening metrics, because
@@ -575,6 +576,69 @@ over patristic divergence on the one biological proxy available
 independence, and do not claim it improves detection: that is not established.
 The two disagree on 24.8% of comparisons, so the choice does change which
 genomes are called.
+
+---
+
+### 10.3 Result: one stratum clears its floor (measured 2026-12-21)
+
+Step 1 is done as a measurement. `scripts/stratum_floor.py` estimates every
+genotype-by-host stratum's pre-2009 blank, the post-2009 rate beside it, and the
+excess of one over the other, each rate with a Wilson score interval and each
+excess with a Newcombe hybrid-score interval. The intervals are the point: the
+floors rest on 33-274 genomes, and §10.1's bare percentages could not say which
+of its gradients survive that.
+
+They mostly do not. At the working quadrant boundary (breadth <=5, depth >=0.5)
+**no stratum differs from its own floor**: swine H1N1's +9.2 pp, which §10.1
+singled out, carries an interval of -3.3 to +22.5 pp. Only under the tightened
+threshold (breadth <=1, depth >=5) does one stratum clear its blank:
+
+| stratum | n pre | n post | floor % (95% CI) | post % | excess pp (95% CI) | verdict |
+| :--- | ---: | ---: | :--- | ---: | :--- | :--- |
+| H1N1 / *Sus scrofa* | 63 | 325 | 12.7 (6.6–23.1) | 30.2 | **+17.5 (+6.0 to +25.5)** | excess |
+| H3N2 / *Homo sapiens* | 274 | 4,545 | 0.0 (0.0–1.4) | 0.1 | +0.1 (-1.3 to +0.3) | indistinguishable |
+| H3N2 / *Sus scrofa* | 33 | 261 | 15.2 (6.7–30.9) | 10.7 | -4.4 (-20.5 to +5.1) | indistinguishable |
+| H1N1 / *Homo sapiens* | 111 | 3,072 | 1.8 (0.5–6.3) | 0.3 | -1.5 (-6.1 to -0.2) | deficit |
+
+So the detector has exactly one stratum in which a call is demonstrably worth
+more than that stratum's background, and it is the one where post-2009
+reassortment is documented. That is a narrower claim than §10.1 made and it is
+the one the data supports. Human H1N1 reads a *deficit*, which is not a null
+result: the tight threshold calls fewer post-2009 human H1N1 genomes than it
+calls pre-2009 ones.
+
+**The gate reaches 70% of the data and cannot reach the rest.** Requiring 30
+assemblies on each side of 2009 leaves 4 of 658 strata estimable, covering 8,684
+of 12,436 assemblies. The shortfall is not sampling noise: **427 strata hold no
+pre-2009 genome at all** (1,879 assemblies), led by H5N1 / *Bos taurus* at 427.
+For those the floor does not exist rather than being imprecise, and no larger
+subset fixes it — a stratum that did not exist before 2009 has no blank by
+construction. The pre-2009 blank therefore cannot calibrate emerging host jumps,
+which are the cases of most interest. Step 2's permutation control does not
+share that limit, which raises its priority: it is the only null available to
+the 30% the floor cannot reach.
+
+**Strata assignment corrected.** An assembly whose segments disagree on genotype
+or on HA/NA subtype has no single genotype. Taking the first segment's value, as
+§10.1's ad-hoc table did, deals 34 such co-infections into clean strata by row
+order — putting known co-infections into the blank they are supposed to
+contaminate. They now go to a `MIXED / <host>` stratum, which is why the counts
+here differ slightly from §10.1's (H3N2/human 4,545 against 4,550, swine H1N1 325
+against 327); the rates agree to three decimals. No `MIXED` stratum is estimable.
+
+**Both depth axes agree on the one finding.** Calibrating on the topological
+measure instead, at quantile-matched cuts (`mrca_clade_fraction` >= 0.9687 is the
+same top 5.3% of comparisons as patristic >= 5.0), swine H1N1 remains the only
+excess and its floor falls from 12.7% to **0.0% (0.0–5.7)**, so the blank is
+cleaner on that axis where the signal is real. The axis is not uniformly better:
+it raises the human floors sharply (H3N2/human 0.0% to 11.3%, H1N1/human 1.8% to
+8.1%) and turns both into deficits. The choice of axis moves the floors by more
+than most of the excesses being measured, which is itself a reason to fix the
+axis before calibrating anything on it.
+
+Tables in `data/results/stratum_floor.tsv` and `stratum_floor_mrca.tsv`, both
+gitignored and machine-local; they regenerate from `out_allyears/` and
+`depth_cmp_full.tsv` with the commands in `data/results/_commands/`.
 
 ---
 
