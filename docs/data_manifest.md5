@@ -10,7 +10,7 @@ be92ac2e00018488fa4c141b7332dc8b  data/raw/trees/HA.ufboot
 fa479e58940b6f918ecf4f5c0f6f7d21  data/raw/trees/MP.ufboot
 9f263a767f5793fc315d6057cc9bc2dd  data/raw/trees/NA.ufboot
 cfb9ebf738f6a512758349c3fab67e8b  data/raw/trees/NP.ufboot
-522f419b3fa92cd4d65a3fe86bb662a2  data/raw/trees/NS.ufboot
+fbb68f5b52627f7b5961270a948251fd  data/raw/trees/NS.ufboot
 ce403bc25480c4e50266e89de8d9a866  data/raw/trees/PA.ufboot
 cbfba57b8d7f603ae5a6d0d111762400  data/raw/trees/PB1.ufboot
 069fcb67cf826f693c67a88846fc1ffd  data/raw/trees/PB2.ufboot
@@ -18,7 +18,8 @@ cbfba57b8d7f603ae5a6d0d111762400  data/raw/trees/PB1.ufboot
 299e37def461de2a13e5b343f13e4570  data/raw/trees/MP.treefile
 9d6ea6325d07c85c5719378c27e27745  data/raw/trees/NA.treefile
 7d9fb2668e30c6cd4e4428c97f880fce  data/raw/trees/NP.treefile
-e4dc331c100bdcae1df855b31698298a  data/raw/trees/NS.treefile
+5c8a2e4f7e10938a880953680c1f8ed4  data/raw/trees/NS.treefile
+05eb68e5371adaec7e5b5341feca8e39  data/raw/trees/NS.contree
 cbfd4c82a2790bcd9634152195bc1fce  data/raw/trees/PA.treefile
 0d9f906ebca766215ec834f87eb340e2  data/raw/trees/PB1.treefile
 aabfa5e902111b4659840a91dea126c3  data/raw/trees/PB2.treefile

@@ -127,7 +127,7 @@ pip install "numpy==2.5.5" "pandas==3.1.2" "scipy==1.18.1" "treeswift==1.1.51" "
 
 ```bash
 reassortment-detector --help
-pytest -q          # expect 89 passed
+pytest -q          # expect 116 passed
 ```
 
 ### 5. Put the data in place
@@ -153,9 +153,11 @@ Expect **12,436 assemblies / 99,488 rows / 8 segments**.
 
 ### 7. Run the pipeline
 
-The eight-segment run behind every number in `docs/call_quality_plan.md`. Note
-that **NS has no `.contree`**, so its `.treefile` is passed instead; this is why
-the run uses explicit `--segment-tree` rather than `--trees-dir`.
+The eight-segment run behind every number in `docs/call_quality_plan.md`. NS is
+passed as its `.treefile`, as in every run to date, so the run uses explicit
+`-s` segment arguments rather than `--trees-dir`. (An `NS.contree` was added on
+2026-12-21 with the rebuilt NS trees; the depth scripts read `.contree` where it
+exists, the pipeline runs above use the NS `.treefile`.)
 
 ```bash
 python -m reassortment_detector.cli \
@@ -173,7 +175,7 @@ python -m reassortment_detector.cli \
   --skip-subtrees -j 6 --no-progress
 ```
 
-Expect `8924 Reassortant, 1927 Candidate, 580 Non-Reassortant, 0 Not Analysed`.
+Expect `9908 Reassortant, 1948 Candidate, 580 Non-Reassortant, 0 Not Analysed`.
 Add `--since 2009` to restrict the **target** window to 2009 onward, which gives
 11,431 classified assemblies; the reference population stays whole either way.
 
@@ -191,7 +193,7 @@ Expect **0 conflicts at every threshold**.
 ## Data you must supply
 
 Not in git: `.gitignore` excludes `data/raw/*`, `data/results/*` and
-`data/subsets/*`. Together these are about **820 MB**, which is why.
+`data/subsets/*`. Together these are about **860 MB**, which is why.
 
 | File | Size | MD5 |
 | :--- | ---: | :--- |
@@ -207,14 +209,16 @@ Not in git: `.gitignore` excludes `data/raw/*`, `data/results/*` and
 | `data/raw/trees/MP.ufboot` | 60,088,000 | `fa479e58940b6f918ecf4f5c0f6f7d21` |
 | `data/raw/trees/NA.ufboot` | 103,688,000 | `9f263a767f5793fc315d6057cc9bc2dd` |
 | `data/raw/trees/NP.ufboot` | 82,264,000 | `cfb9ebf738f6a512758349c3fab67e8b` |
-| `data/raw/trees/NS.ufboot` | 76,818,000 | `522f419b3fa92cd4d65a3fe86bb662a2` |
+| `data/raw/trees/NS.ufboot` | 135,337,695 | `fbb68f5b52627f7b5961270a948251fd` |
 | `data/raw/trees/PA.ufboot` | 86,827,000 | `ce403bc25480c4e50266e89de8d9a866` |
 | `data/raw/trees/PB1.ufboot` | 94,745,000 | `cbfba57b8d7f603ae5a6d0d111762400` |
 | `data/raw/trees/PB2.ufboot` | 92,224,000 | `069fcb67cf826f693c67a88846fc1ffd` |
-| `data/raw/trees/NS.treefile` | 230,413 | `e4dc331c100bdcae1df855b31698298a` |
+| `data/raw/trees/NS.treefile` | 244,574 | `5c8a2e4f7e10938a880953680c1f8ed4` |
+| `data/raw/trees/NS.contree` | 244,732 | `05eb68e5371adaec7e5b5341feca8e39` |
 
-**`NS.contree` does not exist** — only `NS.treefile`. Any command using all eight
-segments must pass NS explicitly, as step 7 does; `--trees-dir` alone will skip it.
+The NS trees (`NS.contree`, `NS.treefile`, `NS.ufboot`) were rebuilt on
+2026-12-21, so older copies fail the checksum. The pipeline runs here pass NS as
+`NS.treefile`, explicitly as in step 7.
 
 The remaining `.treefile` outputs are present but unused by the runs above:
 HA `5bdf5fef0586ce0807b2ed6d7ac73efe`, MP `299e37def461de2a13e5b343f13e4570`,
@@ -223,7 +227,11 @@ PA `cbfd4c82a2790bcd9634152195bc1fce`, PB1 `0d9f906ebca766215ec834f87eb340e2`,
 PB2 `aabfa5e902111b4659840a91dea126c3`.
 
 Everything under `data/subsets/` and `data/results/` is **regenerated** by steps 6
-to 8 and never needs copying.
+to 8 and never needs copying. To rebuild the heavy result tables in dependency
+order, rebuilding only what is missing, run `scripts/regenerate_results.sh`
+(`--dry-run` first; it stops and names any input above that is absent). The
+validation panel is `config/validation_panel.tsv`, with `scripts/make_subset.py
+--include` to force it into a subset and `scripts/panel_recall.py` to read it out.
 
 ## Installation
 
