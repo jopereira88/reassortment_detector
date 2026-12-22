@@ -114,7 +114,9 @@ def test_score_keeps_readings_apart_and_ignores_absent():
 
 def test_parse_cut():
     assert recall.parse_cut("abs:5:0.5:patristic_divergence") == (
-        "abs", 5.0, 0.5, "patristic_divergence", None,
+        "abs", 5.0, 0.5, "patristic_divergence", None, "conflict_set_size",
     )
+    rel = recall.parse_cut("rel:0.19:7.7:relative_depth:t.tsv:relative_breadth")
+    assert rel[4] == Path("t.tsv") and rel[5] == "relative_breadth"
     with pytest.raises(Exception):
         recall.parse_cut("abs:5")

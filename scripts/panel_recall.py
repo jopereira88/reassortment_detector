@@ -45,8 +45,8 @@ from year_window_screen import load_called_assemblies  # noqa: E402
 CALLED_STATUS = "Reassortant (High Confidence)"
 
 
-def parse_cut(text: str) -> tuple[str, float, float, str, Path | None]:
-    """Parse ``label:breadth:depth:depth_column[:depth_table]``.
+def parse_cut(text: str) -> tuple[str, float, float, str, Path | None, str]:
+    """Parse ``label:breadth:depth:depth_column[:depth_table[:breadth_column]]``.
 
     Parameters
     ----------
@@ -55,8 +55,9 @@ def parse_cut(text: str) -> tuple[str, float, float, str, Path | None]:
 
     Returns
     -------
-    tuple[str, float, float, str, Path | None]
-        Label, maximum breadth, minimum depth, depth column, optional table.
+    tuple[str, float, float, str, Path | None, str]
+        Label, maximum breadth, minimum depth, depth column, optional table, and
+        the breadth column (``conflict_set_size`` unless given).
 
     Raises
     ------
@@ -64,16 +65,17 @@ def parse_cut(text: str) -> tuple[str, float, float, str, Path | None]:
         If the text has the wrong number of fields or a non-numeric threshold.
     """
     parts = text.split(":")
-    if len(parts) not in (4, 5):
+    if len(parts) not in (4, 5, 6):
         raise argparse.ArgumentTypeError(
-            f"cut must be label:breadth:depth:column[:table]; got {text!r}"
+            f"cut must be label:breadth:depth:column[:table[:breadth_column]]; got {text!r}"
         )
     try:
         breadth, depth = float(parts[1]), float(parts[2])
     except ValueError as exc:
         raise argparse.ArgumentTypeError(f"breadth and depth must be numbers: {text!r}") from exc
-    table = Path(parts[4]) if len(parts) == 5 else None
-    return parts[0], breadth, depth, parts[3], table
+    table = Path(parts[4]) if len(parts) >= 5 and parts[4] else None
+    breadth_column = parts[5] if len(parts) == 6 else "conflict_set_size"
+    return parts[0], breadth, depth, parts[3], table, breadth_column
 
 
 def score(panel: pd.DataFrame, calls: dict[str, pd.Series]) -> pd.DataFrame:
@@ -137,7 +139,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=parse_cut,
         action="append",
         default=[],
-        help="Screening cut label:breadth:depth:column[:table]; repeatable. "
+        help="Screening cut label:breadth:depth:column[:table[:breadth_column]]; repeatable. "
         "Needs the run's pairwise_metrics.tsv.",
     )
     parser.add_argument("--support", type=float, default=95.0)
@@ -166,9 +168,15 @@ def main() -> int:
     pipeline = (detail["status"] == CALLED_STATUS).astype("boolean")
     calls["pipeline status"] = pipeline.where(in_run, pd.NA)
 
-    for label, breadth, depth, column, table in args.cut:
+    for label, breadth, depth, column, table, breadth_column in args.cut:
         called, _ = load_called_assemblies(
-            args.run / "pairwise_metrics.tsv", args.support, breadth, depth, column, table
+            args.run / "pairwise_metrics.tsv",
+            args.support,
+            breadth,
+            depth,
+            column,
+            table,
+            breadth_column,
         )
         series = detail["assembly"].isin(called).astype("boolean").where(in_run, pd.NA)
         calls[label] = series
