@@ -635,7 +635,7 @@ same top 5.3% of comparisons as patristic >= 5.0), swine H1N1 remains the only
 excess and its floor falls from 12.7% to **0.0% (0.0–5.7)**, so the blank is
 cleaner on that axis where the signal is real. The axis is not uniformly better:
 it raises the human floors sharply (H3N2/human 0.0% to 11.3%, H1N1/human 1.8% to
-8.1%) and turns both into deficits. The choice of axis moves the floors by more
+9.0%) and turns both into deficits. The choice of axis moves the floors by more
 than most of the excesses being measured, which is itself a reason to fix the
 axis before calibrating anything on it.
 
@@ -646,6 +646,15 @@ from 9,903/1,953/580 to 9,908/1,948/580. Regenerating the floor on the fresh
 table changed no verdict, and no estimable stratum's excess moved by more than
 0.3 pp, so the findings above stand. The stale run is kept as
 `out_allyears_stale_pre7d06c4a`.
+
+**Topological depth made deterministic (2026-12-22).** `depth_cmp_full.tsv` had
+been built when the neighbour mapping took the first element of a set of
+assemblies sharing a tip, so its MRCA columns changed with the process hash seed
+(about 9% of rows) and the NS rows predated the NS tree rebuild of 2026-12-21.
+The mapping now takes the first in sorted order and the table is byte-identical
+across seeds. Rebuilt, `stratum_floor_mrca.tsv` changes no verdict and no
+estimable stratum's excess by more than 1.6 pp; the one figure quoted above that
+moves is the H1N1/human floor, 8.1% to 9.0%.
 
 Tables in `data/results/stratum_floor.tsv` and `stratum_floor_mrca.tsv`, both
 gitignored and machine-local; they regenerate from `out_allyears/` and

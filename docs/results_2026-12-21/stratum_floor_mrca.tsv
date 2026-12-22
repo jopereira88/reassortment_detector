@@ -1,5 +1,5 @@
 stratum	breadth_max	depth_min	n_pre	n_post	floor_pct	floor_lo	floor_hi	post_pct	excess_pp	excess_lo	excess_hi	verdict
-ALL (unstratified)	500	0.0	1005	11431	100.0	99.619	100.0	84.288	-15.712	-16.39	-14.954	deficit
+ALL (unstratified)	500	0.0	1005	11431	100.0	99.619	100.0	84.297	-15.703	-16.381	-14.945	deficit
 H10N1 / Anas platyrhynchos	500	0.0	0	1				100.0				unclassifiable
 H10N1 / Arenaria interpres	500	0.0	0	4				100.0				unclassifiable
 H10N1 / Aves	500	0.0	0	1				100.0				unclassifiable
@@ -143,7 +143,7 @@ H1N1 / Meleagris gallopavo	500	0.0	0	1				100.0				unclassifiable
 H1N1 / Mustela lutreola	500	0.0	0	1				100.0				unclassifiable
 H1N1 / Podiceps grisegena	500	0.0	0	1				100.0				unclassifiable
 H1N1 / Spatula discors	500	0.0	1	0	100.0	20.655	100.0					unclassifiable
-H1N1 / Sus scrofa	500	0.0	63	325	100.0	94.253	100.0	91.077	-8.923	-12.521	-2.599	deficit
+H1N1 / Sus scrofa	500	0.0	63	325	100.0	94.253	100.0	91.385	-8.615	-12.17	-2.313	deficit
 H1N1 / Sus scrofa scrofa	500	0.0	0	1				100.0				unclassifiable
 H1N1 / Zalophus californianus	500	0.0	0	1				100.0				unclassifiable
 H1N2 / Anatidae	500	0.0	0	3				100.0				unclassifiable
@@ -658,7 +658,7 @@ MIXED / Gallus gallus	500	0.0	0	7				100.0				unclassifiable
 MIXED / Homo sapiens	500	0.0	0	8				100.0				unclassifiable
 MIXED / Larus dominicanus	500	0.0	0	1				100.0				unclassifiable
 MIXED / Sus scrofa	500	0.0	0	6				100.0				unclassifiable
-ALL (unstratified)	5	0.3197	1005	11431	68.955	66.027	71.739	19.167	-49.788	-52.661	-46.77	deficit
+ALL (unstratified)	5	0.3197	1005	11431	69.055	66.129	71.836	19.141	-49.914	-52.784	-46.898	deficit
 H10N1 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
 H10N1 / Arenaria interpres	5	0.3197	0	4				100.0				unclassifiable
 H10N1 / Aves	5	0.3197	0	1				100.0				unclassifiable
@@ -797,12 +797,12 @@ H1N1 / Aves	5	0.3197	2	3	100.0	34.238	100.0	100.0	0.0	-56.15	65.762	unclassifiab
 H1N1 / Calidris canutus	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
 H1N1 / Emberiza spodocephala	5	0.3197	0	1				0.0				unclassifiable
 H1N1 / Felis catus	5	0.3197	0	1				0.0				unclassifiable
-H1N1 / Homo sapiens	5	0.3197	111	3072	31.532	23.629	40.67	4.427	-27.104	-36.267	-19.163	deficit
+H1N1 / Homo sapiens	5	0.3197	111	3072	31.532	23.629	40.67	4.525	-27.007	-36.17	-19.064	deficit
 H1N1 / Meleagris gallopavo	5	0.3197	0	1				0.0				unclassifiable
 H1N1 / Mustela lutreola	5	0.3197	0	1				0.0				unclassifiable
 H1N1 / Podiceps grisegena	5	0.3197	0	1				100.0				unclassifiable
 H1N1 / Spatula discors	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
-H1N1 / Sus scrofa	5	0.3197	63	325	52.381	40.27	64.218	65.231	12.85	-0.131	25.941	indistinguishable
+H1N1 / Sus scrofa	5	0.3197	63	325	53.968	41.789	65.691	65.231	11.263	-1.614	24.417	indistinguishable
 H1N1 / Sus scrofa scrofa	5	0.3197	0	1				0.0				unclassifiable
 H1N1 / Zalophus californianus	5	0.3197	0	1				0.0				unclassifiable
 H1N2 / Anatidae	5	0.3197	0	3				100.0				unclassifiable
@@ -873,7 +873,7 @@ H3N2 / Anatidae	5	0.3197	3	3	100.0	43.85	100.0	100.0	0.0	-56.15	56.15	unclassifi
 H3N2 / Arenaria interpres	5	0.3197	1	1	100.0	20.655	100.0	100.0	0.0	-79.345	79.345	unclassifiable
 H3N2 / Aves	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
 H3N2 / Cairina moschata	5	0.3197	0	1				100.0				unclassifiable
-H3N2 / Canis lupus familiaris	5	0.3197	1	35	100.0	20.655	100.0	22.857	-77.143	-87.934	3.831	unclassifiable
+H3N2 / Canis lupus familiaris	5	0.3197	1	35	100.0	20.655	100.0	17.143	-82.857	-91.897	-2.005	unclassifiable
 H3N2 / Felidae	5	0.3197	0	1				100.0				unclassifiable
 H3N2 / Felis catus	5	0.3197	0	1				0.0				unclassifiable
 H3N2 / Homo sapiens	5	0.3197	274	4545	37.591	32.065	43.461	1.65	-35.941	-41.82	-30.399	deficit
@@ -988,7 +988,7 @@ H5N1 / Anatidae	5	0.3197	4	44	25.0	4.559	69.936	25.0	0.0	-46.129	25.027	unclassi
 H5N1 / Anser albifrons	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Anser anser	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Anser caerulescens	5	0.3197	0	45				17.778				unclassifiable
-H5N1 / Anser rossii	5	0.3197	0	1				0.0				unclassifiable
+H5N1 / Anser rossii	5	0.3197	0	1				100.0				unclassifiable
 H5N1 / Antigone canadensis	5	0.3197	0	2				0.0				unclassifiable
 H5N1 / Arctocephalus gazella	5	0.3197	0	1				100.0				unclassifiable
 H5N1 / Ardea herodias	5	0.3197	0	2				0.0				unclassifiable
@@ -1007,7 +1007,7 @@ H5N1 / Buteo lagopus	5	0.3197	0	2				0.0				unclassifiable
 H5N1 / Buteo lineatus	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Buteo swainsoni	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Cairina moschata	5	0.3197	1	7	100.0	20.655	100.0	14.286	-85.714	-97.432	1.845	unclassifiable
-H5N1 / Calidris alba	5	0.3197	0	6				0.0				unclassifiable
+H5N1 / Calidris alba	5	0.3197	0	6				33.333				unclassifiable
 H5N1 / Capra hircus	5	0.3197	0	5				0.0				unclassifiable
 H5N1 / Cathartes aura	5	0.3197	0	23				13.043				unclassifiable
 H5N1 / Columba livia	5	0.3197	0	1				0.0				unclassifiable
@@ -1025,7 +1025,7 @@ H5N1 / Dromaius novaehollandiae	5	0.3197	0	2				0.0				unclassifiable
 H5N1 / Falco peregrinus	5	0.3197	1	7	100.0	20.655	100.0	14.286	-85.714	-97.432	1.845	unclassifiable
 H5N1 / Falco rusticolus	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Felis catus	5	0.3197	0	14				0.0				unclassifiable
-H5N1 / Gallus gallus	5	0.3197	7	90	14.286	2.568	51.313	7.778	-6.508	-43.746	7.359	unclassifiable
+H5N1 / Gallus gallus	5	0.3197	7	90	14.286	2.568	51.313	11.111	-3.175	-40.533	11.097	unclassifiable
 H5N1 / Gymnogyps californianus	5	0.3197	0	3				0.0				unclassifiable
 H5N1 / Haliaeetus leucocephalus	5	0.3197	0	31				0.0				unclassifiable
 H5N1 / Hirundo rustica	5	0.3197	0	1				100.0				unclassifiable
@@ -1043,7 +1043,7 @@ H5N1 / Leopardus geoffroyi	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Leptailurus serval	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Leucophaeus pipixcan	5	0.3197	0	1				100.0				unclassifiable
 H5N1 / Lophodytes cucullatus	5	0.3197	0	1				0.0				unclassifiable
-H5N1 / Lynx rufus	5	0.3197	0	1				100.0				unclassifiable
+H5N1 / Lynx rufus	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Mareca americana	5	0.3197	0	10				0.0				unclassifiable
 H5N1 / Mareca strepera	5	0.3197	0	5				40.0				unclassifiable
 H5N1 / Melanitta americana	5	0.3197	0	1				0.0				unclassifiable
@@ -1067,7 +1067,7 @@ H5N1 / Phalacrocorax auritus	5	0.3197	0	2				0.0				unclassifiable
 H5N1 / Phalacrocorax brasilianus	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Phoca vitulina	5	0.3197	0	2				0.0				unclassifiable
 H5N1 / Pica hudsonia	5	0.3197	0	6				0.0				unclassifiable
-H5N1 / Podiceps auritus	5	0.3197	0	2				0.0				unclassifiable
+H5N1 / Podiceps auritus	5	0.3197	0	2				50.0				unclassifiable
 H5N1 / Podiceps major	5	0.3197	0	1				0.0				unclassifiable
 H5N1 / Puma concolor	5	0.3197	0	2				0.0				unclassifiable
 H5N1 / Rynchops niger	5	0.3197	0	1				0.0				unclassifiable
@@ -1141,7 +1141,7 @@ H5N8 / Cygnus olor	5	0.3197	0	1				100.0				unclassifiable
 H5N8 / Falco peregrinus	5	0.3197	0	1				100.0				unclassifiable
 H5N8 / Fulica atra	5	0.3197	0	1				100.0				unclassifiable
 H5N8 / Galliformes	5	0.3197	0	1				100.0				unclassifiable
-H5N8 / Gallus gallus	5	0.3197	0	22				59.091				unclassifiable
+H5N8 / Gallus gallus	5	0.3197	0	22				54.545				unclassifiable
 H5N8 / Laridae	5	0.3197	0	1				0.0				unclassifiable
 H5N8 / Numididae	5	0.3197	0	1				100.0				unclassifiable
 H5N8 / Sibirionetta formosa	5	0.3197	0	5				100.0				unclassifiable
@@ -1267,7 +1267,7 @@ H7N9 / Anas cyanoptera	5	0.3197	0	1				100.0				unclassifiable
 H7N9 / Anas platyrhynchos	5	0.3197	0	1				100.0				unclassifiable
 H7N9 / Anatidae	5	0.3197	0	8				100.0				unclassifiable
 H7N9 / Columbidae	5	0.3197	0	2				50.0				unclassifiable
-H7N9 / Gallus gallus	5	0.3197	0	66				66.667				unclassifiable
+H7N9 / Gallus gallus	5	0.3197	0	66				72.727				unclassifiable
 H7N9 / Homo sapiens	5	0.3197	0	13				46.154				unclassifiable
 H7N9 / Numididae	5	0.3197	0	1				100.0				unclassifiable
 H7N9 / Spatula discors	5	0.3197	2	0	100.0	34.238	100.0					unclassifiable
@@ -1283,19 +1283,19 @@ H9N1 / Aves	5	0.3197	4	0	100.0	51.011	100.0					unclassifiable
 H9N2 / Anas	5	0.3197	0	1				0.0				unclassifiable
 H9N2 / Anas platyrhynchos	5	0.3197	0	3				100.0				unclassifiable
 H9N2 / Anas sp.	5	0.3197	0	1				0.0				unclassifiable
-H9N2 / Anatidae	5	0.3197	2	21	100.0	34.238	100.0	85.714	-14.286	-34.636	52.131	unclassifiable
+H9N2 / Anatidae	5	0.3197	2	21	100.0	34.238	100.0	52.381	-47.619	-67.63	20.91	unclassifiable
 H9N2 / Anser brachyrhynchus	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
 H9N2 / Arenaria interpres	5	0.3197	3	1	100.0	43.85	100.0	100.0	0.0	-79.345	56.15	unclassifiable
 H9N2 / Aves	5	0.3197	3	2	100.0	43.85	100.0	100.0	0.0	-65.762	56.15	unclassifiable
 H9N2 / Cairina moschata	5	0.3197	0	5				60.0				unclassifiable
 H9N2 / Columba	5	0.3197	0	2				50.0				unclassifiable
-H9N2 / Columbidae	5	0.3197	1	4	100.0	20.655	100.0	100.0	0.0	-48.989	79.345	unclassifiable
+H9N2 / Columbidae	5	0.3197	1	4	100.0	20.655	100.0	75.0	-25.0	-69.936	56.936	unclassifiable
 H9N2 / Coturnix	5	0.3197	0	1				0.0				unclassifiable
 H9N2 / Coturnix japonica	5	0.3197	0	1				0.0				unclassifiable
 H9N2 / Eupodotis senegalensis	5	0.3197	0	1				0.0				unclassifiable
 H9N2 / Francolinus pintadeanus	5	0.3197	0	1				100.0				unclassifiable
 H9N2 / Galliformes	5	0.3197	0	2				50.0				unclassifiable
-H9N2 / Gallus gallus	5	0.3197	13	247	84.615	57.765	95.674	62.348	-22.267	-34.94	5.204	unclassifiable
+H9N2 / Gallus gallus	5	0.3197	13	247	84.615	57.765	95.674	60.324	-24.291	-36.977	3.199	unclassifiable
 H9N2 / Homo sapiens	5	0.3197	0	1				100.0				unclassifiable
 H9N2 / Mareca strepera	5	0.3197	1	0	100.0	20.655	100.0					unclassifiable
 H9N2 / Meleagris	5	0.3197	0	1				0.0				unclassifiable
@@ -1317,7 +1317,7 @@ MIXED / Gallus gallus	5	0.3197	0	7				85.714				unclassifiable
 MIXED / Homo sapiens	5	0.3197	0	8				12.5				unclassifiable
 MIXED / Larus dominicanus	5	0.3197	0	1				100.0				unclassifiable
 MIXED / Sus scrofa	5	0.3197	0	6				50.0				unclassifiable
-ALL (unstratified)	1	0.9687	1005	11431	5.572	4.316	7.167	2.248	-3.324	-4.939	-2.035	deficit
+ALL (unstratified)	1	0.9687	1005	11431	5.672	4.403	7.278	2.222	-3.45	-5.076	-2.149	deficit
 H10N1 / Anas platyrhynchos	1	0.9687	0	1				0.0				unclassifiable
 H10N1 / Arenaria interpres	1	0.9687	0	4				0.0				unclassifiable
 H10N1 / Aves	1	0.9687	0	1				0.0				unclassifiable
@@ -1456,12 +1456,12 @@ H1N1 / Aves	1	0.9687	2	3	0.0	0.0	65.762	0.0	0.0	-65.762	56.15	unclassifiable
 H1N1 / Calidris canutus	1	0.9687	1	0	100.0	20.655	100.0					unclassifiable
 H1N1 / Emberiza spodocephala	1	0.9687	0	1				0.0				unclassifiable
 H1N1 / Felis catus	1	0.9687	0	1				0.0				unclassifiable
-H1N1 / Homo sapiens	1	0.9687	111	3072	8.108	4.324	14.695	0.684	-7.425	-14.015	-3.624	deficit
+H1N1 / Homo sapiens	1	0.9687	111	3072	9.009	4.967	15.793	0.684	-8.325	-15.114	-4.268	deficit
 H1N1 / Meleagris gallopavo	1	0.9687	0	1				0.0				unclassifiable
 H1N1 / Mustela lutreola	1	0.9687	0	1				0.0				unclassifiable
 H1N1 / Podiceps grisegena	1	0.9687	0	1				0.0				unclassifiable
 H1N1 / Spatula discors	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
-H1N1 / Sus scrofa	1	0.9687	63	325	0.0	0.0	5.747	17.846	17.846	10.967	22.377	excess
+H1N1 / Sus scrofa	1	0.9687	63	325	0.0	0.0	5.747	18.154	18.154	11.258	22.709	excess
 H1N1 / Sus scrofa scrofa	1	0.9687	0	1				0.0				unclassifiable
 H1N1 / Zalophus californianus	1	0.9687	0	1				0.0				unclassifiable
 H1N2 / Anatidae	1	0.9687	0	3				0.0				unclassifiable
@@ -1472,7 +1472,7 @@ H1N2 / Columba livia	1	0.9687	1	0	0.0	0.0	79.345					unclassifiable
 H1N2 / Gallus gallus	1	0.9687	0	1				0.0				unclassifiable
 H1N2 / Homo sapiens	1	0.9687	2	2	0.0	0.0	65.762	50.0	50.0	-27.257	90.547	unclassifiable
 H1N2 / Meleagris gallopavo	1	0.9687	0	2				100.0				unclassifiable
-H1N2 / Sus scrofa	1	0.9687	7	276	14.286	2.568	51.313	26.449	12.164	-25.18	25.108	unclassifiable
+H1N2 / Sus scrofa	1	0.9687	7	276	14.286	2.568	51.313	25.725	11.439	-25.898	24.369	unclassifiable
 H1N2v / Homo sapiens	1	0.9687	0	1				100.0				unclassifiable
 H1N3 / Anas platyrhynchos	1	0.9687	1	2	0.0	0.0	79.345	0.0	0.0	-79.345	65.762	unclassifiable
 H1N3 / Anatidae	1	0.9687	0	1				0.0				unclassifiable
@@ -1539,7 +1539,7 @@ H3N2 / Homo sapiens	1	0.9687	274	4545	11.314	8.086	15.612	0.682	-10.632	-14.934	
 H3N2 / Meleagris gallopavo	1	0.9687	0	1				0.0				unclassifiable
 H3N2 / Neogale vison	1	0.9687	0	2				0.0				unclassifiable
 H3N2 / Spatula discors	1	0.9687	2	2	0.0	0.0	65.762	0.0	0.0	-65.762	65.762	unclassifiable
-H3N2 / Sus scrofa	1	0.9687	33	261	18.182	8.611	34.388	22.989	4.807	-12.065	15.833	indistinguishable
+H3N2 / Sus scrofa	1	0.9687	33	261	18.182	8.611	34.388	22.605	4.424	-12.438	15.438	indistinguishable
 H3N2 / Sus scrofa scrofa	1	0.9687	0	8				0.0				unclassifiable
 H3N2v / Homo sapiens	1	0.9687	0	1				100.0				unclassifiable
 H3N3 / Aves	1	0.9687	2	0	0.0	0.0	65.762					unclassifiable
@@ -1713,7 +1713,7 @@ H5N1 / Mergus merganser	1	0.9687	0	1				0.0				unclassifiable
 H5N1 / Mirounga angustirostris	1	0.9687	0	9				0.0				unclassifiable
 H5N1 / Mirounga leonina	1	0.9687	0	1				0.0				unclassifiable
 H5N1 / Morus bassanus	1	0.9687	0	8				0.0				unclassifiable
-H5N1 / Mustela lutreola	1	0.9687	0	1				100.0				unclassifiable
+H5N1 / Mustela lutreola	1	0.9687	0	1				0.0				unclassifiable
 H5N1 / Numididae sp.	1	0.9687	0	1				0.0				unclassifiable
 H5N1 / Otaria byronia	1	0.9687	0	2				0.0				unclassifiable
 H5N1 / Panthera leo	1	0.9687	0	1				0.0				unclassifiable
