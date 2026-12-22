@@ -871,6 +871,35 @@ In order:
    measured call rate is 86.7% (81.6-90.5), plus 13.3% called on the annotation
    alone; by cut it is 65.8% absolute, 1.3% topological, 57.8% relative.
 
+   **Why the four land where they do (2026-12-22, from the panel run's tables,
+   supported conflicts only).** There is no single cause.
+
+   | genome | supported conflicts | pass absolute / topological / relative | what decides it |
+   | :--- | :--- | :--- | :--- |
+   | 2009 pandemic H1N1 (expected reassortant) | 1 | 0 / 0 / 0 | one shallow, broad conflict: depth 0.11, 133 neighbours |
+   | 2013 H7N9 (expected reassortant) | 18 | 0 / 0 / 0 | depth up to 1.9, but breadth 13-1,723, far over every gate |
+   | A/PR/8/1934 (expected not) | 17 | 0 / 0 / 1 | NA-PA at depth 6.1, breadth 7; the relative cut passes it |
+   | Gs/GD H5N1 1996 (expected not) | 25 | 7 / 0 / 5 | NA against PA, PB2, NS, NP at depth 4.3-6.2, small breadth |
+
+   - The two expected negatives are old genomes from sparsely sampled eras, and their
+     deepest conflicts are NA against PA at patristic depth about 6. That fits an
+     isolated early lineage sitting far from everything sampled later, which is what
+     the chronology reading predicts. It is not confirmed: the collection dates of
+     their neighbours were not checked.
+   - 2009 H1N1 is densely sampled and its reassortment predates 2009, so against
+     contemporaries it looks concordant. That is the inherited-versus-new distinction
+     of section 2.2, and a contemporaneous discordance screen cannot see it.
+   - 2013 H7N9 has real discordance and is rejected on breadth alone.
+   - PR8, H7N9 and 2009 H1N1 are called "Reassortant (High Confidence)" with no
+     discordant segment and all eight segments in one concordance group. That is the
+     connected-component absorption defect of section 10.2 step 6 (22.7% of calls
+     name a conflict yet no discordant segment), so the pipeline's own "called" says
+     little for them, and fixing the defect would change this readout.
+
+   The panel is therefore a poor instrument for these cuts, not evidence that the
+   cuts are wrong: two of the four genomes lie outside what a contemporaneous
+   discordance screen can see, and a third fails on breadth alone.
+
 3. **Choose the cut by recall against workload** is off the critical path. It has
    no instrument: the only labels to hand mark a sample as reassortant where a
    source assembly carried `mixed` as the genotype of at least one segment, which
