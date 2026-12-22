@@ -848,6 +848,29 @@ In order:
    reason the cut cannot yet be chosen: every threshold decision is uninformed
    without it. A cut that loses the known pandemic reassortants is disqualified
    whatever its workload.
+   **Panel readout (2026-12-22).** The 10% subset plus the 232 panel assemblies,
+   through the full pipeline (`data/results/_panel_run/`, gitignored). The four
+   scored RefSeq genomes:
+
+   | genome | expected | pipeline | absolute | topological | relative |
+   | :--- | :--- | :--- | :--- | :--- | :--- |
+   | 2009 pandemic H1N1 | reassortant | called | missed | missed | missed |
+   | 2013 H7N9 | reassortant | called | missed | missed | missed |
+   | A/PR/8/1934 | not | called | not | not | **called** |
+   | Gs/GD H5N1 progenitor | not | called | **called** | not | **called** |
+
+   Every screening cut misses both expected positives, so under the veto rule above
+   every cut is disqualified, and the pipeline's own status calls all four,
+   including both expected negatives. With two genomes per side the intervals are
+   wide (recall 0/2 is 0.0-65.8%), so this is a veto, not an estimate. A caution on
+   the instrument: the expectations in section 2.2 concern a *novel constellation
+   at the collection date*, a chronology test, while these cuts read discordance
+   without dating anything, so early genomes such as 1934 and 1996 may sit
+   discordant against later references for reasons unrelated to reassortment. That
+   is a hypothesis, not a finding. Among the 225 mixed-subtype co-infections the
+   measured call rate is 86.7% (81.6-90.5), plus 13.3% called on the annotation
+   alone; by cut it is 65.8% absolute, 1.3% topological, 57.8% relative.
+
 3. **Choose the cut by recall against workload** is off the critical path. It has
    no instrument: the only labels to hand mark a sample as reassortant where a
    source assembly carried `mixed` as the genotype of at least one segment, which
