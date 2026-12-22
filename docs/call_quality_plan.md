@@ -842,13 +842,21 @@ In order:
    second) and rerun. Tooling built 2026-12-22: `make_subset.py --include`,
    `config/validation_panel.tsv` (from `make_validation_panel.py`), and
    `panel_recall.py`. Only four RefSeq genomes have an expectation, so recall is a
-   veto on two positives, not an estimate; the mixed samples give a call rate,
-   never a recall. This is the recall instrument and the
+   veto on two positives, not an estimate, and is reported with a Wilson interval.
+   The mixed samples give a call rate, never a recall, and calls resting on the
+   `mixed_subtype_annotation` rule alone are reported apart from measured ones. This is the recall instrument and the
    reason the cut cannot yet be chosen: every threshold decision is uninformed
    without it. A cut that loses the known pandemic reassortants is disqualified
    whatever its workload.
-3. **Choose the cut by recall against workload** on that panel, replacing the
-   quantile matching used so far.
+3. **Choose the cut by recall against workload** is off the critical path. It has
+   no instrument: the only labels to hand mark a sample as reassortant where a
+   source assembly carried `mixed` as the genotype of at least one segment, which
+   is the same annotation proxy as the panel's 225 co-infections, of unknown bias
+   and low recall (0.0-1.3% of a stratum), and partly circular against the
+   classifier's own `mixed_subtype_annotation` rule. Importing it would give a
+   second call rate, not a recall. The step waits for a real positive set, and
+   until then the quantile-matched cuts stay a comparison device. No split rule is
+   written, because there is nothing yet to split.
 4. **Permutation control** for the false-positive rate of the screening metrics,
    which also covers the roughly 30% of the data the pre-2009 floor cannot reach
    (427 strata have no pre-2009 genome at all).

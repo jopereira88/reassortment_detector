@@ -12,7 +12,14 @@ false calls
     Of RefSeq genomes expected not to be, the share it calls.
 co-infection call rate
     Of mixed-subtype samples, the share it calls. A co-infection is not a
-    confirmed reassortant, so this is a rate and never a recall.
+    confirmed reassortant, so this is a rate and never a recall. The mixed
+    samples are also the very annotation the classifier calls on
+    (``mixed_subtype_annotation``), so the pipeline's own call on them is partly
+    circular: calls resting on that annotation alone are shown as a separate
+    column, and only the rest count as measured.
+
+Every fraction carries a 95% Wilson interval. With two expected positives the
+interval is wide, which is the honest statement of what the panel can say.
 
 The panel is tiny on the scored side (two expected positives, two expected
 negatives), so a recall here is a veto, not an estimate: a cut that misses a
@@ -40,9 +47,11 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from _intervals import normal_quantile, wilson_interval  # noqa: E402
 from year_window_screen import load_called_assemblies  # noqa: E402
 
 CALLED_STATUS = "Reassortant (High Confidence)"
+ANNOTATION_REASON = "mixed_subtype_annotation"
 
 
 def parse_cut(text: str) -> tuple[str, float, float, str, Path | None, str]:
@@ -105,6 +114,11 @@ def score(panel: pd.DataFrame, calls: dict[str, pd.Series]) -> pd.DataFrame:
             sel = called[mask.to_numpy()]
             present = sel.dropna()
             n_called = int(present.astype(bool).sum())
+            lo, hi = (
+                wilson_interval(n_called, len(present), normal_quantile(0.95))
+                if len(present)
+                else (float("nan"), float("nan"))
+            )
             rows.append(
                 {
                     "cut": label,
@@ -113,6 +127,8 @@ def score(panel: pd.DataFrame, calls: dict[str, pd.Series]) -> pd.DataFrame:
                     "in_run": len(present),
                     "called": n_called,
                     "fraction": round(n_called / len(present), 4) if len(present) else float("nan"),
+                    "ci95_lo_pct": round(lo, 1),
+                    "ci95_hi_pct": round(hi, 1),
                 }
             )
     return pd.DataFrame(rows)
@@ -165,8 +181,14 @@ def main() -> int:
     detail["status"] = detail["assembly"].map(run_calls["status"]).fillna("absent from run")
     calls: dict[str, pd.Series] = {}
     in_run = detail["assembly"].isin(run_calls.index)
-    pipeline = (detail["status"] == CALLED_STATUS).astype("boolean")
-    calls["pipeline status"] = pipeline.where(in_run, pd.NA)
+    reason = detail["assembly"].map(run_calls["reason"]).fillna("")
+    is_called = detail["status"] == CALLED_STATUS
+    by_annotation = is_called & (reason == ANNOTATION_REASON)
+    detail["reason"] = reason
+    calls["pipeline, measured"] = (
+        (is_called & ~by_annotation).astype("boolean").where(in_run, pd.NA)
+    )
+    calls["pipeline, annotation-derived"] = by_annotation.astype("boolean").where(in_run, pd.NA)
 
     for label, breadth, depth, column, table, breadth_column in args.cut:
         called, _ = load_called_assemblies(
