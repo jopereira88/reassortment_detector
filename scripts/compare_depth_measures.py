@@ -159,7 +159,10 @@ def main() -> int:
         # segment i's tip labelling.
         mapped: list[str] = []
         for neighbour in neighbour_tips_j:
-            for other in index_meta.tip_to_assemblies.get(seg_j, {}).get(neighbour, ()):
+            # Sorted: the first assembly with a segment-i tip wins, and set
+            # order varies with the process hash seed.
+            sharing = index_meta.tip_to_assemblies.get(seg_j, {}).get(neighbour, ())
+            for other in sorted(sharing):
                 mapped_tip = index_meta.assembly_to_tips.get(other, {}).get(seg_i)
                 if mapped_tip is not None:
                     mapped.append(mapped_tip)
