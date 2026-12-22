@@ -791,18 +791,52 @@ choice of cut that is more than a matched-stringency comparison.
 
 ### 10.5 Plan for 2026-12-22
 
-An H3-only rarefaction (n = 110 per draw, five windows, three seeds) is running
-detached, started the evening of 2026-12-21. It holds subtype fixed, which is the
-main confound the first rarefaction leaves open. Its results are in
-`data/results/rarefaction_H3/`: `BATCH_DONE` reads `exit 0` on success and the
-table is at the foot of `batch.log`. Resume with the launch line in
-`data/results/_commands/rarefaction_batch.txt` if it stopped early.
+The H3-only rarefaction (n = 110 per draw, five windows, three seeds) finished
+with exit 0 on the evening of 2026-12-21. It holds subtype fixed, which is the main
+confound the first rarefaction leaves open. Results are in
+`data/results/rarefaction_H3/` (gitignored, machine-local).
+
+**Result of the H3-only rarefaction (read 2026-12-22).** Call rate at matched
+n = 110, mean [min-max] over three seeds:
+
+| window | absolute cut | relative cuts | unrarefied (abs / rel) |
+| :--- | :--- | :--- | :--- |
+| 2000-2004 | 5.8 [5.5-6.4] | 1.5 [0.9-1.8] | 7.8 / 7.8 |
+| 2005-2009 | 44.5 [39.1-50.0] | 19.4 [16.4-20.9] | 42.4 / 37.2 |
+| 2010-2014 | 32.7 [30.0-35.5] | 19.1 [15.5-24.5] | 26.3 / 28.0 |
+| 2015-2019 | 6.4 [3.6-8.2] | 7.9 [6.4-10.0] | 7.6 / 22.7 |
+| 2020-2024 | 5.8 [4.5-7.3] | 16.7 [12.7-21.8] | 3.8 / 14.6 |
+
+- **The 2010-2014 peak is absent within H3.** With subtype fixed the maximum is
+  2005-2009, and 2010-2014 sits below it under the absolute cut (seed ranges
+  39.1-50.0 against 30.0-35.5, separated). That is consistent with the all-subtype
+  peak being partly composition (the HA mix of that window), but it does not prove
+  it: it shows only that H3 alone does not reproduce the peak.
+- **The flat 2015-2024 profile does not survive either, and the recovery depends
+  on the cut.** Under the absolute cut 2015-2019 and 2020-2024 are low (6.4 and
+  5.8) and indistinguishable from each other, so the recovery of 2020-2024 seen
+  across all subtypes (9.5% to 33.9%) is not reproduced within H3. Under the
+  relative cuts 2020-2024 (16.7 [12.7-21.8]) is above 2015-2019 (7.9 [6.4-10.0]),
+  seed ranges separated, and the end windows 2000-2004 against 2020-2024 are separated (1.5 to
+  16.7). The two cuts disagree about 2015-2024, which is the same disagreement as
+  before and not a new finding.
+- **The density signature stays only partly removed.** Median conflict breadth at
+  matched n runs 2-12 across windows, against 2-4 in the all-subtype run, so H3
+  windows with few genomes still carry broad conflict sets (2000-2004 median 12).
+- 2000-2004 is low (5.8 / 1.5) in H3 where it was 43 / 28 across subtypes, so the
+  early-window calls came mostly from other subtypes, or from H3 at a different
+  n; the two are not separated here.
+
+Limits: n = 110 against 240, so absolute levels are not comparable with the
+all-subtype table, and the relative cuts remain uncalibrated at this n. Three seeds
+give a crude range, and the windows' seed ranges are the only uncertainty shown.
+This weakens the case that 2010-2014 is a real peak and leaves open what drives
+the 2005-2009 H3 peak, which step 5 now has to explain.
 
 In order:
 
-1. **Read the H3 rarefaction** and record it here beside the all-subtype result.
-   The question is whether the flat 2015-2024 profile and the 2010-2014 peak
-   survive with subtype held fixed. If the peak vanishes, it was composition.
+1. ~~Read the H3 rarefaction and record it here beside the all-subtype result.~~
+   Done above.
 2. **Force-include the validation panel** (225 mixed-subtype and 7 RefSeq
    reassortants, lost to sampling) and rerun. This is the recall instrument and the
    reason the cut cannot yet be chosen: every threshold decision is uninformed
@@ -813,8 +847,9 @@ In order:
 4. **Permutation control** for the false-positive rate of the screening metrics,
    which also covers the roughly 30% of the data the pre-2009 floor cannot reach
    (427 strata have no pre-2009 genome at all).
-5. **Investigate the 2010-2014 peak**: stratify by HA subtype and host to separate
-   pandemic-aftermath reassortment from composition.
+5. **Investigate the peaks**: the all-subtype 2010-2014 peak and the H3-only
+   2005-2009 peak. Stratify by HA subtype and host to separate pandemic-aftermath
+   reassortment from composition.
 6. **Sensitivity of the relative metrics** to the neighbourhood size (ten tips) and
    to computing local diversity on the full centroid tree rather than the analysed
    set.
