@@ -1,0 +1,233 @@
+assembly	group	expected	note	ha_subtype	na_subtype	host	collection_date
+GCF_000851145.1	refseq			H9	N2	Homo sapiens	
+GCF_000864105.1	refseq	not_reassortant	Gs/GD H5N1 progenitor	H5	N1	Anatidae	1996
+GCF_000865085.1	refseq			H3	N2	Homo sapiens	2004-12-21
+GCF_000865725.1	refseq	not_reassortant	A/PR/8/1934	H1	N1	Homo sapiens	1934
+GCF_000866645.1	refseq			H2	N2	Homo sapiens	1968
+GCF_000928555.1	refseq	reassortant	2013 H7N9	H7	N9	Homo sapiens	2013-03-05
+GCF_001343785.1	refseq	reassortant	2009 pandemic H1N1	H1	N1	Homo sapiens	2009-04-09
+GCA_037917555.1	mixed					Meleagris gallopavo	1966-06-11
+GCA_037943995.1	mixed					Aves	1986-06-01
+GCA_038156495.1	mixed					Anas platyrhynchos	1986-10-30
+GCA_038158805.1	mixed					Anas rubripes	1990
+GCA_038159015.1	mixed					Anas platyrhynchos	1989-10-19
+GCA_038165205.1	mixed					Numididae	1994-11-07
+GCA_038165225.1	mixed					Anatidae	1994-11-18
+GCA_038172055.1	mixed					Anas platyrhynchos	1999
+GCA_038174075.1	mixed					Anas carolinensis	1999-10-23
+GCA_038196695.1	mixed					Homo sapiens	2002
+GCA_038203675.1	mixed					Anas platyrhynchos	2002-08-19
+GCA_038204155.1	mixed					Anas platyrhynchos	2002-09-17
+GCA_038204665.1	mixed					Anas rubripes	2002-08-28
+GCA_038260695.1	mixed					Anas platyrhynchos	2005-06-27
+GCA_038262445.1	mixed					Anas acuta	2005-08-11
+GCA_038262865.1	mixed					Anas platyrhynchos	2005-08-11
+GCA_038267765.1	mixed					Aythya collaris	2006
+GCA_038275155.1	mixed					Anas platyrhynchos	2006-08-08
+GCA_038275355.1	mixed					Anas platyrhynchos	2006-08-09
+GCA_038275795.1	mixed					Anas acuta	2006-08-12
+GCA_038276635.1	mixed					Anas acuta	2006-08-11
+GCA_038277325.1	mixed					Anas platyrhynchos	2006-08-19
+GCA_038278185.1	mixed					Anas platyrhynchos	2006-08-19
+GCA_038278915.1	mixed					Calidris ruficollis	2006-09-09
+GCA_038454045.1	mixed					Anas platyrhynchos	2007
+GCA_038454655.1	mixed					Anas platyrhynchos	2007
+GCA_038467835.1	mixed					Anas carolinensis	2007-09-02
+GCA_038468355.1	mixed					Spatula clypeata	2007-09-05
+GCA_038468465.1	mixed					Anas platyrhynchos	2007-09-02
+GCA_038468565.1	mixed					Anas platyrhynchos	2007-09-03
+GCA_038468595.1	mixed					Anas platyrhynchos	2007-09-07
+GCA_038468965.1	mixed					Spatula clypeata	2007-09-05
+GCA_038469315.1	mixed					Spatula discors	2007-09-15
+GCA_038469615.1	mixed					Spatula discors	2007-09-16
+GCA_038469695.1	mixed					Anas acuta	2007-09-17
+GCA_038493555.1	mixed					Anas carolinensis	2008-09-26
+GCA_038494645.1	mixed					Spatula clypeata	2008-09-26
+GCA_038495875.1	mixed					Mareca strepera	2008-10-18
+GCA_038496565.1	mixed					Anas platyrhynchos	2008-10-19
+GCA_038497025.1	mixed					Anas carolinensis	2008-10-25
+GCA_038501125.1	mixed					Anas carolinensis	2008-12-13
+GCA_038545565.1	mixed					Larus delawarensis	2009-07-20
+GCA_038547035.1	mixed					Anas platyrhynchos	2009-07-27
+GCA_038547635.1	mixed					Anas platyrhynchos	2009-07-29
+GCA_038560315.1	mixed					Spatula discors	2009-10-03
+GCA_038563755.1	mixed					Mareca americana	2009-10-25
+GCA_038572075.1	mixed					Anas platyrhynchos	2009-12-03
+GCA_038572545.1	mixed					Homo sapiens	2009-12-07
+GCA_038601805.1	mixed					Mareca americana	2010-11-27
+GCA_038624355.1	mixed					Sus scrofa	2011-10-05
+GCA_038662185.1	mixed					Sus scrofa	2012-12-12
+GCA_038697425.1	mixed					Sus scrofa	2013-08-31
+GCA_038700995.1	mixed					Sus scrofa	2013-09-26
+GCA_038705675.1	mixed					Gallus gallus	2013-12-12
+GCA_038706525.1	mixed					Gallus gallus	2013-12-12
+GCA_038706545.1	mixed					Gallus gallus	2013-12-12
+GCA_038708355.1	mixed					Gallus gallus	2013-12-22
+GCA_038710515.1	mixed					Sus scrofa	2014
+GCA_038711155.1	mixed					Sus scrofa	2014
+GCA_038711325.1	mixed					Sus scrofa	2014
+GCA_038711795.1	mixed					Anatidae	2014-01-01
+GCA_038712245.1	mixed					Sus scrofa	2014
+GCA_038712785.1	mixed					Gallus gallus	2014-01-01
+GCA_038712805.1	mixed					Gallus gallus	2014-01-01
+GCA_038776765.1	mixed					Sus scrofa	2015-03-25
+GCA_038777395.1	mixed					Sus scrofa	2015-03-23
+GCA_038783505.1	mixed					Sus scrofa	2015-06-11
+GCA_038784575.1	mixed					Sus scrofa	2015-07-02
+GCA_038784825.1	mixed					Sus scrofa	2015-07-09
+GCA_038814255.1	mixed					Gallus gallus	2016-02
+GCA_038815445.1	mixed					Gallus gallus	2016-02
+GCA_038824515.1	mixed					Sus scrofa	2016-02-25
+GCA_038824555.1	mixed					Sus scrofa	2016-02-25
+GCA_038826355.1	mixed					Sus scrofa	2016-02-25
+GCA_038859765.1	mixed					Anas platyrhynchos	2016-07-28
+GCA_038860445.1	mixed					Anas platyrhynchos	2016-08-02
+GCA_038861215.1	mixed					Anas platyrhynchos	2016-08-09
+GCA_038913195.1	mixed					Anatidae	2016-10-11
+GCA_038917945.1	mixed					Anatidae	2016-10-27
+GCA_038926165.1	mixed					Gallus gallus	2016-11-25
+GCA_038927245.1	mixed					Anatidae	2016-11-29
+GCA_038944305.1	mixed					Gallus gallus	2017-01-12
+GCA_038944325.1	mixed					Gallus gallus	2017-01-12
+GCA_038946395.1	mixed					Gallus gallus	2017-01-18
+GCA_038946415.1	mixed					Gallus gallus	2017-01-18
+GCA_038946645.1	mixed					Gallus gallus	2017-01-18
+GCA_038946665.1	mixed					Gallus gallus	2017-01-18
+GCA_038946685.1	mixed					Gallus gallus	2017-01-18
+GCA_038954745.1	mixed					Gallus gallus	2017-02-15
+GCA_038954765.1	mixed					Gallus gallus	2017-02-15
+GCA_038954775.1	mixed					Gallus gallus	2017-02-15
+GCA_038955255.1	mixed					Anatidae	2017-02-16
+GCA_038955335.1	mixed					Anatidae	2017-02-16
+GCA_038955395.1	mixed					Anatidae	2017-02-16
+GCA_038961005.1	mixed					Anas platyrhynchos	2017-03-11
+GCA_038961805.1	mixed					Anatidae	2017-03-18
+GCA_038967305.1	mixed					Coturnix	2017-04-19
+GCA_038967315.1	mixed					Anatidae	2017-04-21
+GCA_038967335.1	mixed					Anatidae	2017-04-21
+GCA_038967795.1	mixed					Anatidae	2017-04-21
+GCA_038969865.1	mixed					Arenaria interpres	2017-05-20
+GCA_038970985.1	mixed					Gallus gallus	2017-05-24
+GCA_038971625.1	mixed					Anatidae	2017-08-23
+GCA_038971645.1	mixed					Anatidae	2017-08-23
+GCA_038971665.1	mixed					Anatidae	2017-08-23
+GCA_038972785.1	mixed					Anas platyrhynchos	2017-08-12
+GCA_038972915.1	mixed					Gallus gallus	2017-08-29
+GCA_038972935.1	mixed					Gallus gallus	2017-08-29
+GCA_038972955.1	mixed					Gallus gallus	2017-08-29
+GCA_038972975.1	mixed					Gallus gallus	2017-08-29
+GCA_038974175.1	mixed					Gallus gallus	2017-09-03
+GCA_038975975.1	mixed					Anatidae	2017-08-23
+GCA_038975995.1	mixed					Anatidae	2017-08-23
+GCA_038976015.1	mixed					Anatidae	2017-08-23
+GCA_038977225.1	mixed					Gallus gallus	2017-08-29
+GCA_038977245.1	mixed					Gallus gallus	2017-08-29
+GCA_038977265.1	mixed					Gallus gallus	2017-08-29
+GCA_038977285.1	mixed					Gallus gallus	2017-08-29
+GCA_038978485.1	mixed					Gallus gallus	2017-09-03
+GCA_038985895.1	mixed					Coturnix	2017-10-19
+GCA_038987915.1	mixed					Anatidae	2017-10-29
+GCA_038988025.1	mixed					Gallus gallus	2017-10-29
+GCA_038989715.1	mixed					Anas	2017-11-28
+GCA_038994525.1	mixed					Anas	2017-11-28
+GCA_039003235.1	mixed					Anatidae	2017-12-27
+GCA_039009515.1	mixed					Homo sapiens	2017-05-26
+GCA_039009925.1	mixed					Gallus gallus	2017-05-25
+GCA_039009945.1	mixed					Anatidae	2017-05-25
+GCA_039009965.1	mixed					Anatidae	2017-05-25
+GCA_039009985.1	mixed					Gallus gallus	2017-05-25
+GCA_039013255.1	mixed					Gallus gallus	2017-06-04
+GCA_039013605.1	mixed					Anatidae	2017-06-22
+GCA_039013825.1	mixed					Gallus gallus	2017-06-22
+GCA_039014905.1	mixed					Gallus gallus	2017-06-22
+GCA_039015625.1	mixed					Gallus gallus	2017-07-02
+GCA_039015765.1	mixed					Anatidae	2017-07-02
+GCA_039016685.1	mixed					Gallus gallus	2017-07-02
+GCA_039016705.1	mixed					Gallus gallus	2017-07-02
+GCA_039017425.1	mixed					Gallus gallus	2017-07-19
+GCA_039017445.1	mixed					Gallus gallus	2017-07-19
+GCA_039017465.1	mixed					Gallus gallus	2017-07-19
+GCA_039017485.1	mixed					Gallus gallus	2017-07-19
+GCA_039018515.1	mixed					Gallus gallus	2017-07-19
+GCA_039018535.1	mixed					Gallus gallus	2017-07-19
+GCA_039018555.1	mixed					Gallus gallus	2017-07-19
+GCA_039018575.1	mixed					Gallus gallus	2017-07-19
+GCA_039021785.1	mixed					Anas platyrhynchos	2017-08-12
+GCA_039022045.1	mixed					Anas platyrhynchos	2017-08-12
+GCA_039022055.1	mixed					Anas platyrhynchos	2017-08-12
+GCA_039061475.1	mixed					Gallus gallus	2018-03-07
+GCA_039065565.1	mixed					Gallus gallus	2018-03-21
+GCA_039066355.1	mixed					Gallus gallus	2018-03-23
+GCA_039071165.1	mixed					Gallus gallus	2018-04-18
+GCA_039071725.1	mixed					Anatidae	2018-04-26
+GCA_039072245.1	mixed					Gallus gallus	2018-04-26
+GCA_039074245.1	mixed					Gallus gallus	2018-05-23
+GCA_039075105.1	mixed					Anatidae	2018-05-29
+GCA_039075785.1	mixed					Anatidae	2018-05-29
+GCA_039081025.1	mixed					Gallus gallus	2018-07-25
+GCA_039085835.1	mixed					Anatidae	2018-09-14
+GCA_039085885.1	mixed					Anatidae	2018-09-14
+GCA_039086625.1	mixed					Anatidae	2018-09-14
+GCA_039086635.1	mixed					Gallus gallus	2018-09-18
+GCA_039086645.1	mixed					Anatidae	2018-09-14
+GCA_039086795.1	mixed					Gallus gallus	2018-09-19
+GCA_039087155.1	mixed					Anatidae	2018-09-22
+GCA_039087195.1	mixed					Anatidae	2018-09-22
+GCA_039087265.1	mixed					Anatidae	2018-09-19
+GCA_039087305.1	mixed					Anatidae	2018-09-22
+GCA_039087575.1	mixed					Anatidae	2018-09-22
+GCA_039087595.1	mixed					Anatidae	2018-09-22
+GCA_039087615.1	mixed					Anatidae	2018-09-22
+GCA_039087635.1	mixed					Gallus gallus	2018-09-22
+GCA_039087705.1	mixed					Gallus gallus	2018-09-24
+GCA_039090575.1	mixed					Gallus gallus	2018-10-16
+GCA_039091065.1	mixed					Gallus gallus	2018-10-16
+GCA_039093115.1	mixed					Anatidae	2018-10-28
+GCA_039093745.1	mixed					Gallus gallus	2018-10-31
+GCA_039093755.1	mixed					Gallus gallus	2018-10-31
+GCA_039093775.1	mixed					Gallus gallus	2018-10-31
+GCA_039094035.1	mixed					Gallus gallus	2018-10-31
+GCA_039094045.1	mixed					Gallus gallus	2018-10-31
+GCA_039094125.1	mixed					Gallus gallus	2018-10-31
+GCA_039094205.1	mixed					Gallus gallus	2018-10-31
+GCA_039094355.1	mixed					Gallus gallus	2018-10-31
+GCA_039094365.1	mixed					Gallus gallus	2018-10-31
+GCA_039099615.1	mixed					Gallus gallus	2018-11-22
+GCA_039100755.1	mixed					Gallus gallus	2018-11-26
+GCA_039101185.1	mixed					Gallus gallus	2018-11-27
+GCA_039101195.1	mixed					Gallus gallus	2018-11-27
+GCA_039102475.1	mixed					Bucephala clangula	2018-11-30
+GCA_039108395.1	mixed					Gallus gallus	2018-12-18
+GCA_039109815.1	mixed					Gallus gallus	2018-12-22
+GCA_039110185.1	mixed					Anatidae	2018-12-24
+GCA_039110785.1	mixed					Gallus gallus	2018-12-26
+GCA_039111935.1	mixed					Anatidae	2018-12-28
+GCA_039124115.1	mixed					Gallus gallus	2019-01-26
+GCA_039124835.1	mixed					Gallus gallus	2019-01-26
+GCA_039168995.1	mixed					Sus scrofa	2019-06-26
+GCA_039207095.1	mixed					Sus scrofa	2020-01-25
+GCA_039213085.1	mixed					Anas	2020-02-18
+GCA_039221725.1	mixed					Sus scrofa	2020-07-09
+GCA_039221835.1	mixed					Sus scrofa	2020-07-08
+GCA_039221895.1	mixed					Sus scrofa	2020-07-08
+GCA_039221925.1	mixed					Sus scrofa	2020-07-10
+GCA_039222095.1	mixed					Sus scrofa	2020-07-09
+GCA_039222105.1	mixed					Sus scrofa	2020-07-10
+GCA_039222145.1	mixed					Sus scrofa	2020-07-10
+GCA_039222185.1	mixed					Sus scrofa	2020-07-10
+GCA_039222245.1	mixed					Sus scrofa	2020-07-10
+GCA_039222285.1	mixed					Sus scrofa	2020-07-10
+GCA_039222355.1	mixed					Sus scrofa	2020-07-09
+GCA_039222425.1	mixed					Sus scrofa	2020-07-10
+GCA_039222555.1	mixed					Sus scrofa	2020-07-10
+GCA_039222575.1	mixed					Sus scrofa	2020-07-10
+GCA_039222725.1	mixed					Sus scrofa	2020-07-16
+GCA_039222775.1	mixed					Sus scrofa	2020-07-10
+GCA_039222795.1	mixed					Sus scrofa	2020-07-10
+GCA_039222805.1	mixed					Sus scrofa	2020-07-18
+GCA_039222815.1	mixed					Sus scrofa	2020-07-10
+GCA_039222855.1	mixed					Sus scrofa	2020-07-10
+GCA_039223035.1	mixed					Sus scrofa	2020-07-10
+GCA_039223085.1	mixed					Sus scrofa	2020-07-10
+GCA_039223175.1	mixed					Sus scrofa	2020-07-10
+GCA_039229325.1	mixed					Sus scrofa	2021-01-23

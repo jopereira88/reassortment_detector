@@ -837,8 +837,13 @@ In order:
 
 1. ~~Read the H3 rarefaction and record it here beside the all-subtype result.~~
    Done above.
-2. **Force-include the validation panel** (225 mixed-subtype and 7 RefSeq
-   reassortants, lost to sampling) and rerun. This is the recall instrument and the
+2. **Force-include the validation panel** (225 mixed-subtype co-infections and 7
+   RefSeq genomes; the 10% subset holds 21 of the first by chance and none of the
+   second) and rerun. Tooling built 2026-12-22: `make_subset.py --include`,
+   `config/validation_panel.tsv` (from `make_validation_panel.py`), and
+   `panel_recall.py`. Only four RefSeq genomes have an expectation, so recall is a
+   veto on two positives, not an estimate; the mixed samples give a call rate,
+   never a recall. This is the recall instrument and the
    reason the cut cannot yet be chosen: every threshold decision is uninformed
    without it. A cut that loses the known pandemic reassortants is disqualified
    whatever its workload.
