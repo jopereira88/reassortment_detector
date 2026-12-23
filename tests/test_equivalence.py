@@ -674,3 +674,50 @@ def test_parallel_reporting_matches_serial(tmp_path: Path) -> None:
         assert (
             serial_rec.newick_path.read_text() == parallel_rec.newick_path.read_text()
         )
+
+
+def test_permutation_control_is_unchanged_by_worker_count() -> None:
+    """Verify dispatching the control's pairs across workers changes nothing.
+
+    The permutation control dispatches one task per segment pair. Pairs are
+    independent and the permuted index is built once before the pool is forked,
+    so several workers must reproduce the serial result exactly.
+    """
+    from reassortment_detector.core.controls import run_permutation_control
+    from tests.test_controls import (  # noqa: PLC0415
+        NWK_A,
+        NWK_B,
+        _config,
+        _multi_metadata,
+        _segment_trees,
+    )
+
+    trees = {
+        "MP": _segment_trees("MP", [NWK_A] * 10 + [NWK_B] * 10),
+        "NS": _segment_trees("NS", [NWK_B] * 20),
+        "HA": _segment_trees("HA", [NWK_A] * 20),
+    }
+    metadata = _multi_metadata(segments=("MP", "NS", "HA"))
+
+    serial = run_permutation_control(
+        segment="MP",
+        segment_trees=trees,
+        metadata_index=metadata,
+        phylogeny_config=_config(),
+        seed=4,
+        jobs=1,
+    )
+    parallel = run_permutation_control(
+        segment="MP",
+        segment_trees=trees,
+        metadata_index=metadata,
+        phylogeny_config=_config(),
+        seed=4,
+        jobs=2,
+    )
+
+    assert serial.pairs == parallel.pairs
+    assert serial.diagnostics == parallel.diagnostics
+    assert serial.screening_results == parallel.screening_results
+    assert serial.conflicts == parallel.conflicts
+    assert serial.fpr_table.equals(parallel.fpr_table)

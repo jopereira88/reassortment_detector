@@ -190,6 +190,57 @@ python -m reassortment_detector.cli \
 
 Expect **0 conflicts at every threshold**.
 
+### 9. The permutation control
+
+The only control that can exercise the screening metrics: one segment's
+assembly-to-tip mapping is shuffled while every other segment keeps its true
+mapping. The shuffle stays inside a stratum (collection window x HA subtype),
+which keeps it to pairings the sampling could actually have produced;
+`--permute-global` lifts that at the cost of a looser comparison.
+
+**It is not a false-positive control, despite the output names.** Giving an
+assembly another strain's tip while leaving its other six segments alone makes
+it a chimera, which is the very thing the pipeline detects, so a conflict
+reported on it is a correct call. The measured rates (72-94%, depending on
+segment and support threshold) are sensitivity to one fully swapped segment.
+What the run is actually for is the scrambled-pairing reference distribution of
+the screening metrics. See `docs/results_2026-12-23/README.md` and
+`docs/call_quality_plan.md` section 10.5, step 4.
+
+```bash
+python -m reassortment_detector.cli \
+  -m data/subsets/members_10pct.tsv -o data/results/permutation_control \
+  -s HA=data/raw/trees/HA.contree,data/raw/trees/HA.ufboot \
+  -s MP=data/raw/trees/MP.contree,data/raw/trees/MP.ufboot \
+  -s NA=data/raw/trees/NA.contree,data/raw/trees/NA.ufboot \
+  -s NP=data/raw/trees/NP.contree,data/raw/trees/NP.ufboot \
+  -s NS=data/raw/trees/NS.treefile,data/raw/trees/NS.ufboot \
+  -s PA=data/raw/trees/PA.contree,data/raw/trees/PA.ufboot \
+  -s PB1=data/raw/trees/PB1.contree,data/raw/trees/PB1.ufboot \
+  -s PB2=data/raw/trees/PB2.contree,data/raw/trees/PB2.ufboot \
+  -c config/default_config.yaml -p standard_95 -j 4 --no-progress \
+  --permute-segment NS --permute-segment MP \
+  --permute-seed 20251215 --permute-seed 20251216 --permute-seed 20251217
+```
+
+Equivalently, `scripts/regenerate_results.sh --permutation`. Only the pairs
+containing a permuted segment are evaluated — the other 21 are untouched real
+data, not null observations — and the trees are loaded once for every segment
+and seed, which is why the segments and seeds are repeatable flags rather than
+separate invocations.
+
+**Budget hours, not minutes.** Shuffling destroys the tip sharing that
+unit-class collapsing depends on, so a permuted pair costs roughly an order of
+magnitude more than a real one (35+ minutes of single-core CPU against about
+1.3); six runs took 6h47m on four cores. Four outputs:
+`permutation_fpr.tsv` (call rate by support threshold — read the caveat above
+before reading the column name), `permutation_null_quantiles.tsv` (the
+screening metrics under the shuffle, the output to use),
+`permutation_diagnostics.tsv` (how much the shuffle actually moved — a control
+that cannot move proves nothing), and
+one `permutation_null_<SEGMENT>_seed<SEED>.tsv` per run holding every
+per-assembly observation, tens of megabytes each.
+
 ## Data you must supply
 
 Not in git: `.gitignore` excludes `data/raw/*`, `data/results/*` and
@@ -358,6 +409,9 @@ reassortment-detector \
 | `--skip-subtrees` | Disable pruned Newick subtree export. |
 | `--context-k` | Nearest context tips retained per segment in pruned subtrees (default: `10`). |
 | `--include-candidates` | Also export pruned subtrees for `Candidate / Inconclusive` assemblies. |
+| `--permute-segment` | Run the permutation null control on this segment instead of the pipeline: its assembly-to-tip mapping is shuffled within strata while every other segment keeps its true mapping (repeatable). |
+| `--permute-seed` | Seed for `--permute-segment` (repeatable; default: `20251215`). |
+| `--permute-global` | Shuffle across the whole set rather than within strata. Looser, and any threshold read off it is lax. |
 | `-j`, `--jobs` | Worker processes for the parallel stages; `0` = all CPUs, negative = leave that many free (default: `1`). |
 | `--progress` / `--no-progress` | Force progress bars on or off (default: on when `stderr` is a terminal). |
 | `-v`, `--verbose` | Enable debug logging. |

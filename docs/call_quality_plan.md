@@ -271,6 +271,16 @@ which is the real case. It also cannot test screening at all — identical
 consensus trees give identical distances, so screening would admit nothing.
 The permutation control remains necessary and is now the binding one.
 
+**Retracted 2026-12-23.** The permutation control was run (§10.5 step 4) and
+is not a null for the false-positive rate: a within-stratum shuffle gives an
+assembly another strain's tip, which under §2's definition *is* the
+discordance being detected, so its 72-94% call rate measures sensitivity, not
+specificity. No threshold repairs this, because the control constructs the
+condition rather than withholding it. The self-against-self control above is
+therefore the only statistical null this project has, and its zero stands as
+the whole answer. What the permutation does give is the scrambled-pairing
+reference distribution for the screening metrics, recorded in §10.5 step 4.
+
 ---
 
 ## 4. Step 2 — Screening metrics
@@ -475,7 +485,7 @@ Before anything merges to `main`:
 | :--- | :--- | :--- | :--- |
 | 1 | §7 defect fixes (5a, 5b) | none — merge to `main` | done 2026-12-16 |
 | 2 | §2 classification baseline | none — definition only | decided 2026-12-16 |
-| 3 | §3 null controls | needs §2 | self-against-self done 2026-12-16; permutation outstanding |
+| 3 | §3 null controls | needs §2 | **both done**: self-against-self 2026-12-16 (FPR 0 at every threshold); permutation 2026-12-23, and §10.5 step 4 records why it is not an FPR control |
 | 4 | §2 clade assignment and constellations | needs §2, §3 | redirected — see §10 |
 | 5 | §4 screening metrics | needs §3 | |
 | 6 | §5 support statistic | needs §3 | |
@@ -542,7 +552,7 @@ in particular are small.
 | # | Step | Gate | Why here |
 | :--- | :--- | :--- | :--- |
 | 1 | Per-stratum floor calibration | needs §10.1 | **measured 2026-12-21, see §10.3** |
-| 2 | Permutation control | none | the only null that binds the screening metrics |
+| 2 | Permutation control | none | **measured 2026-12-23, see §10.5 step 4** — not an FPR null; it yields the scrambled-pairing reference for the screening metrics |
 | 3 | Force-include the validation panel | none | 225 mixed + 7 RefSeq, currently lost to sampling |
 | 4 | Left-edge policy | needs step 1 | too small a prior population must be unclassifiable |
 | 5 | Shallow-and-narrow threshold | needs step 1 | intra-subtype reassortment sits in the discarded quadrant |
@@ -912,6 +922,107 @@ In order:
 4. **Permutation control** for the false-positive rate of the screening metrics,
    which also covers the roughly 30% of the data the pre-2009 floor cannot reach
    (427 strata have no pre-2009 genome at all).
+   **Design settled 2026-12-23** (user decision on each point), implemented in
+   `core/controls.py` behind `--permute-segment`:
+
+   | decision | choice | why |
+   | :--- | :--- | :--- |
+   | shuffle scope | within stratum (collection window x HA subtype) | A global shuffle admits pairings no sampling could produce, such as a 1934 genome against a 2020 tip. The discordance that follows is an artefact of the sampling era, it inflates the null, and any threshold read off it is correspondingly lax. The within-stratum null is the conservative one. |
+   | segments permuted | NS and MP | The two the self-against-self control already used, so the controls are comparable, and they bracket tip structure: NS resolves 1,373 unit classes where MP resolves 34 in the same window. |
+   | seeds | 3 per segment | One permutation already yields about 87,000 screening observations, so the within-run distribution is dense; the seeds guard against one unlucky shuffle. Three matches the rarefaction convention in section 10.4. |
+   | pairs evaluated | the 7 containing the permuted segment | The other 21 pairs are untouched real data. They are not null observations and counting them would dilute the rate. |
+
+   Screening is **not** bypassed, unlike the self-against-self control: the two
+   compared trees stay genuinely different, so the distances differ and the
+   screening metrics finally have something to measure. Split confirmation is
+   then restricted to what screening flagged, exactly as production restricts
+   it, so the conflicts reported are the false positives of the pipeline as it
+   actually runs, while the unfiltered screening observations are kept for the
+   threshold calibration of section 4 step 2c.
+
+   **The null is an order of magnitude more expensive than the real data**, which
+   is a property of the design and not a defect. Unit-class collapsing is what
+   makes the pipeline fast, and it works by grouping assemblies that share a tip
+   in *both* compared segments; shuffling one segment's mapping destroys exactly
+   that sharing, so the class count rises and every split mask widens. A
+   permuted pair measured 35+ minutes of single-core CPU against about 1.3
+   minutes for a real one. The control therefore dispatches one worker per pair
+   rather than calling the stage functions pair by pair, which is what put the
+   cores to work: a star of pairs around one segment gives each stage call a
+   single task and leaves every worker but one idle.
+
+   Validation, as section 3 requires of any null: `tests/test_controls.py` holds
+   a positive control (a shuffle across two incompatible topologies must report
+   conflict), pins the shuffle as seed-deterministic and confined to its
+   stratum, and checks that the tip multiset survives it; the run refuses to
+   proceed if it does not. `tests/test_equivalence.py` pins the worker count as
+   result-neutral. The diagnostics table reports how many assemblies actually
+   moved, because a stratum of one cannot move and a null that cannot move is
+   indistinguishable from a null that moves and finds nothing.
+
+   #### Result: the permutation does not measure a false-positive rate (measured 2026-12-23)
+
+   Six runs, 10% subset, `standard_95`, 12,436 assemblies, 7 pairs each,
+   about 87,000 screening observations per run, roughly 55 minutes per run and
+   6h47m in total on four cores. The shuffle moved 71.0-79.1% of assemblies
+   (75 of 86 strata movable; the other 11 hold a single assembly and cannot
+   move), and the tip multiset survived every run.
+
+   | segment | ufboot 70 | 95 | 100 | mean displaced |
+   | :--- | ---: | ---: | ---: | ---: |
+   | NS | 93.4% | 88.0% | 76.5% | 78.9% |
+   | MP | 83.4% | 82.4% | 71.5% | 71.2% |
+
+   Per-seed spread is under 2.3 points everywhere, so three seeds were enough.
+   406,175 conflicts in total. Screening admitted **100.00% of observations in
+   every one of the six runs**.
+
+   **These are not false positives.** Section 2 defines a reassortant as an
+   assembly whose segments carry discordant histories. A within-stratum
+   permutation gives an assembly another strain's NS tip while leaving its
+   other six segments alone, which *is* that discordance: the permuted
+   assembly is a chimera by construction. The pipeline reporting it is
+   therefore behaving correctly, and the table above measures **sensitivity to
+   one fully swapped segment**, not specificity. Its complement is a false-
+   negative rate: at full support the pipeline misses 23.5% (NS) and 28.5%
+   (MP) of assemblies whose segment was swapped outright.
+
+   This retires the claim at the end of section 3 that the permutation control
+   "remains necessary and is now the binding one". It is not a null for the
+   false-positive rate and cannot be made into one by any threshold, because
+   the thing it constructs is the condition being detected. The only null that
+   holds the detected quantity fixed is the self-against-self control, which
+   measured zero at every threshold. Section 3's own conclusion stands
+   unamended and is now the whole of it: **the false positives this project
+   set out to remove are definitional, not statistical.** There is no
+   statistical control left to run.
+
+   **What the six runs do deliver** is the reference distribution section 4
+   step 2c asked for — the scrambled-pairing distribution against which a
+   screening cut is placed, which is the *alternative*, not the null. Against
+   the real 10% run on the same 7 pairs:
+
+   | metric | real p25 / p50 / p75 | scrambled p25 / p50 / p75 |
+   | :--- | ---: | ---: |
+   | `knn_overlap`, NS pairs | 0.090 / 0.302 / 0.612 | 0.003 / 0.034 / 0.115 |
+   | `knn_overlap`, MP pairs | 0.081 / 0.273 / 0.611 | 0.004 / 0.042 / 0.130 |
+   | `spearman_rho`, NS pairs | 0.322 / 0.686 / 0.819 | 0.158 / 0.544 / 0.686 |
+   | `spearman_rho`, MP pairs | 0.428 / 0.710 / 0.858 | 0.254 / 0.600 / 0.722 |
+
+   `knn_overlap` separates the two by five- to nine-fold at the median and is
+   the discriminating metric; `spearman_rho` overlaps heavily and is not.
+   **The operating point throws that separation away**: `standard_95` admits
+   100.00% of the scrambled observations against 91.67% (NS) and 90.07% (MP)
+   of the real ones, a nine-point margin on a metric whose quartiles are a
+   factor of five apart. The screening stage as configured is very nearly a
+   pass-through, which is why section 2.1's call rate is set by split
+   confirmation alone. A cut drawn at the scrambled p95 of `knn_overlap`
+   (0.31-0.37) would be the first screening cut in this project with a
+   measured reference behind it. That is a section 4 decision, not taken here.
+
+   The tables in `docs/results_2026-12-23/` are the three summaries. The six
+   per-assembly null tables are about 6.9 MB each and stay machine-local;
+   `scripts/regenerate_results.sh --permutation` is their record.
 5. **Investigate the peaks**: the all-subtype 2010-2014 peak and the H3-only
    2005-2009 peak. Stratify by HA subtype and host to separate pandemic-aftermath
    reassortment from composition.

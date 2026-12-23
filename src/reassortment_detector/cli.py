@@ -8,6 +8,8 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+import pandas as pd
+
 from reassortment_detector.config import (
     MetadataConfig,
     PhylogenyConfig,
@@ -23,8 +25,16 @@ from reassortment_detector.core.classifier import (
     STATUS_REASSORTANT,
     classify_all_assemblies,
 )
-from reassortment_detector.core.controls import run_self_against_self_control
-from reassortment_detector.core.distances import run_dual_metric_screening
+from reassortment_detector.core.controls import (
+    assembly_strata,
+    permutation_null_quantiles,
+    run_permutation_control,
+    run_self_against_self_control,
+)
+from reassortment_detector.core.distances import (
+    compute_patristic_matrix,
+    run_dual_metric_screening,
+)
 from reassortment_detector.core.splits import confirm_bootstrap_splits
 from reassortment_detector.core.windows import select_target_assemblies
 from reassortment_detector.io.metadata import MetadataIndex, load_metadata
@@ -125,6 +135,45 @@ def build_parser() -> argparse.ArgumentParser:
             "halves treated as two pseudo-segments. Both describe the same "
             "history, so every conflict reported is a false positive and the "
             "output is an empirical error rate by support threshold."
+        ),
+    )
+    parser.add_argument(
+        "--permute-segment",
+        type=str,
+        action="append",
+        default=None,
+        metavar="SEGMENT",
+        help=(
+            "Run the permutation null control on SEGMENT instead of the normal "
+            "pipeline: its assembly-to-tip mapping is shuffled within strata "
+            "(collection window x HA subtype) while every other segment keeps "
+            "its true mapping, so every discordance reported between SEGMENT "
+            "and another is a false positive. Repeatable; the trees are loaded "
+            "once for all of them. Unlike --control-segment this leaves the two "
+            "compared trees different, so it also measures the screening "
+            "metrics."
+        ),
+    )
+    parser.add_argument(
+        "--permute-seed",
+        type=int,
+        action="append",
+        default=None,
+        metavar="SEED",
+        help=(
+            "Seed for --permute-segment (repeatable; default: 20251215). Each "
+            "seed is an independent shuffle of every permuted segment, which is "
+            "what gives the null a range rather than a single draw."
+        ),
+    )
+    parser.add_argument(
+        "--permute-global",
+        action="store_true",
+        help=(
+            "Shuffle across the whole analysed set rather than within strata. "
+            "Looser: it admits pairings no sampling could produce, such as a "
+            "1934 genome against a 2020 tip, so the null it gives is easier to "
+            "beat and any threshold read off it is correspondingly lax."
         ),
     )
     parser.add_argument(
@@ -331,6 +380,9 @@ def run_pipeline(
     jobs: int = 1,
     progress: bool | None = None,
     control_segment: str | None = None,
+    permute_segments: Sequence[str] | None = None,
+    permute_seeds: Sequence[int] | None = None,
+    permute_global: bool = False,
     since: int | None = None,
     until: int | None = None,
 ) -> dict[str, object]:
@@ -365,6 +417,14 @@ def run_pipeline(
     control_segment : str or None, optional
         Run the self-against-self null control on this segment instead of the
         normal pipeline.
+    permute_segments : Sequence[str] or None, optional
+        Run the permutation null control on these segments instead of the
+        normal pipeline, loading the trees once for all of them.
+    permute_seeds : Sequence[int] or None, optional
+        Seeds for the permutation control; each is an independent shuffle of
+        every permuted segment. Defaults to a single seed.
+    permute_global : bool, optional
+        Shuffle across the whole set rather than within strata.
     since : int or None, optional
         Earliest collection year to classify, inclusive.
     until : int or None, optional
@@ -432,6 +492,25 @@ def run_pipeline(
             until if until is not None else "present",
             len(target_assemblies),
             len(metadata_index.assemblies),
+        )
+
+    if permute_segments:
+        if since is not None or until is not None:
+            LOGGER.warning(
+                "--since/--until do not restrict the permutation control; the "
+                "shuffle covers every assembly mapping the permuted segment"
+            )
+        return _run_permutation_control(
+            segments=permute_segments,
+            seeds=permute_seeds or (20251215,),
+            segment_trees=segment_trees,
+            metadata_index=metadata_index,
+            phylogeny_config=pipeline_cfg.phylogeny,
+            screening_config=pipeline_cfg.screening,
+            output_dir=output_dir,
+            global_shuffle=permute_global,
+            jobs=n_jobs,
+            progress=show_progress,
         )
 
     if control_segment is not None:
@@ -620,6 +699,182 @@ def _run_null_control(
     }
 
 
+def _run_permutation_control(
+    segments: Sequence[str],
+    seeds: Sequence[int],
+    segment_trees: dict[str, SegmentTrees],
+    metadata_index: MetadataIndex,
+    phylogeny_config: PhylogenyConfig,
+    screening_config: ScreeningConfig,
+    output_dir: Path,
+    global_shuffle: bool,
+    jobs: int,
+    progress: bool,
+) -> dict[str, object]:
+    """Run the permutation control over each segment and seed, and write it out.
+
+    Three tables, because the run answers three separate questions: whether the
+    pipeline fabricates calls (``permutation_fpr.tsv``), what the screening
+    metrics look like when the pairing is destroyed
+    (``permutation_null_quantiles.tsv``, the input to section 4 step 2c), and
+    whether the shuffle moved the data at all
+    (``permutation_diagnostics.tsv``). The per-assembly null observations go to
+    one table per run so a later calibration need not rerun anything.
+
+    Parameters
+    ----------
+    segments : Sequence[str]
+        Segments whose mapping is shuffled, one run each.
+    seeds : Sequence[int]
+        Seeds, one run per segment and seed.
+    segment_trees : dict[str, SegmentTrees]
+        Loaded trees for every segment.
+    metadata_index : MetadataIndex
+        Indexed metadata, left unmodified.
+    phylogeny_config : PhylogenyConfig
+        Active stringency profile.
+    screening_config : ScreeningConfig
+        Screening thresholds.
+    output_dir : Path
+        Destination directory for the control tables.
+    global_shuffle : bool
+        Shuffle across the whole set rather than within strata.
+    jobs : int
+        Worker processes for the screening and split stages.
+    progress : bool
+        Whether to render progress bars.
+
+    Returns
+    -------
+    dict[str, object]
+        Summary containing the written paths and the measured false-positive
+        counts per run.
+    """
+    output_dir.mkdir(parents=True, exist_ok=True)
+    strata: dict[str, str] | None
+    if global_shuffle:
+        strata = {assembly: "ALL" for assembly in metadata_index.assemblies}
+        LOGGER.warning(
+            "Shuffling globally: the null will include pairings no sampling "
+            "could produce, so thresholds read off it are lax"
+        )
+    else:
+        strata = assembly_strata(metadata_index)
+        LOGGER.info(
+            "Permutation strata: %d distinct collection-window x HA-subtype "
+            "labels over %d assemblies",
+            len(set(strata.values())),
+            len(strata),
+        )
+
+    # Tip-space patristic matrices depend on the trees alone, never on the
+    # mapping, so one set serves every segment and seed.
+    segment_matrices = {
+        segment: compute_patristic_matrix(trees)
+        for segment, trees in sorted(segment_trees.items())
+    }
+
+    fpr_rows: list[pd.DataFrame] = []
+    quantile_rows: list[pd.DataFrame] = []
+    diagnostics_rows: list[dict[str, object]] = []
+    null_tables: list[Path] = []
+    total_false_positives = 0
+
+    for segment in segments:
+        for seed in seeds:
+            result = run_permutation_control(
+                segment=segment,
+                segment_trees=segment_trees,
+                metadata_index=metadata_index,
+                phylogeny_config=phylogeny_config,
+                screening_config=screening_config,
+                seed=seed,
+                strata=strata,
+                segment_matrices=segment_matrices,
+                jobs=jobs,
+                progress=progress,
+            )
+
+            table = result.fpr_table.copy()
+            table.insert(0, "seed", result.seed)
+            table.insert(0, "segment", result.segment)
+            fpr_rows.append(table)
+            quantile_rows.append(permutation_null_quantiles(result))
+
+            diag = result.diagnostics
+            diagnostics_rows.append(
+                {
+                    "segment": diag.segment,
+                    "seed": diag.seed,
+                    "shuffle": "global" if global_shuffle else "within_stratum",
+                    "pairs": len(result.pairs),
+                    "n_assemblies": diag.n_assemblies,
+                    "n_strata": diag.n_strata,
+                    "n_movable_strata": diag.n_movable_strata,
+                    "n_displaced": diag.n_displaced,
+                    "displaced_fraction": diag.displaced_fraction,
+                    "n_screening_observations": len(result.screening_results),
+                    "n_candidates": result.n_candidates,
+                    "n_conflicts": len(result.conflicts),
+                }
+            )
+
+            null_table = output_dir / f"permutation_null_{segment}_seed{seed}.tsv"
+            pd.DataFrame(
+                [
+                    {
+                        "assembly": r.assembly,
+                        "segment_i": r.segment_i,
+                        "segment_j": r.segment_j,
+                        "knn_overlap": r.knn_overlap,
+                        "spearman_rho": r.spearman_rho,
+                        "patristic_divergence": r.patristic_divergence,
+                        "is_candidate": r.is_candidate,
+                    }
+                    for r in result.screening_results
+                ]
+            ).to_csv(null_table, sep="\t", index=False)
+            null_tables.append(null_table)
+
+            total_false_positives += len(result.conflicts)
+            LOGGER.info(
+                "Permutation control %s seed %d: %d screening observations, "
+                "%d assemblies flagged, %d conflicts reported (all false positives)",
+                segment,
+                seed,
+                len(result.screening_results),
+                result.n_candidates,
+                len(result.conflicts),
+            )
+
+    fpr_path = output_dir / "permutation_fpr.tsv"
+    quantiles_path = output_dir / "permutation_null_quantiles.tsv"
+    diagnostics_path = output_dir / "permutation_diagnostics.tsv"
+    pd.concat(fpr_rows, ignore_index=True).to_csv(fpr_path, sep="\t", index=False)
+    pd.concat(quantile_rows, ignore_index=True).to_csv(
+        quantiles_path, sep="\t", index=False
+    )
+    pd.DataFrame(diagnostics_rows).to_csv(diagnostics_path, sep="\t", index=False)
+
+    LOGGER.info(
+        "Permutation control complete: %d runs, %d false positives in total; "
+        "tables in %s",
+        len(diagnostics_rows),
+        total_false_positives,
+        output_dir,
+    )
+
+    return {
+        "permutation_segments": tuple(segments),
+        "permutation_seeds": tuple(seeds),
+        "fpr_table": fpr_path,
+        "quantiles_table": quantiles_path,
+        "diagnostics_table": diagnostics_path,
+        "null_tables": tuple(null_tables),
+        "false_positive_count": total_false_positives,
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for ``reassortment-detector``.
 
@@ -658,6 +913,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             jobs=args.jobs,
             progress=args.progress,
             control_segment=args.control_segment,
+            permute_segments=args.permute_segment,
+            permute_seeds=args.permute_seed,
+            permute_global=args.permute_global,
             since=args.since,
             until=args.until,
         )

@@ -1,4 +1,4 @@
-"""Unit tests for the self-against-self null control."""
+"""Unit tests for the null controls: self-against-self and permutation."""
 
 from __future__ import annotations
 
@@ -9,6 +9,11 @@ import treeswift
 from reassortment_detector.config import PhylogenyConfig, StringencyProfile
 from reassortment_detector.core.controls import (
     CONTROL_SUFFIX_A,
+    assembly_strata,
+    permutation_null_quantiles,
+    permute_assembly_tips,
+    restrict_to_pair,
+    run_permutation_control,
     CONTROL_SUFFIX_B,
     build_fpr_table,
     build_pseudo_metadata,
@@ -172,3 +177,267 @@ def test_fpr_table_counts_assemblies_not_conflicts() -> None:
 
     assert list(table.columns) == ["ufboot_threshold", "false_positives", "fpr"]
     assert (table["fpr"] == 0.0).all()
+
+
+# --- permutation control ---------------------------------------------------
+
+
+def _multi_metadata(
+    segments: tuple[str, ...] = ("MP", "NS"),
+    dates: tuple[str, ...] = ("2011-01-01", "2012-01-01", "2013-01-01", "2014-01-01"),
+    has: tuple[str, ...] = ("H3", "H3", "H3", "H3"),
+) -> MetadataIndex:
+    """Index mapping one assembly per tip in each of several segments."""
+    rows = [
+        {
+            "assembly": f"ASM{i}",
+            "segment": segment,
+            "centroid": tip,
+            "is_exact_match": True,
+            "ambiguous_segment": False,
+            "collection_date": dates[i],
+            "ha_subtype": has[i],
+        }
+        for segment in segments
+        for i, tip in enumerate(TIPS)
+    ]
+    return MetadataIndex(
+        records=pd.DataFrame(rows),
+        assembly_to_tips={
+            f"ASM{i}": {segment: tip for segment in segments}
+            for i, tip in enumerate(TIPS)
+        },
+        tip_to_assemblies={
+            segment: {tip: {f"ASM{i}"} for i, tip in enumerate(TIPS)}
+            for segment in segments
+        },
+        segments=segments,
+        assemblies=tuple(f"ASM{i}" for i in range(len(TIPS))),
+    )
+
+
+def test_assembly_strata_label_window_and_subtype() -> None:
+    """Verify the stratum is the collection window crossed with HA subtype."""
+    strata = assembly_strata(
+        _multi_metadata(
+            dates=("2011-01-01", "2016-01-01", "2016-06-01", "1990-01-01"),
+            has=("H3", "H3", "H1", "H5"),
+        )
+    )
+
+    assert strata["ASM0"] == "2010-2014 / H3"
+    assert strata["ASM1"] == "2015-2019 / H3"
+    assert strata["ASM2"] == "2015-2019 / H1"
+    # Years below the oldest window edge clamp into it rather than vanishing.
+    assert strata["ASM3"] == "1995-1999 / H5"
+
+
+def test_assembly_strata_marks_mixed_and_unknown_subtypes() -> None:
+    """Verify disagreeing segments give MIXED and a blank HA gives (unknown)."""
+    index = _multi_metadata(has=("H3", "H3", "H3", ""))
+    index.records.loc[
+        (index.records["assembly"] == "ASM0") & (index.records["segment"] == "NS"),
+        "ha_subtype",
+    ] = "H1"
+
+    strata = assembly_strata(index)
+
+    assert strata["ASM0"].endswith("/ MIXED")
+    assert strata["ASM3"].endswith("/ (unknown)")
+
+
+def test_assembly_strata_uses_earliest_year_over_segments() -> None:
+    """Verify a late-dated segment record cannot push an assembly up a window."""
+    index = _multi_metadata()
+    index.records.loc[
+        (index.records["assembly"] == "ASM0") & (index.records["segment"] == "NS"),
+        "collection_date",
+    ] = "2024-01-01"
+
+    assert assembly_strata(index)["ASM0"] == "2010-2014 / H3"
+
+
+def test_permutation_preserves_the_tip_multiset() -> None:
+    """Verify the shuffle is a permutation: same tips, redistributed."""
+    index = _multi_metadata()
+    permuted, diagnostics = permute_assembly_tips(index, "MP", seed=7)
+
+    before = sorted(segs["MP"] for segs in index.assembly_to_tips.values())
+    after = sorted(segs["MP"] for segs in permuted.assembly_to_tips.values())
+
+    assert before == after
+    assert diagnostics.tip_multiset_preserved
+    assert sorted(permuted.tip_to_assemblies["MP"]) == sorted(
+        index.tip_to_assemblies["MP"]
+    )
+
+
+def test_permutation_leaves_the_source_index_and_other_segments_untouched() -> None:
+    """Verify only the permuted segment moves, and the input is not mutated."""
+    index = _multi_metadata()
+    original_mp = {a: segs["MP"] for a, segs in index.assembly_to_tips.items()}
+    permuted, _ = permute_assembly_tips(index, "MP", seed=7)
+
+    assert {a: segs["MP"] for a, segs in index.assembly_to_tips.items()} == original_mp
+    for assembly, segs in permuted.assembly_to_tips.items():
+        assert segs["NS"] == index.assembly_to_tips[assembly]["NS"]
+
+
+def test_permutation_is_seed_deterministic() -> None:
+    """Verify the same seed reproduces the shuffle and another seed differs."""
+    index = _multi_metadata()
+    first, _ = permute_assembly_tips(index, "MP", seed=7)
+    again, _ = permute_assembly_tips(index, "MP", seed=7)
+
+    assert first.assembly_to_tips == again.assembly_to_tips
+
+    mappings = {
+        tuple(
+            permute_assembly_tips(index, "MP", seed=s)[0].assembly_to_tips[a]["MP"]
+            for a in index.assemblies
+        )
+        for s in range(12)
+    }
+    assert len(mappings) > 1, "every seed gave the same permutation"
+
+
+def test_permutation_does_not_cross_strata() -> None:
+    """Verify an assembly only ever receives a tip from its own stratum.
+
+    This is the whole point of the within-stratum design: a 1990s genome must
+    not be handed a 2020s tip, because the discordance that follows would be an
+    artefact of the sampling era rather than a null observation.
+    """
+    index = _multi_metadata(
+        dates=("1996-01-01", "1997-01-01", "2021-01-01", "2022-01-01")
+    )
+    strata = assembly_strata(index)
+    permuted, diagnostics = permute_assembly_tips(index, "MP", seed=3, strata=strata)
+
+    tips_by_stratum: dict[str, set[str]] = {}
+    for assembly, label in strata.items():
+        tips_by_stratum.setdefault(label, set()).add(
+            index.assembly_to_tips[assembly]["MP"]
+        )
+    for assembly, label in strata.items():
+        assert permuted.assembly_to_tips[assembly]["MP"] in tips_by_stratum[label]
+    assert diagnostics.n_strata == 2
+
+
+def test_permutation_diagnostics_expose_an_immovable_stratum() -> None:
+    """Verify a stratum of one is counted, not silently treated as shuffled.
+
+    A null that cannot move is indistinguishable from a null that moves and
+    finds nothing, so the displaced fraction has to be reported.
+    """
+    index = _multi_metadata(
+        dates=("1996-01-01", "2002-01-01", "2008-01-01", "2014-01-01")
+    )
+    _, diagnostics = permute_assembly_tips(index, "MP", seed=5)
+
+    assert diagnostics.n_strata == 4
+    assert diagnostics.n_movable_strata == 0
+    assert diagnostics.n_displaced == 0
+    assert diagnostics.displaced_fraction == 0.0
+
+
+def test_permutation_rejects_an_unmapped_segment() -> None:
+    """Verify a segment absent from the index is refused by name."""
+    with pytest.raises(ValueError, match="not mapped"):
+        permute_assembly_tips(_multi_metadata(), "HA", seed=1)
+
+
+def test_restrict_to_pair_keeps_two_segments_and_shared_assemblies() -> None:
+    """Verify the pair view drops other segments and unshared assemblies."""
+    index = _multi_metadata(segments=("MP", "NS", "HA"))
+    del index.assembly_to_tips["ASM0"]["NS"]
+
+    pair = restrict_to_pair(index, "MP", "NS")
+
+    assert pair.segments == ("MP", "NS")
+    assert "ASM0" not in pair.assemblies
+    assert set(pair.tip_to_assemblies) == {"MP", "NS"}
+    assert set(pair.records["segment"]) == {"MP", "NS"}
+
+
+def test_permutation_control_evaluates_only_pairs_with_the_permuted_segment() -> None:
+    """Verify the 21 untouched pairs are never counted as null observations."""
+    trees = {
+        "MP": _segment_trees("MP", [NWK_A] * 10),
+        "NS": _segment_trees("NS", [NWK_A] * 10),
+        "HA": _segment_trees("HA", [NWK_A] * 10),
+    }
+    result = run_permutation_control(
+        segment="MP",
+        segment_trees=trees,
+        metadata_index=_multi_metadata(segments=("MP", "NS", "HA")),
+        phylogeny_config=_config(),
+        seed=11,
+    )
+
+    assert result.pairs == (("HA", "MP"), ("MP", "NS"))
+    assert all("MP" in pair for pair in result.pairs)
+    assert {(r.segment_i, r.segment_j) for r in result.screening_results} <= {
+        ("HA", "MP"),
+        ("MP", "NS"),
+    }
+    assert all("MP" in (r.segment_i, r.segment_j) for r in result.screening_results)
+
+
+def test_permutation_control_finds_a_conflict_it_should_find() -> None:
+    """Positive control: a shuffle across incompatible topologies must show up.
+
+    The two segments hold topologies whose splits are incompatible, so once the
+    mapping is shuffled the pipeline is obliged to report conflict. Without this
+    test a zero from the real control would be uninterpretable.
+    """
+    trees = {
+        "MP": _segment_trees("MP", [NWK_A] * 20),
+        "NS": _segment_trees("NS", [NWK_B] * 20),
+    }
+    result = run_permutation_control(
+        segment="MP",
+        segment_trees=trees,
+        metadata_index=_multi_metadata(),
+        phylogeny_config=_config(),
+        seed=11,
+    )
+
+    assert result.diagnostics.n_displaced > 0, "the shuffle moved nothing"
+    assert len(result.conflicts) > 0, "control cannot detect a conflict it should find"
+
+
+def test_permutation_control_rejects_a_segment_without_trees() -> None:
+    """Verify a segment with no loaded trees is refused by name."""
+    with pytest.raises(ValueError, match="no loaded trees"):
+        run_permutation_control(
+            segment="PB2",
+            segment_trees={"MP": _segment_trees("MP", [NWK_A] * 4)},
+            metadata_index=_multi_metadata(),
+            phylogeny_config=_config(),
+        )
+
+
+def test_null_quantiles_read_divergence_from_the_upper_tail() -> None:
+    """Verify each metric is quantiled from the tail a call would sit in."""
+    trees = {
+        "MP": _segment_trees("MP", [NWK_A] * 10),
+        "NS": _segment_trees("NS", [NWK_B] * 10),
+    }
+    result = run_permutation_control(
+        segment="MP",
+        segment_trees=trees,
+        metadata_index=_multi_metadata(),
+        phylogeny_config=_config(),
+        seed=11,
+    )
+    table = permutation_null_quantiles(result, quantiles=(0.05,))
+
+    assert set(table["metric"]) == {
+        "knn_overlap",
+        "spearman_rho",
+        "patristic_divergence",
+    }
+    divergence = table[table["metric"] == "patristic_divergence"]
+    assert float(divergence["quantile"].iloc[0]) == pytest.approx(0.95)
+    assert float(table[table["metric"] == "knn_overlap"]["quantile"].iloc[0]) == 0.05

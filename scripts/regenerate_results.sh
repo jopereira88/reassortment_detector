@@ -11,9 +11,16 @@
 #   floor     <results>/stratum_floor{,_mrca}.tsv   per-stratum floor tables
 #   screens   <results>/year_window_screen{,_relative}.tsv
 #
-# Optional, slow (about an hour each), never run unless asked:
+# Optional, slow, never run unless asked:
 #   --rarefaction      matched-n draws, all subtypes   -> <results>/rarefaction
 #   --rarefaction-h3   the same, H3 only               -> <results>/rarefaction_H3
+#   --permutation      step 4 null control, NS and MP  -> <results>/permutation_control
+#
+# The permutation control is the slowest thing here (hours, not an hour): the
+# shuffle destroys the tip sharing that unit-class collapsing relies on, so a
+# permuted pair costs an order of magnitude more than a real one. Its small
+# tables are tracked under docs/; its per-assembly null tables are tens of
+# megabytes per run and are not.
 #
 # A stage that rebuilds forces every later stage to rebuild too, because a
 # downstream table built from a different upstream table is exactly how a stale
@@ -28,6 +35,7 @@
 #   scripts/regenerate_results.sh [--dry-run] [--force STAGE]... [--jobs N]
 #                                 [--results-dir DIR] [--subset FILE]
 #                                 [--rarefaction] [--rarefaction-h3]
+#                                 [--permutation]
 #   STAGE is one of: subset pipeline depth relative floor screens all
 
 set -euo pipefail
@@ -49,6 +57,7 @@ DRY=0
 FORCE=" "
 RARE=0
 RARE_H3=0
+PERM=0
 BUILT=" "
 STALE=0
 MISSING_INPUTS=0
@@ -74,6 +83,7 @@ while [[ $# -gt 0 ]]; do
     --subset) SUBSET="${2:?--subset needs a path}"; shift ;;
     --rarefaction) RARE=1 ;;
     --rarefaction-h3) RARE_H3=1 ;;
+    --permutation) PERM=1 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
@@ -332,6 +342,24 @@ rarefaction() {
 }
 [[ $RARE -eq 1 ]] && rarefaction rarefaction
 [[ $RARE_H3 -eq 1 ]] && rarefaction rarefaction_H3 --ha H3
+
+# --- permutation control (opt-in, very slow) ------------------------------
+# Step 4 of the forward plan. One run per segment and seed; the trees are loaded
+# once for all of them, which is why this is a single invocation rather than a
+# loop. Within-stratum shuffle: see the plan section "Permutation control".
+permutation() {
+  local dir="$RESULTS/permutation_control"
+  echo "[permutation]  (very slow: hours. Shuffling destroys unit-class collapsing)"
+  require_trees; require "$CONFIG"
+  mapfile -t SEGS < <(segment_args)
+  run "$PY" -m reassortment_detector.cli -m "$SUBSET" -o "$dir" "${SEGS[@]}" \
+    -c "$CONFIG" -p "$PROFILE" -j "$JOBS" --no-progress \
+    --permute-segment NS --permute-segment MP \
+    --permute-seed 20251215 --permute-seed 20251216 --permute-seed 20251217
+  write_provenance permutation src/reassortment_detector/core/controls.py
+  done_stage permutation "ran"
+}
+[[ $PERM -eq 1 ]] && permutation
 
 # --- summary --------------------------------------------------------------
 echo
