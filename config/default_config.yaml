@@ -7,9 +7,21 @@ metadata:
   impute_collection_date: true
 
 screening:
-  # Both k-NN overlap and Spearman rank correlation are always evaluated together
+  # Both metrics are always computed and reported; candidate_rule decides which
+  # of them selects candidates for split confirmation.
+  #   "knn_only"         - knn_overlap alone (default since 2026-12-24)
+  #   "knn_or_spearman"  - either flag, the rule behind every result table
+  #                        committed before 2026-12-24
   knn_k: 10
-  knn_overlap_threshold: 0.50
+  # 95th percentile of knn_overlap under the within-stratum permutation control
+  # (2026-12-23), as the larger of the two measured segments: NS 0.317,
+  # MP 0.369. Admits >=95% of constructed chimeras and about 56% of real
+  # observations, against 100% / 91% under the previous 0.50 disjunction.
+  knn_overlap_threshold: 0.37
+  candidate_rule: "knn_only"
+  # Only consulted under "knn_or_spearman". The permutation control found
+  # spearman_rho does not separate real from scrambled pairings (medians 0.686
+  # vs 0.544), which is why it no longer gates candidates.
   spearman_threshold: 0.80
 
 phylogeny:

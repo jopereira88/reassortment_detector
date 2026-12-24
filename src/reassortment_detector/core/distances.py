@@ -69,8 +69,11 @@ class PairwiseScreeningResult:
         ``True`` if ``knn_overlap`` is strictly below ``knn_overlap_threshold``.
     spearman_flagged : bool
         ``True`` if ``spearman_rho`` is strictly below ``spearman_threshold``.
+        Reported for every observation, but it only enters ``is_candidate``
+        under the ``knn_or_spearman`` candidate rule.
     is_candidate : bool
-        ``True`` if either ``knn_flagged`` or ``spearman_flagged`` is ``True``.
+        ``True`` if ``knn_flagged`` is ``True`` (candidate rule ``knn_only``),
+        or if either flag is ``True`` (rule ``knn_or_spearman``).
     shared_assemblies_count : int
         Number of assemblies present in both segments for this comparison.
     """
@@ -882,6 +885,10 @@ def screen_segment_pair(
 
         knn_flag = knn_val < screening_config.knn_overlap_threshold
         spearman_flag = rho_val < screening_config.spearman_threshold
+        if screening_config.candidate_rule == "knn_or_spearman":
+            candidate = knn_flag or spearman_flag
+        else:
+            candidate = knn_flag
 
         results.append(
             PairwiseScreeningResult(
@@ -893,7 +900,7 @@ def screen_segment_pair(
                 patristic_divergence=div_val,
                 knn_flagged=knn_flag,
                 spearman_flagged=spearman_flag,
-                is_candidate=(knn_flag or spearman_flag),
+                is_candidate=candidate,
                 shared_assemblies_count=n_shared,
             )
         )

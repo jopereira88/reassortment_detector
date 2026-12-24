@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 import treeswift
 
-from reassortment_detector.config import PhylogenyConfig, StringencyProfile
+from reassortment_detector.config import PhylogenyConfig, ScreeningConfig, StringencyProfile
 from reassortment_detector.core.controls import (
     CONTROL_SUFFIX_A,
     assembly_strata,
@@ -400,6 +400,12 @@ def test_permutation_control_finds_a_conflict_it_should_find() -> None:
         segment_trees=trees,
         metadata_index=_multi_metadata(),
         phylogeny_config=_config(),
+        # The positive control asks whether the conflict machinery can see an
+        # incompatibility, so it must not be gated by the screening operating
+        # point. This fixture shares four assemblies against knn_k=10, so every
+        # tip is every other tip's neighbour and knn_overlap saturates at 1.0,
+        # which no knn cut can flag; the legacy disjunction is what admits here.
+        screening_config=ScreeningConfig(candidate_rule="knn_or_spearman"),
         seed=11,
     )
 

@@ -637,7 +637,10 @@ def test_parallel_reporting_matches_serial(tmp_path: Path) -> None:
         active_profile="standard_95",
         profile=StringencyProfile(95.0, 95.0, 95.0),
     )
-    config = ScreeningConfig(knn_k=3, knn_overlap_threshold=0.5, spearman_threshold=0.8)
+    # Serial and parallel must agree on flagged assemblies, so the fixture has
+    # to flag some: admit every observation rather than depend on where the
+    # production knn cut sits.
+    config = ScreeningConfig(knn_k=3, knn_overlap_threshold=1.0, spearman_threshold=0.8)
     segment_trees = load_all_segment_trees(tree_paths, meta_idx, phylogeny)
     screening = run_dual_metric_screening(meta_idx, segment_trees, config)
     splits = confirm_bootstrap_splits(meta_idx, segment_trees, phylogeny, screening)

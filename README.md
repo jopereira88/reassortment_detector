@@ -347,7 +347,9 @@ Default parameters are defined in `config/default_config.yaml` and can be overri
 | `standard_95` *(default)* | 95.0% | 95.0% | 95.0% |
 | `permissive_90` | 90.0% | 90.0% | 90.0% |
 
-* **Screening thresholds (`screening`):** `knn_k` (default `10`), `knn_overlap_threshold` (default `0.50`), and `spearman_threshold` (default `0.80`).
+* **Screening thresholds (`screening`):** `knn_k` (default `10`), `knn_overlap_threshold` (default `0.37`), `spearman_threshold` (default `0.80`), and `candidate_rule` (default `"knn_only"`).
+
+  Since 2026-12-24 an assembly pair becomes a candidate on `knn_overlap` alone, and the cut is the 95th percentile of `knn_overlap` under the permutation control of 2026-12-23 — the first screening threshold in this project with a measured reference behind it. Both metrics are still computed and reported; `spearman_rho` simply no longer gates anything, because it does not separate real from scrambled pairings and, in the previous disjunction, admitted nearly every observation on its own. Set `candidate_rule: "knn_or_spearman"` and `knn_overlap_threshold: 0.50` to restore the earlier behaviour, which is what every result table committed before 2026-12-24 was generated under. See `docs/call_quality_plan.md` section 4 steps 2b and 2c.
 * **Noise floor (`phylogeny`):** `min_patristic_divergence` (default `0.015`) prevents high-support micro-clade swaps within the >99% clustering noise floor from being called as high-confidence reassortants.
 
 ## Performance

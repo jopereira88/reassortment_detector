@@ -46,14 +46,29 @@ class ScreeningConfig:
     knn_k : int
         Number of nearest neighbors used to compute k-NN overlap.
     knn_overlap_threshold : float
-        Jaccard overlap threshold below which an assembly pair is flagged.
+        Jaccard overlap threshold below which an assembly pair is flagged. The
+        default, 0.37, is the 95th percentile of ``knn_overlap`` under the
+        within-stratum permutation control (2026-12-23), taken as the larger of
+        the two measured segments (NS 0.317, MP 0.369) so that at least 95% of
+        constructed chimeras are admitted on both.
     spearman_threshold : float
-        Spearman rank correlation threshold below which an assembly pair is flagged.
+        Spearman rank correlation threshold below which an assembly pair is
+        flagged. Only consulted when ``candidate_rule`` is ``knn_or_spearman``;
+        ``spearman_flagged`` is reported either way.
+    candidate_rule : str
+        How the two flags combine into ``is_candidate``. ``knn_only`` (the
+        default) screens on ``knn_overlap`` alone, because the permutation
+        control found ``spearman_rho`` does not separate real from scrambled
+        pairings (medians 0.686 vs 0.544) and, in a disjunction, admitted
+        essentially every observation on its own. ``knn_or_spearman`` restores
+        the pre-2026-12-24 disjunction and is needed to reproduce the result
+        tables committed before that date.
     """
 
     knn_k: int = 10
-    knn_overlap_threshold: float = 0.50
+    knn_overlap_threshold: float = 0.37
     spearman_threshold: float = 0.80
+    candidate_rule: str = "knn_only"
 
 
 @dataclass(frozen=True)
@@ -192,8 +207,9 @@ def load_config(
     screen_raw = raw.get("screening", {})
     screening_cfg = ScreeningConfig(
         knn_k=int(screen_raw.get("knn_k", 10)),
-        knn_overlap_threshold=float(screen_raw.get("knn_overlap_threshold", 0.50)),
+        knn_overlap_threshold=float(screen_raw.get("knn_overlap_threshold", 0.37)),
         spearman_threshold=float(screen_raw.get("spearman_threshold", 0.80)),
+        candidate_rule=str(screen_raw.get("candidate_rule", "knn_only")),
     )
 
     phylo_raw = raw.get("phylogeny", {})
@@ -262,5 +278,7 @@ def _validate_config(
         raise ValueError("knn_overlap_threshold must be between 0.0 and 1.0.")
     if not (-1.0 <= screening.spearman_threshold <= 1.0):
         raise ValueError("spearman_threshold must be between -1.0 and 1.0.")
+    if screening.candidate_rule not in ("knn_only", "knn_or_spearman"):
+        raise ValueError("candidate_rule must be 'knn_only' or 'knn_or_spearman'.")
     if phylogeny.min_patristic_divergence < 0.0:
         raise ValueError("min_patristic_divergence must be non-negative.")

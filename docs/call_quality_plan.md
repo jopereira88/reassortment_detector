@@ -294,12 +294,68 @@ Co-clustered assemblies at distance 0 contribute once, not *b* times. This
 matches the stated intent ("local clade shifts") and is the change most likely
 to fix call quality on its own.
 
-**2b. Re-evaluate the combination rule.** `is_candidate = knn_flagged OR
-spearman_flagged` is maximally permissive. With 2a in place, measure the
-flag rate and FPR for OR, AND, and a combined score, and pick on evidence.
+**2b. Re-evaluate the combination rule — decided 2026-12-24.** `is_candidate =
+knn_flagged OR spearman_flagged` was maximally permissive, and the measurement
+this step asked for shows why: with the disjunction in place, lowering the k-NN
+cut to the measured p95 moves real admission only from 91.67% to 85.61% (NS)
+and 90.07% to 86.77% (MP), because `spearman_rho < 0.80` admits nearly every
+observation on its own. The rule is now `knn_only` — `knn_overlap` alone
+selects candidates. `spearman_rho` and `spearman_flagged` are still computed
+and reported, but no longer gate anything: under the scrambled reference it
+does not separate real from scrambled pairings (medians 0.686 vs 0.544). The
+conjunction was measured and rejected: it costs sensitivity on the constructed
+chimeras (88.53% on MP) for no reference gain.
 
-**2c. Calibrate thresholds from the data** rather than fixed 0.50/0.80 — e.g.
-a quantile of the permutation null from §3.
+**2c. Calibrate thresholds from the data — decided 2026-12-24.**
+`knn_overlap_threshold` is now **0.37**, the 95th percentile of `knn_overlap`
+under the within-stratum permutation control (§10.5 step 4), taken as the
+larger of the two measured segments so that at least 95% of constructed
+chimeras are admitted on both:
+
+| | NS | MP |
+| :--- | ---: | ---: |
+| p95 per seed | 0.306 / 0.321 / 0.323 | 0.372 / 0.365 / 0.369 |
+| mean | 0.317 | 0.369 |
+
+The quantile is read from `docs/results_2026-12-23/permutation_null_quantiles.tsv`;
+the upper quantiles of the lower-tail metrics were added to
+`permutation_null_quantiles` on 2026-12-24 for exactly this reason, and the
+table was recomputed from the six per-assembly tables (its 108 pre-existing
+rows reproduced identically, which re-validates the run).
+
+**Effect of 2b and 2c together**, on the 7 pairs of each measured segment:
+
+| rule | real (NS / MP) | scrambled |
+| :--- | ---: | ---: |
+| `knn<0.50 OR rho<0.80` (until 2026-12-24) | 91.67% / 90.07% | 100.00% |
+| `knn<0.37` (now) | ~57% / 56.38% | 95.25% / 94.79% |
+
+**Agreement with the confirmed call set**, which this step's own measurements
+clause asks for, replayed over the 10% run's 347,910 observations on all 21
+pairs (the new rule is a strict subset of the old, so every new candidate was
+already split-confirmed and the comparison is well defined):
+
+| | old rule | new rule |
+| :--- | ---: | ---: |
+| candidates | 322,680 (92.75%) | 188,666 (54.23%) |
+| supported conflicts retained | 155,645 | 115,167 (**73.99%**) |
+
+So the cut sheds 38.5 points of screening volume and, with it, **26% of the
+bootstrap-confirmed conflicts**. A good filter should shed the rest and retain
+these, and this one does not fully: the measured reference buys a defensible
+cut at the cost of a quarter of the confirmed calls. Whether those are the
+definitional false positives of §3 or real events is not settled here, and
+settling it is what step 2's remaining measurements are for.
+
+Two caveats this does not settle. The reference comes from NS and MP only,
+so a single cut on the other 19 pairs generalises by assumption. And the
+scrambled distribution is the *alternative*: the cut controls a false-negative
+rate on constructed chimeras, not a false-positive rate — there is still no
+measured FPR to trade it against (§3).
+
+Reproducibility: every result table committed before 2026-12-24 was generated
+under the disjunction with 0.50, so regenerating one needs
+`candidate_rule: "knn_or_spearman"` and `knn_overlap_threshold: 0.50`.
 
 **Measurements.** For each variant: flag rate, FPR from both controls, and
 agreement with the final bootstrap-confirmed call set (a good filter should
@@ -1018,7 +1074,11 @@ In order:
    pass-through, which is why section 2.1's call rate is set by split
    confirmation alone. A cut drawn at the scrambled p95 of `knn_overlap`
    (0.31-0.37) would be the first screening cut in this project with a
-   measured reference behind it. That is a section 4 decision, not taken here.
+   measured reference behind it. **Taken on 2026-12-24**: the cut is 0.37 and
+   `spearman_rho` has left the candidate rule — section 4 steps 2b and 2c
+   carry the decision, the measurements behind it and its caveats. Note that
+   the p95 quoted here was not in any committed table when it was written;
+   the quantile table was extended and recomputed on 2026-12-24 to hold it.
 
    The tables in `docs/results_2026-12-23/` are the three summaries. The six
    per-assembly null tables are about 6.9 MB each and stay machine-local;

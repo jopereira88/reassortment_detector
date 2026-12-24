@@ -267,3 +267,91 @@ def test_local_knn_shift_flags_candidate_even_when_spearman_high() -> None:
     assert overlaps[0] == pytest.approx(0.0)
     # Global Spearman rho remains >= 0.80 (only ranks 1 and 2 swapped out of 5)
     assert rhos[0] == pytest.approx(0.90)
+
+def _reassortant_fixture(tmp_path: Path) -> tuple[object, dict]:
+    """Build the clade-jumping fixture used by the candidate-rule tests.
+
+    Returns
+    -------
+    tuple
+        The metadata index and the loaded segment trees, ready for screening.
+    """
+    clade_a = [f"A{i}" for i in range(1, 17)]
+    clade_b = [f"B{i}" for i in range(1, 17)]
+    assemblies = clade_a + ["REASSORT"] + clade_b
+
+    rows: list[str] = []
+    for idx, asm in enumerate(assemblies, start=1):
+        rows.append(
+            f"IAV;{idx};T_{asm};ACC_P_{idx};{asm};PB2;G1;H1;N1;Human;PT;2025-01-01;2280;100.0"
+        )
+        rows.append(
+            f"IAV;{idx};T_{asm};ACC_H_{idx};{asm};HA;G1;H1;N1;Human;PT;2025-01-01;1700;100.0"
+        )
+
+    pb2_clade_a = _build_ladder_newick([f"T_{asm}" for asm in clade_a + ["REASSORT"]])
+    pb2_clade_b = _build_ladder_newick([f"T_{asm}" for asm in clade_b])
+    ha_clade_a = _build_ladder_newick([f"T_{asm}" for asm in clade_a])
+    ha_clade_b = _build_ladder_newick([f"T_{asm}" for asm in clade_b + ["REASSORT"]])
+
+    trees = {
+        "PB2": f"({pb2_clade_a},{pb2_clade_b});",
+        "HA": f"({ha_clade_a},{ha_clade_b});",
+    }
+
+    meta_path, tree_paths = _build_fixture(tmp_path, rows, trees)
+    meta_idx = load_metadata(meta_path)
+    seg_trees = {
+        seg: load_segment_trees(seg, c, u, set(meta_idx.tip_to_assemblies[seg].keys()))
+        for seg, (c, u) in tree_paths.items()
+    }
+    return meta_idx, seg_trees
+
+
+def test_candidate_rule_knn_only_ignores_spearman_flag(tmp_path: Path) -> None:
+    """Under knn_only, a spearman-flagged observation is not a candidate."""
+    meta_idx, seg_trees = _reassortant_fixture(tmp_path)
+
+    # knn_overlap_threshold 0.0 can never flag (the test is strict inequality);
+    # spearman_threshold 1.0 flags every rho below perfect correlation.
+    summary = run_dual_metric_screening(
+        metadata_index=meta_idx,
+        segment_trees=seg_trees,
+        screening_config=ScreeningConfig(
+            knn_k=4,
+            knn_overlap_threshold=0.0,
+            spearman_threshold=1.0,
+            candidate_rule="knn_only",
+        ),
+    )
+
+    by_asm = {res.assembly: res for res in summary.pair_results}
+    assert by_asm["REASSORT"].spearman_flagged is True
+    assert by_asm["REASSORT"].knn_flagged is False
+    assert by_asm["REASSORT"].is_candidate is False
+    assert summary.candidate_assemblies == ()
+    for res in summary.pair_results:
+        assert res.is_candidate == res.knn_flagged
+
+
+def test_candidate_rule_knn_or_spearman_restores_disjunction(tmp_path: Path) -> None:
+    """The legacy rule still admits on the spearman flag alone."""
+    meta_idx, seg_trees = _reassortant_fixture(tmp_path)
+
+    summary = run_dual_metric_screening(
+        metadata_index=meta_idx,
+        segment_trees=seg_trees,
+        screening_config=ScreeningConfig(
+            knn_k=4,
+            knn_overlap_threshold=0.0,
+            spearman_threshold=1.0,
+            candidate_rule="knn_or_spearman",
+        ),
+    )
+
+    by_asm = {res.assembly: res for res in summary.pair_results}
+    assert by_asm["REASSORT"].knn_flagged is False
+    assert by_asm["REASSORT"].is_candidate is True
+    assert "REASSORT" in summary.candidate_assemblies
+    for res in summary.pair_results:
+        assert res.is_candidate == (res.knn_flagged or res.spearman_flagged)

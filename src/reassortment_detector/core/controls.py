@@ -870,7 +870,18 @@ def run_permutation_control(
 
 def permutation_null_quantiles(
     result: PermutationControlResult,
-    quantiles: tuple[float, ...] = (0.001, 0.01, 0.05, 0.10, 0.25, 0.50),
+    quantiles: tuple[float, ...] = (
+        0.001,
+        0.01,
+        0.05,
+        0.10,
+        0.25,
+        0.50,
+        0.75,
+        0.90,
+        0.95,
+        0.99,
+    ),
 ) -> pd.DataFrame:
     """Quantiles of the screening metrics under the null.
 
@@ -887,7 +898,10 @@ def permutation_null_quantiles(
         A finished permutation run.
     quantiles : tuple[float, ...], optional
         Lower-tail quantiles to report. The complement is reported for
-        ``patristic_divergence``.
+        ``patristic_divergence``. The tuple runs past the median because the
+        production ``knn_overlap_threshold`` is set from the 95th percentile of
+        this distribution (see ``config/default_config.yaml``), so that
+        percentile has to appear in the table the threshold cites.
 
     Returns
     -------

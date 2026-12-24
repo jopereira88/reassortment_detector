@@ -28,6 +28,14 @@
 # recorded when it was built, and warned about if the code it depends on has
 # changed since.
 #
+# Screening changed on 2026-12-24: candidate_rule is knn_only and the k-NN cut
+# is 0.37, so tables built from here on will NOT match the snapshots under
+# docs/results_2026-12-21/ or docs/results_2026-12-23/, which were built under
+# the old disjunction at 0.50. To reproduce those, run with a config carrying
+# candidate_rule: "knn_or_spearman" and knn_overlap_threshold: 0.50. The
+# permutation control's own tables are unaffected: the shuffle and the metrics
+# it quantiles do not depend on the candidate rule.
+#
 # The inputs this cannot regenerate are data/raw/members.tsv and the consensus
 # and bootstrap trees in data/raw/trees; it stops and names any that are absent.
 #
